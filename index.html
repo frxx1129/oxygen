@@ -824,6 +824,7 @@ dialog .pill{border-radius:2px}
 .hero-carousel-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.86) contrast(1.02);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hero-carousel-slide:hover img{transform:scale(1.025)}
 .hero-carousel-controls{display:flex;gap:.45rem;margin-top:.45rem;pointer-events:auto}
+.hero-carousel-hint{color:#d7c8ae;font:500 .58rem/1.35 var(--font-text);letter-spacing:.045em}
 .hero-arrow{position:relative;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #fff0d5a8;border-radius:50%;background:#26372ddd;color:#fff6e5;font-size:1.08rem;line-height:1;box-shadow:0 5px 16px #10171350;cursor:pointer;backdrop-filter:blur(10px);pointer-events:auto;transition:background .2s,transform .2s,border-color .2s}
 .hero-arrow:hover,.hero-arrow:focus-visible{background:#a45b43;border-color:#f0d8af;transform:translateY(-2px) scale(1.04)}
 .hero-memory figcaption{pointer-events:none}
@@ -1073,7 +1074,7 @@ dialog .pill{border:0;border-bottom:1px solid #d0ab72;background:transparent;col
       <div class="hero-carousel" id="hero-carousel" tabindex="0" aria-label="封面照片轮播">
         <div class="hero-carousel-track" id="hero-carousel-track"></div>
       </div>
-      <figcaption><span id="hero-memory-number">MEMORY NO. 01</span><strong id="hero-memory-title">成人礼那天</strong><time id="hero-memory-date">高中时光</time><span class="hero-carousel-controls"><button class="hero-arrow hero-arrow-previous" id="hero-previous" type="button" aria-label="上一张封面照片">←</button><button class="hero-arrow hero-arrow-next" id="hero-next" type="button" aria-label="下一张封面照片">→</button></span></figcaption>
+      <figcaption><span id="hero-memory-number">MEMORY NO. 01</span><strong id="hero-memory-title">成人礼那天</strong><time id="hero-memory-date">高中时光</time><span class="hero-carousel-hint">缓缓循环 · 可手动滑动</span><span class="hero-carousel-controls"><button class="hero-arrow hero-arrow-previous" id="hero-previous" type="button" aria-label="上一张封面照片">←</button><button class="hero-arrow hero-arrow-next" id="hero-next" type="button" aria-label="下一张封面照片">→</button></span></figcaption>
     </figure>
     <div class="desk">
     <div class="post">
@@ -1106,7 +1107,7 @@ dialog .pill{border:0;border-bottom:1px solid #d0ab72;background:transparent;col
       <p class="album-hint">慢慢完善中，图片慢慢补齐中……</p>
       <div class="album-spread" id="album-spread" aria-label="老照片横向滚动相册" tabindex="0"></div>
       <div class="album-controls"><button id="album-previous" class="pill" type="button" aria-label="向前浏览照片">← 前一张</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button" aria-label="向后浏览照片">后一张 →</button></div>
-      <p class="album-scroll-hint">左右滑动，慢慢翻看这些年</p>
+      <p class="album-scroll-hint">照片会缓缓循环，也可以左右滑动</p>
     </section>
     <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
       <a href="#home" class="chapter-return" id="notes-return"><span aria-hidden="true">←</span><span id="notes-return-label">返回首页</span></a>
@@ -1487,7 +1488,7 @@ function updateAlbumControls() {
   albumNext.disabled = albumIndex >= birthday.memories.length - 1;
 }
 function moveAlbum(direction, automatic = false) {
-  if (!automatic) albumPauseUntil = Date.now() + 12000;
+  if (!automatic) albumPauseUntil = Date.now() + 3500;
   const cards = albumCardsForScroll();
   if (!cards.length) return;
   const atEnd = albumIndex >= birthday.memories.length - 1;
@@ -1499,8 +1500,8 @@ function moveAlbum(direction, automatic = false) {
 albumPrevious.addEventListener("click", () => moveAlbum(-1));
 albumNext.addEventListener("click", () => moveAlbum(1));
 albumSpread.addEventListener("scroll", updateAlbumControls, { passive: true });
-albumSpread.addEventListener("pointerdown", () => { albumPauseUntil = Date.now() + 12000; }, { passive: true });
-albumSpread.addEventListener("focusin", () => { albumPauseUntil = Date.now() + 12000; });
+albumSpread.addEventListener("pointerdown", () => { albumPauseUntil = Date.now() + 3500; }, { passive: true });
+albumSpread.addEventListener("focusin", () => { albumPauseUntil = Date.now() + 3500; });
 albumSpread.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") { event.preventDefault(); moveAlbum(1); }
   if (event.key === "ArrowLeft") { event.preventDefault(); moveAlbum(-1); }
@@ -1509,17 +1510,21 @@ updateAlbumControls();
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let albumPauseUntil = 0;
 window.setInterval(() => {
-  if (reduceMotion.matches || document.visibilityState !== "visible" || byId("memories").hidden || Date.now() < albumPauseUntil) return;
+  if (document.visibilityState !== "visible" || byId("memories").hidden || Date.now() < albumPauseUntil) return;
   moveAlbum(1, true);
-}, 6500);
+}, 4500);
 
 const coverTrack = byId("hero-carousel-track");
 const coverCarousel = byId("hero-carousel");
 const featuredMemories = [
   { index: 4, period: "高中时光" },
-  { index: 13, period: "2025.01.14" },
+  { index: 12, period: "夜爬缙云山" },
+  { index: 7, period: "夜爬缙云山" },
+  { index: 8, period: "夜爬缙云山" },
+  { index: 16, period: "暑期故事分享" },
   { index: 18, period: "国庆" },
-  { index: 26, period: "2026.02.23" }
+  { index: 19, period: "Birthday party" },
+  { index: 21, period: "Birthday party" }
 ].map(item => ({ ...item, photo: birthday.memories[item.index] })).filter(item => item.photo && !item.photo.textOnly);
 for (const [order, item] of featuredMemories.entries()) {
   const slide = document.createElement("div");
@@ -1545,7 +1550,7 @@ function updateCoverCaption() {
   byId("hero-memory-date").textContent = item.period;
 }
 function moveCover(direction, automatic = false) {
-  if (!automatic) coverPauseUntil = Date.now() + 12000;
+  if (!automatic) coverPauseUntil = Date.now() + 3500;
   const index = activeCoverIndex();
   const next = (index + direction + featuredMemories.length) % featuredMemories.length;
   coverCarousel.scrollTo({ left: next * coverCarousel.clientWidth, behavior: reduceMotion.matches ? "instant" : "smooth" });
@@ -1553,7 +1558,7 @@ function moveCover(direction, automatic = false) {
 byId("hero-previous").addEventListener("click", () => moveCover(-1));
 byId("hero-next").addEventListener("click", () => moveCover(1));
 coverCarousel.addEventListener("scroll", updateCoverCaption, { passive: true });
-coverCarousel.addEventListener("pointerdown", () => { coverPauseUntil = Date.now() + 12000; }, { passive: true });
+coverCarousel.addEventListener("pointerdown", () => { coverPauseUntil = Date.now() + 3500; }, { passive: true });
 coverCarousel.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") { event.preventDefault(); moveCover(1); }
   if (event.key === "ArrowLeft") { event.preventDefault(); moveCover(-1); }
@@ -1561,9 +1566,9 @@ coverCarousel.addEventListener("keydown", event => {
 window.addEventListener("resize", () => coverCarousel.scrollTo({ left: activeCoverIndex() * coverCarousel.clientWidth, behavior: "instant" }));
 let coverPauseUntil = 0;
 window.setInterval(() => {
-  if (reduceMotion.matches || document.visibilityState !== "visible" || byId("hero").hidden || Date.now() < coverPauseUntil) return;
+  if (document.visibilityState !== "visible" || byId("hero").hidden || Date.now() < coverPauseUntil) return;
   moveCover(1, true);
-}, 7000);
+}, 5000);
 updateCoverCaption();
 const notesSection = byId("notes");
 const letterGallery = byId("letter-gallery");
