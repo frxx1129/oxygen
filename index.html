@@ -55,8 +55,16 @@ button:focus-visible{outline:2px solid #ffd19d;outline-offset:5px}
 .letter button:focus-visible{outline-color:#813e5e}
 dialog{width:min(calc(100% - 2rem),58rem);max-height:92svh;padding:.7rem;border:0;border-radius:.55rem;background:#2b1926;color:var(--ink)}
 dialog::backdrop{background:#180e17d9}
+dialog[open]{animation:photo-dialog-in .28s cubic-bezier(.2,.8,.2,1) both}
+dialog[open]::backdrop{animation:photo-backdrop-in .24s ease both}
+dialog.is-closing{animation:photo-dialog-out .2s ease-in both}
+dialog.is-closing::backdrop{animation:photo-backdrop-out .2s ease-in both}
+@keyframes photo-dialog-in{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes photo-dialog-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes photo-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes photo-backdrop-out{from{opacity:1}to{opacity:0}}
 dialog img{max-width:100%;max-height:74svh;object-fit:contain;display:block;margin:auto}
-dialog form{margin-top:.55rem;text-align:right}
+.photo-viewer-close{margin-top:.55rem;text-align:right}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .hero{min-height:100svh;display:grid;place-items:center;padding:2.5rem 0 3.4rem}
@@ -175,10 +183,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4
 .reader-paper{--page-turn:0deg;position:relative;isolation:isolate;min-height:56svh;padding:clamp(1.4rem,5vw,3.5rem);border:1px solid #e2cdb5;border-radius:.12rem;color:#3d2933;background-color:#fff9ef;background-image:linear-gradient(to right,transparent 2.05rem,#bd7e862e 2.08rem 2.11rem,transparent 2.14rem),repeating-linear-gradient(to bottom,transparent 0 1.85rem,#92758214 1.88rem 1.91rem);box-shadow:1px 3px 5px #100a123a,0 1.4rem 3.1rem #100a126e;transform-origin:left center;backface-visibility:hidden;touch-action:pan-y;cursor:grab}
 .reader-paper::after{content:"";position:absolute;z-index:-1;right:0;top:0;width:2rem;height:2rem;background:linear-gradient(225deg,#d9c5ad 0 49%,#fff9ef 51%);box-shadow:-1px 1px 3px #372a2518}
 .reader-paper.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none;transition:none;will-change:transform;transform:perspective(1100px) translateX(var(--drag-x,0px)) rotateY(var(--drag-angle,0deg))}
+.reader-paper.is-settling{transition:transform .22s cubic-bezier(.2,.75,.25,1)}
 .reader-paper.turn-forward{animation:turn-forward .48s cubic-bezier(.22,.72,.25,1) both}
 .reader-paper.turn-backward{animation:turn-backward .48s cubic-bezier(.22,.72,.25,1) both}
 @keyframes turn-forward{0%{transform:perspective(1100px) rotateY(-18deg) translateX(14px);opacity:.45}100%{transform:perspective(1100px) rotateY(0) translateX(0);opacity:1}}
 @keyframes turn-backward{0%{transform:perspective(1100px) rotateY(18deg) translateX(-14px);opacity:.45}100%{transform:perspective(1100px) rotateY(0) translateX(0);opacity:1}}
+.reader-paper.turn-forward .reader-page-content{animation:page-content-forward .34s .08s cubic-bezier(.2,.75,.25,1) both}
+.reader-paper.turn-backward .reader-page-content{animation:page-content-backward .34s .08s cubic-bezier(.2,.75,.25,1) both}
+@keyframes page-content-forward{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes page-content-backward{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 .reader-paper-header{display:flex;justify-content:space-between;align-items:start;gap:1rem;border-bottom:1px solid #d7bdc0;padding:0 0 .9rem;margin:0 0 1.2rem;color:#75485f}
 .reader-paper-header h3{font:600 1.4rem/1.4 Georgia,"Microsoft YaHei",SimSun,serif;margin:0;color:#432936}
 .reader-paper-header time{text-align:right;font-size:.83rem;white-space:nowrap}
@@ -338,8 +351,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .album-text-only span{max-width:26em;font-size:clamp(.85rem,1.7vw,1.05rem);line-height:1.9;white-space:pre-line}
 .album-photo.text-entry figcaption{display:none}
 .album-photo figcaption{overflow:hidden;color:#6f5961;font:500 .83rem/1.4 var(--font-text);text-overflow:ellipsis;white-space:nowrap}
-.album-spread.turning .album-page:last-child{animation:album-page-turn .48s cubic-bezier(.2,.7,.2,1) both;transform-origin:left center}
-@keyframes album-page-turn{0%{transform:rotateY(0);opacity:1}45%{opacity:.72}100%{transform:rotateY(-8deg);opacity:1}}
+.album-spread.turning .album-photo{animation:album-photo-arrive .34s cubic-bezier(.2,.75,.25,1) var(--photo-delay,0ms) both}
+.album-spread.turning-forward .album-page:last-child{animation:album-page-forward .44s cubic-bezier(.2,.7,.2,1) both;transform-origin:left center}
+.album-spread.turning-backward .album-page:first-child{animation:album-page-backward .44s cubic-bezier(.2,.7,.2,1) both;transform-origin:right center}
+@keyframes album-photo-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes album-page-forward{0%{transform:rotateY(0);opacity:1}42%{opacity:.78}100%{transform:rotateY(-9deg);opacity:1}}
+@keyframes album-page-backward{0%{transform:rotateY(0);opacity:1}42%{opacity:.78}100%{transform:rotateY(9deg);opacity:1}}
 .album-hint{margin:.8rem 0 0;text-align:center;color:var(--p-muted);font-size:.83rem}
 .album-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.15rem auto 0}
 .album-controls .pill{min-width:7rem;background:transparent;color:var(--p-ink);border-color:#1113}
@@ -451,10 +468,12 @@ dialog::backdrop{background:#1119}
   .album-photo-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:1rem;height:auto}
   .album-frame{aspect-ratio:1.5;padding:.35rem}
   .album-photo figcaption{font-size:.86rem;line-height:1.5;white-space:normal}
-  .album-spread.turning .album-page:last-child{transform-origin:center top;animation:album-page-turn-mobile .36s ease both}
+  .album-spread.turning-forward .album-page:last-child{transform-origin:center top;animation:album-page-forward-mobile .36s ease both}
+  .album-spread.turning-backward .album-page:first-child{transform-origin:center top;animation:album-page-backward-mobile .36s ease both}
   .letter-gallery::before{display:none}
 }
-@keyframes album-page-turn-mobile{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes album-page-forward-mobile{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes album-page-backward-mobile{from{opacity:.55;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){
   .cover h1{font-size:clamp(2.1rem,8vw,2.55rem);line-height:1.2;padding-inline:.25rem}
   .desk{min-height:34rem}
@@ -689,7 +708,7 @@ dialog::backdrop{background:#1119}
     <figure><img id="large-photo" alt=""><figcaption id="large-photo-date"></figcaption></figure>
     <div class="photo-viewer-copy"><h2 id="large-photo-title"></h2><p id="large-photo-caption"></p></div>
   </div>
-  <form method="dialog"><button class="pill">关闭照片</button></form>
+  <div class="photo-viewer-close"><button class="pill" id="close-photo-viewer" type="button">关闭照片</button></div>
 </dialog>
 <script>
 const birthday = {
@@ -793,6 +812,7 @@ function photoButton(photo) {
     byId("large-photo-title").textContent = photo.title || "";
     byId("large-photo-caption").textContent = photo.caption || "";
     byId("large-photo-date").textContent = photo.date || "";
+    viewer.classList.remove("is-closing");
     viewer.showModal();
   });
   return enlarge;
@@ -806,9 +826,10 @@ for (const line of birthday.message) {
   byId("message").append(paragraph);
 }
 let albumIndex = 0;
-function makeAlbumPhoto(photo, index) {
+function makeAlbumPhoto(photo, index, staggerIndex = 0) {
   const figure = document.createElement("figure");
   figure.className = "album-photo" + (photo.textOnly ? " text-entry" : "");
+  figure.style.setProperty("--photo-delay", `${staggerIndex * 45}ms`);
   const frame = document.createElement("div");
   frame.className = "album-frame";
   if (photo.textOnly) {
@@ -833,7 +854,7 @@ function makeAlbumPhoto(photo, index) {
   figure.append(frame, caption);
   return figure;
 }
-function showAlbum() {
+function showAlbum(direction = 0) {
   const pages = Math.max(1, Math.ceil(birthday.memories.length / 4));
   const first = albumIndex * 4;
   const spreadPhotos = birthday.memories.slice(first, first + 4);
@@ -842,22 +863,24 @@ function showAlbum() {
   const rightIndexes = mobileLayout ? [2, 3] : [1, 3];
   const renderIndexes = indexes => indexes
     .filter(index => spreadPhotos[index])
-    .map(index => makeAlbumPhoto(spreadPhotos[index], first + index));
+    .map((index, slot) => makeAlbumPhoto(spreadPhotos[index], first + index, slot));
   byId("album-left").replaceChildren(...renderIndexes(leftIndexes));
   byId("album-right").replaceChildren(...renderIndexes(rightIndexes));
   byId("album-count").textContent = String(albumIndex + 1).padStart(2, "0") + " / " + String(pages).padStart(2, "0");
   byId("album-previous").disabled = albumIndex === 0;
   byId("album-next").disabled = albumIndex >= pages - 1;
   const spread = byId("album-spread");
-  spread.classList.remove("turning");
-  void spread.offsetWidth;
-  spread.classList.add("turning");
+  spread.classList.remove("turning", "turning-forward", "turning-backward");
+  if (direction) {
+    void spread.offsetWidth;
+    spread.classList.add("turning", direction > 0 ? "turning-forward" : "turning-backward");
+  }
 }
 for (const [id, direction] of [["album-previous", -1], ["album-next", 1]]) {
   byId(id).addEventListener("click", () => {
     const pages = Math.max(1, Math.ceil(birthday.memories.length / 4));
     albumIndex = Math.max(0, Math.min(pages - 1, albumIndex + direction));
-    showAlbum();
+    showAlbum(direction);
   });
 }
 let albumPointerX = null;
@@ -1007,8 +1030,11 @@ byId("reader-next").addEventListener("click", () => {
   renderLetterPage("forward");
 });
 let pageDrag = null;
+let pageSettleTimer;
 readerPaper.addEventListener("pointerdown", (event) => {
   if (!event.isPrimary || event.button !== 0) return;
+  clearTimeout(pageSettleTimer);
+  readerPaper.classList.remove("is-settling");
   pageDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
 });
 readerPaper.addEventListener("pointermove", (event) => {
@@ -1035,9 +1061,20 @@ function finishPageDrag(event, allowTurn = true) {
   if (!didDrag) return;
   event.preventDefault();
   readerPaper.classList.remove("is-dragging");
+  const canTurn = allowTurn && Math.abs(dx) >= 58 &&
+    ((dx < 0 && letterPageIndex < letterPages.length - 1) || (dx > 0 && letterPageIndex > 0));
+  if (!canTurn) {
+    readerPaper.classList.add("is-settling");
+    requestAnimationFrame(() => {
+      readerPaper.style.removeProperty("--drag-x");
+      readerPaper.style.removeProperty("--drag-angle");
+    });
+    clearTimeout(pageSettleTimer);
+    pageSettleTimer = setTimeout(() => readerPaper.classList.remove("is-settling"), 260);
+    return;
+  }
   readerPaper.style.removeProperty("--drag-x");
   readerPaper.style.removeProperty("--drag-angle");
-  if (!allowTurn || Math.abs(dx) < 58) return;
   if (dx < 0 && letterPageIndex < letterPages.length - 1) {
     letterPageIndex += 1;
     renderLetterPage("forward");
@@ -1114,8 +1151,25 @@ byId("close").addEventListener("click", () => {
   window.scrollTo(0, 0);
   openButton.focus({ preventScroll: true });
 });
+function closePhotoViewer() {
+  if (!viewer.open || viewer.classList.contains("is-closing")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    viewer.close();
+    return;
+  }
+  viewer.classList.add("is-closing");
+}
+byId("close-photo-viewer").addEventListener("click", closePhotoViewer);
+viewer.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closePhotoViewer();
+});
+viewer.addEventListener("animationend", (event) => {
+  if (event.target === viewer && event.animationName === "photo-dialog-out" && viewer.open) viewer.close();
+});
+viewer.addEventListener("close", () => viewer.classList.remove("is-closing"));
 viewer.addEventListener("click", (event) => {
-  if (event.target === viewer) viewer.close();
+  if (event.target === viewer) closePhotoViewer();
 });
 window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || viewer.open) return;
