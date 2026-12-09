@@ -319,8 +319,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .chapter h2{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.1rem);font-weight:500;letter-spacing:-.025em;color:var(--p-ink)}
 .chapter .eyebrow{color:var(--p-accent)}
 .chapter:not([hidden]){animation:chapter-arrive .32s ease both}
-.chapter-return{position:fixed;z-index:20;top:max(1rem,env(safe-area-inset-top));left:max(1rem,env(safe-area-inset-left));margin:0;min-height:42px;padding:.55rem .9rem;border-color:#c34d7a55;border-radius:999px;background:#fffafcf0;color:var(--p-accent);text-underline-offset:5px;backdrop-filter:blur(10px)}
-.chapter-return:hover{color:#9d365e}
+.chapter-return{position:fixed;z-index:20;top:max(1rem,env(safe-area-inset-top));left:max(1rem,env(safe-area-inset-left));margin:0;min-height:42px;padding:.5rem .75rem;border:1px solid #c34d7a30;border-radius:999px;background:#fffafce8;color:var(--p-accent);text-decoration:none;backdrop-filter:blur(10px);box-shadow:0 2px 8px #40202b12}
+.chapter-return:hover{color:#9d365e;background:#fff}
 .memory-card{min-height:18rem;grid-template-columns:1.15fr 1fr;gap:clamp(1.4rem,4vw,3.5rem);overflow:visible;border:0;border-radius:0;background:transparent;color:var(--p-ink)}
 .memory-image{min-height:18rem;background:#f8e8ee}
 .memory-year{color:var(--p-accent);font-family:var(--font-display)}
@@ -533,7 +533,7 @@ dialog::backdrop{background:#1119}
   </article>
   </section>
   <div class="chapters wrap">
-    <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">↖</span>返回首页</a>
+    <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">←</span>返回上一级</a>
     <section class="chapter wrap" id="memories" aria-labelledby="memories-title" tabindex="-1" hidden>
       <p class="eyebrow">2018 — 2026</p>
       <h2 id="memories-title">老照片</h2>
@@ -550,7 +550,6 @@ dialog::backdrop{background:#1119}
       <p class="guestbook-intro">不用登录，写下想说的话。留言会显示发送时间。</p>
       <div class="guestbook">
         <form class="guestbook-form" id="guestbook-form">
-          <label>怎么称呼你 <input id="guestbook-name" name="name" maxlength="30" autocomplete="nickname" placeholder="留空也可以"></label>
           <label>想说的话 <textarea id="guestbook-message" name="message" maxlength="280" required placeholder="最多 280 字"></textarea></label>
           <label class="honeypot" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off"></label>
           <button class="pill" id="guestbook-submit" type="submit">发送留言</button>
@@ -564,7 +563,7 @@ dialog::backdrop{background:#1119}
       <div class="letter-gallery-intro" id="letter-gallery-intro"><p class="gallery-whisper">大大小小收录了点，有些找不到了……慢慢补齐</p></div>
       <div class="letter-gallery" id="letter-gallery" aria-label="按日期排列的信纸"></div>
       <div class="letter-reader" id="letter-reader" hidden>
-        <div class="reader-toolbar"><button class="reader-back" id="reader-back" type="button" aria-label="返回信纸列表"><span aria-hidden="true">←</span><span>回到信纸堆</span></button><span class="reader-position" id="reader-date"></span></div>
+        <div class="reader-toolbar"><span class="reader-position" id="reader-date"></span></div>
         <article class="reader-paper" id="reader-paper" aria-live="polite">
           <header class="reader-paper-header"><h3 id="reader-title"></h3><time id="reader-paper-date"></time></header>
           <div class="reader-page-content" id="reader-page-content"></div>
@@ -1012,7 +1011,7 @@ function openLetterReader(entry, paragraphs, title, button) {
   letterGallery.hidden = true;
   letterReader.hidden = false;
   renderLetterPage();
-  byId("reader-back").focus({ preventScroll: true });
+  chapterReturn.focus({ preventScroll: true });
 }
 
 function closeLetterReader() {
@@ -1023,7 +1022,11 @@ function closeLetterReader() {
 }
 
 buildLetterGallery();
-byId("reader-back").addEventListener("click", closeLetterReader);
+chapterReturn.addEventListener("click", (event) => {
+  if (letterReader.hidden) return;
+  event.preventDefault();
+  closeLetterReader();
+});
 byId("reader-prev").addEventListener("click", () => {
   if (letterPageIndex === 0) return;
   letterPageIndex -= 1;
@@ -1162,14 +1165,12 @@ function renderGuestbook(messages) {
     const article = document.createElement("article");
     article.className = "guestbook-entry";
     const header = document.createElement("header");
-    const name = document.createElement("strong");
-    name.textContent = item.name || "访客";
     const time = document.createElement("time");
     time.dateTime = item.created_at;
     time.textContent = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(item.created_at));
     const message = document.createElement("p");
     message.textContent = item.message;
-    header.append(name, time);
+    header.append(time);
     article.append(header, message);
     guestbookList.append(article);
   }
@@ -1202,7 +1203,7 @@ guestbookForm.addEventListener("submit", async (event) => {
     const response = await fetch(guestbookApi, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name: form.get("name"), message: form.get("message"), website: form.get("website") }),
+      body: JSON.stringify({ message: form.get("message"), website: form.get("website") }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "发送失败，请稍后再试。");
