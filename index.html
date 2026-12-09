@@ -816,6 +816,82 @@ dialog{border:1px solid #d7c7b2;border-radius:1px;background:#f8f2e8;color:#2828
 dialog::backdrop{background:#0e1713d9;backdrop-filter:blur(7px)}
 dialog .pill{border-radius:2px}
 .skip-link{background:#733b2c;color:#fff7e8}
+.hero-carousel{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.hero-carousel::-webkit-scrollbar{display:none}
+.hero-carousel-track{display:flex;width:100%;height:100%}
+.hero-carousel-slide{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.hero-carousel-image{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.hero-carousel-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.86) contrast(1.02);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hero-carousel-slide:hover img{transform:scale(1.025)}
+.hero-carousel-controls{display:flex;gap:.45rem;margin-top:.45rem;pointer-events:auto}
+.hero-arrow{position:relative;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #fff0d5a8;border-radius:50%;background:#26372ddd;color:#fff6e5;font-size:1.08rem;line-height:1;box-shadow:0 5px 16px #10171350;cursor:pointer;backdrop-filter:blur(10px);pointer-events:auto;transition:background .2s,transform .2s,border-color .2s}
+.hero-arrow:hover,.hero-arrow:focus-visible{background:#a45b43;border-color:#f0d8af;transform:translateY(-2px) scale(1.04)}
+.hero-memory figcaption{pointer-events:none}
+.chapters{width:min(calc(100% - 3rem),76rem)}
+.chapter{position:relative;isolation:isolate;overflow:hidden;margin:clamp(2.5rem,7vw,6rem) auto;padding:clamp(1.5rem,4.5vw,4rem);border:1px solid #d2c5b5;border-top:4px solid #a45b43;background:radial-gradient(ellipse at 100% 0,#e7dccb80,transparent 35%),#f8f3eb;box-shadow:0 24px 70px #43352a18;color:#1d2723}
+.chapter::before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(#4a3c300c .5px,transparent .8px);background-size:5px 5px;pointer-events:none}
+.chapter-return{position:relative;z-index:1;width:max-content;min-width:0;min-height:48px;margin:0 0 2.2rem;padding:.6rem .95rem;border:1px solid #bda98e;border-radius:2px;background:#f3ebdd;color:#24342b;box-shadow:0 5px 16px #3b2d2112;font-size:.88rem;letter-spacing:.03em;transition:background .2s,color .2s,transform .2s,border-color .2s}
+.chapter-return:hover,.chapter-return:focus-visible{transform:translateY(-2px);border-color:#a45b43;background:#24342b;color:#fff7e8;box-shadow:0 8px 18px #17201b28}
+.chapter .eyebrow{margin:.1rem 0 .7rem;color:#a45b43;font-size:.68rem;letter-spacing:.22em}
+.chapter h2{margin:0 0 .75rem;color:#19251f;font:400 clamp(3rem,7vw,5.2rem)/.95 var(--font-display);letter-spacing:-.035em}
+.album-hint{margin:.2rem 0 1.6rem;color:#6e6e64;font-size:.92rem;text-align:left}
+.album-spread{display:flex;gap:1.25rem;max-width:none;margin:0;padding:.55rem .2rem 1.3rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-padding-inline:.2rem;scrollbar-width:thin;scrollbar-color:#a45b43 #e7ddcf;-webkit-overflow-scrolling:touch;filter:none}
+.album-spread::-webkit-scrollbar{height:9px}.album-spread::-webkit-scrollbar-track{background:#e7ddcf}.album-spread::-webkit-scrollbar-thumb{border:2px solid #e7ddcf;border-radius:8px;background:#a45b43}
+.album-photo{flex:0 0 min(74%,25rem);scroll-snap-align:start;scroll-snap-stop:always;min-width:0;margin:0;gap:.65rem}
+.album-frame{aspect-ratio:1.2;padding:.65rem;background:#fffdf8;border:1px solid #ded3c5;box-shadow:0 10px 24px #392d2419}
+.album-frame>button img{object-fit:cover}
+.album-frame>button img.contain{object-fit:contain;background:#f5f0e8}
+.album-frame.text-only{aspect-ratio:1.2;background:linear-gradient(145deg,#fffaf0,#eee2d0);border-color:#d6c6af}
+.album-text-only{color:#5a4b3c}.album-text-only strong{color:#a45b43}
+.album-photo figcaption{padding:.1rem .2rem;color:#635a4f;font-size:.84rem}
+.album-controls{gap:.8rem;margin:1rem auto 0}
+.album-controls .pill{min-width:8.5rem;min-height:46px;border:1px solid #a45b43;border-radius:2px;background:#f0e8da;color:#4f3d31;box-shadow:none}
+.album-controls .pill:hover:not(:disabled){background:#e5d6c2;color:#733b2c;box-shadow:0 5px 14px #42302617}
+.album-count{min-width:5rem;color:#71685d;font-variant-numeric:tabular-nums}
+.album-scroll-hint{margin:.55rem 0 0;color:#777064;font-size:.78rem;text-align:center;letter-spacing:.04em}
+.letter-gallery-intro{max-width:44rem;margin:0 0 1rem;text-align:left}
+.letter-gallery-intro .gallery-whisper{margin:0;color:#66685e;font-size:.95rem;line-height:1.8}
+.letter-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:1rem 0 1.5rem;perspective:1300px}
+.letter-slip,.letter-slip:nth-child(n){min-height:16rem;padding:1.1rem 1.15rem;border:1px solid #ddd1c0;border-top:3px solid #b1684e;border-radius:1px;background:linear-gradient(145deg,#fffdf7,#f3ebdf);box-shadow:0 8px 20px #392d2412;transform:perspective(1000px) rotate(var(--tilt,0deg));transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+.letter-slip::after{background:linear-gradient(225deg,#e4d5c1 0 49%,#f7f1e7 51%)}
+.letter-slip:hover,.letter-slip:focus-visible{transform:perspective(1000px) translateY(-7px) rotate(0) rotateX(2deg);border-color:#bc8a6b;box-shadow:0 18px 28px #392d2424}
+.letter-slip time{color:#a45b43;letter-spacing:.1em}.letter-slip strong{font:500 1.45rem/1.2 var(--font-display);color:#222c26}.letter-slip .slip-excerpt{color:#60574d}
+.letter-reader{max-width:58rem;margin:1.2rem auto 0}
+.reader-toolbar{margin-bottom:.7rem}.reader-position,.reader-page-count,.reader-drag-hint{color:#71685d}
+.reader-back{color:#733b2c}
+.reader-paper{border-color:#ddcdb8;background-color:#fbf6ea;box-shadow:0 18px 42px #34271b21}
+.reader-paper-header h3{font-family:var(--font-display);font-size:2rem}.reader-page-content p{color:#342c27}
+.reader-controls .page-control{border:1px solid #bda99a;border-radius:2px;background:#f9f5ee;color:#26342d;box-shadow:none}
+.reader-controls .next-page{border-color:#713b2b;background:#713b2b;color:#fff}
+.reader-drag-hint{font-size:.82rem}
+.notes details,.notes .diary-entry{border-color:#d4c6b6;background:transparent;color:#1d2723}
+.notes .diary-entry{margin-top:.65rem;border-top:1px solid #d4c6b6}
+.diary-entry summary,.notes summary{min-height:52px;color:#24342b}
+.entry-time{color:#a45b43}.notes .diary-text p{color:#38372f;line-height:1.9}
+.notes .diary-text .reading-note{border-left-color:#a45b43;background:#efe4db;color:#5c463e}
+@media(max-width:760px){
+ .chapters{width:min(calc(100% - 1.5rem),76rem)}
+ .chapter{margin:1.8rem auto;padding:1.35rem .95rem 1.6rem;border-top-width:3px}
+ .chapter-return{margin-bottom:1.55rem}
+ .album-spread{gap:.8rem;padding-bottom:1rem}
+ .album-photo{flex-basis:84%;max-width:25rem}
+ .album-frame{aspect-ratio:1.08;padding:.48rem}
+ .album-frame.text-only{aspect-ratio:1.08}
+ .album-controls{gap:.45rem}.album-controls .pill{min-width:7rem;padding:.5rem .65rem;font-size:.85rem}
+ .letter-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .letter-slip,.letter-slip:nth-child(n){min-height:14rem;padding:.95rem .8rem}
+ .letter-slip strong{font-size:1.18rem}.letter-slip .slip-excerpt{font-size:.78rem}
+ .reader-paper-header h3{font-size:1.55rem}
+}
+@media(max-width:420px){
+ .hero-arrow{width:44px;height:44px}
+ .chapter{padding:1.1rem .75rem 1.3rem}
+ .album-photo{flex-basis:88%}
+ .album-controls .pill{min-width:6.5rem;padding:.45rem .5rem;font-size:.8rem}
+ .letter-gallery{grid-template-columns:1fr;gap:.7rem}
+ .letter-slip,.letter-slip:nth-child(n){min-height:0;padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-carousel{scroll-behavior:auto}.hero-carousel-slide img,.album-photo,.chapter{animation:none!important;transition:none!important}}
 @media(max-width:900px){
   .cover{grid-template-columns:minmax(16rem,.8fr) minmax(23rem,1.2fr);gap:2rem;width:min(calc(100% - 4rem),79rem)}
   .cover .oxygen{font-size:clamp(4.7rem,10vw,7.3rem)}
@@ -898,9 +974,11 @@ dialog .pill{border-radius:2px}
     <p class="date">8years <img class="duck-mini duck-mark" src="images/psyduck-flex.jpg" alt=""></p>
     </div>
     <div class="cover-stage">
-    <figure class="hero-memory">
-      <img src="images/27-meetup-2026-02-23.jpg" alt="和朋友在灯火下的合影">
-      <figcaption><span>MEMORY NO. 08</span><strong>难得见面</strong><time datetime="2026-02-23">2026.02.23</time></figcaption>
+    <figure class="hero-memory" aria-label="精选回忆，可横向滑动浏览">
+      <div class="hero-carousel" id="hero-carousel" tabindex="0" aria-label="封面照片轮播">
+        <div class="hero-carousel-track" id="hero-carousel-track"></div>
+      </div>
+      <figcaption><span id="hero-memory-number">MEMORY NO. 01</span><strong id="hero-memory-title">成人礼那天</strong><time id="hero-memory-date">高中时光</time><span class="hero-carousel-controls"><button class="hero-arrow hero-arrow-previous" id="hero-previous" type="button" aria-label="上一张封面照片">←</button><button class="hero-arrow hero-arrow-next" id="hero-next" type="button" aria-label="下一张封面照片">→</button></span></figcaption>
     </figure>
     <div class="desk">
     <div class="post">
@@ -931,11 +1009,9 @@ dialog .pill{border-radius:2px}
       <p class="eyebrow">2018 — 2026</p>
       <h2 id="memories-title">老照片</h2>
       <p class="album-hint">慢慢完善中，图片慢慢补齐中……</p>
-      <div class="album-spread" id="album-spread" aria-live="polite" aria-label="老照片相册">
-        <section class="album-page" aria-label="相册左页"><div class="album-photo-grid" id="album-left"></div></section>
-        <section class="album-page" aria-label="相册右页"><div class="album-photo-grid" id="album-right"></div></section>
-      </div>
-      <div class="album-controls"><button id="album-previous" class="pill" type="button">上一页</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button">下一页</button></div>
+      <div class="album-spread" id="album-spread" aria-label="老照片横向滚动相册" tabindex="0"></div>
+      <div class="album-controls"><button id="album-previous" class="pill" type="button" aria-label="向前浏览照片">← 前一张</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button" aria-label="向后浏览照片">后一张 →</button></div>
+      <p class="album-scroll-hint">左右滑动，慢慢翻看这些年</p>
     </section>
     <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
       <a href="#home" class="chapter-return" id="notes-return"><span aria-hidden="true">←</span><span id="notes-return-label">返回首页</span></a>
@@ -1119,7 +1195,7 @@ const birthday = {
   ],
   signature: "你永远的 passerby，黄鸭",
   letterDate: "2026年12月8日3点30分",
-  // 收到照片后在此按顺序填写路径和说明；每次摊开显示四张，照片可点开放大。
+  // 按照片收到顺序排列；照片在滚动相册里可点开放大。
   memories: [
     { title: "初中毕业照", date: "2021 年 5 月", caption: "初中毕业照啊，好像有点模糊了……过段时间找找原图。", src: "images/01-middle-school-graduation.jpg" },
     { title: "那颗球", caption: "这是你送的那个球，坏消息是我打了2次就被别人偷了TAT……", src: "images/02-gift-basketball.jpg" },
@@ -1240,9 +1316,11 @@ if (birthday.background) {
 }
 function photoButton(photo) {
   const image = new Image();
-  image.src = photo.src;
   image.alt = photo.title;
+  image.loading = "lazy";
+  image.decoding = "async";
   if (photo.fit === "contain") image.classList.add("contain");
+  image.src = photo.src;
   const enlarge = document.createElement("button");
   enlarge.type = "button";
   enlarge.setAttribute("aria-label", "放大照片：" + photo.title);
@@ -1295,51 +1373,105 @@ function makeAlbumPhoto(photo, index, staggerIndex = 0) {
   figure.append(frame, caption);
   return figure;
 }
-function showAlbum(direction = 0) {
-  const pages = Math.max(1, Math.ceil(birthday.memories.length / 4));
-  const first = albumIndex * 4;
-  const spreadPhotos = birthday.memories.slice(first, first + 4);
-  const mobileLayout = matchMedia("(max-width: 650px)").matches;
-  const leftIndexes = mobileLayout ? [0, 1] : [0, 2];
-  const rightIndexes = mobileLayout ? [2, 3] : [1, 3];
-  const renderIndexes = indexes => indexes
-    .filter(index => spreadPhotos[index])
-    .map((index, slot) => makeAlbumPhoto(spreadPhotos[index], first + index, slot));
-  byId("album-left").replaceChildren(...renderIndexes(leftIndexes));
-  byId("album-right").replaceChildren(...renderIndexes(rightIndexes));
-  byId("album-count").textContent = String(albumIndex + 1).padStart(2, "0") + " / " + String(pages).padStart(2, "0");
-  byId("album-previous").disabled = albumIndex === 0;
-  byId("album-next").disabled = albumIndex >= pages - 1;
-  const spread = byId("album-spread");
-  spread.classList.remove("turning", "turning-forward", "turning-backward");
-  if (direction) {
-    void spread.offsetWidth;
-    spread.classList.add("turning", direction > 0 ? "turning-forward" : "turning-backward");
-  }
+const albumSpread = byId("album-spread");
+const albumPrevious = byId("album-previous");
+const albumNext = byId("album-next");
+albumSpread.replaceChildren(...birthday.memories.map((photo, index) => makeAlbumPhoto(photo, index, index % 6)));
+function albumCardStep() {
+  const card = albumSpread.querySelector(".album-photo");
+  if (!card) return 0;
+  return card.getBoundingClientRect().width + parseFloat(getComputedStyle(albumSpread).columnGap || "0");
 }
-for (const [id, direction] of [["album-previous", -1], ["album-next", 1]]) {
-  byId(id).addEventListener("click", () => {
-    const pages = Math.max(1, Math.ceil(birthday.memories.length / 4));
-    albumIndex = Math.max(0, Math.min(pages - 1, albumIndex + direction));
-    showAlbum(direction);
-  });
+function activeAlbumIndex() {
+  const step = albumCardStep();
+  return step ? Math.max(0, Math.min(birthday.memories.length - 1, Math.round(albumSpread.scrollLeft / step))) : 0;
 }
-let albumPointerX = null;
-byId("album-spread").addEventListener("pointerdown", event => {
-  albumPointerX = event.target.closest("button") ? null : event.clientX;
+function updateAlbumControls() {
+  albumIndex = activeAlbumIndex();
+  byId("album-count").textContent = String(albumIndex + 1).padStart(2, "0") + " / " + String(birthday.memories.length).padStart(2, "0");
+  albumPrevious.disabled = albumIndex === 0;
+  albumNext.disabled = albumIndex >= birthday.memories.length - 1;
+}
+function moveAlbum(direction, automatic = false) {
+  if (!automatic) albumPauseUntil = Date.now() + 12000;
+  const step = albumCardStep();
+  if (!step) return;
+  const atEnd = albumIndex >= birthday.memories.length - 1;
+  const atStart = albumIndex === 0;
+  if (automatic && direction > 0 && atEnd) {
+    albumSpread.scrollTo({ left: 0, behavior: reduceMotion.matches ? "instant" : "smooth" });
+  } else if (!automatic && (direction < 0 && atStart || direction > 0 && atEnd)) return;
+  else albumSpread.scrollBy({ left: direction * step, behavior: reduceMotion.matches ? "instant" : "smooth" });
+}
+albumPrevious.addEventListener("click", () => moveAlbum(-1));
+albumNext.addEventListener("click", () => moveAlbum(1));
+albumSpread.addEventListener("scroll", updateAlbumControls, { passive: true });
+albumSpread.addEventListener("pointerdown", () => { albumPauseUntil = Date.now() + 12000; }, { passive: true });
+albumSpread.addEventListener("focusin", () => { albumPauseUntil = Date.now() + 12000; });
+albumSpread.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight") { event.preventDefault(); moveAlbum(1); }
+  if (event.key === "ArrowLeft") { event.preventDefault(); moveAlbum(-1); }
 });
-byId("album-spread").addEventListener("pointerup", event => {
-  if (albumPointerX === null) return;
-  const delta = event.clientX - albumPointerX;
-  albumPointerX = null;
-  if (Math.abs(delta) < 65) return;
-  const control = byId(delta < 0 ? "album-next" : "album-previous");
-  if (!control.disabled) control.click();
+updateAlbumControls();
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let albumPauseUntil = 0;
+window.setInterval(() => {
+  if (reduceMotion.matches || document.visibilityState !== "visible" || byId("memories").hidden || Date.now() < albumPauseUntil) return;
+  moveAlbum(1, true);
+}, 6500);
+
+const coverTrack = byId("hero-carousel-track");
+const coverCarousel = byId("hero-carousel");
+const featuredMemories = [
+  { index: 4, period: "高中时光" },
+  { index: 13, period: "2025.01.14" },
+  { index: 18, period: "国庆" },
+  { index: 26, period: "2026.02.23" }
+].map(item => ({ ...item, photo: birthday.memories[item.index] })).filter(item => item.photo && !item.photo.textOnly);
+for (const [order, item] of featuredMemories.entries()) {
+  const slide = document.createElement("div");
+  slide.className = "hero-carousel-slide";
+  slide.setAttribute("role", "group");
+  slide.setAttribute("aria-roledescription", "幻灯片");
+  slide.setAttribute("aria-label", `${order + 1} / ${featuredMemories.length}：${item.photo.title}`);
+  slide.append(photoButton(item.photo));
+  slide.querySelector("button").className = "hero-carousel-image";
+  slide.querySelector("img").loading = order === 0 ? "eager" : "lazy";
+  coverTrack.append(slide);
+}
+function activeCoverIndex() {
+  const width = coverCarousel.clientWidth || 1;
+  return Math.max(0, Math.min(featuredMemories.length - 1, Math.round(coverCarousel.scrollLeft / width)));
+}
+function updateCoverCaption() {
+  const index = activeCoverIndex();
+  const item = featuredMemories[index];
+  if (!item) return;
+  byId("hero-memory-number").textContent = `MEMORY NO. ${String(index + 1).padStart(2, "0")}`;
+  byId("hero-memory-title").textContent = item.photo.title;
+  byId("hero-memory-date").textContent = item.period;
+}
+function moveCover(direction, automatic = false) {
+  if (!automatic) coverPauseUntil = Date.now() + 12000;
+  const index = activeCoverIndex();
+  const next = (index + direction + featuredMemories.length) % featuredMemories.length;
+  coverCarousel.scrollTo({ left: next * coverCarousel.clientWidth, behavior: reduceMotion.matches ? "instant" : "smooth" });
+}
+byId("hero-previous").addEventListener("click", () => moveCover(-1));
+byId("hero-next").addEventListener("click", () => moveCover(1));
+coverCarousel.addEventListener("scroll", updateCoverCaption, { passive: true });
+coverCarousel.addEventListener("pointerdown", () => { coverPauseUntil = Date.now() + 12000; }, { passive: true });
+coverCarousel.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight") { event.preventDefault(); moveCover(1); }
+  if (event.key === "ArrowLeft") { event.preventDefault(); moveCover(-1); }
 });
-showAlbum();
-const albumLayoutQuery = matchMedia("(max-width: 650px)");
-if (albumLayoutQuery.addEventListener) albumLayoutQuery.addEventListener("change", showAlbum);
-else albumLayoutQuery.addListener(showAlbum);
+window.addEventListener("resize", () => coverCarousel.scrollTo({ left: activeCoverIndex() * coverCarousel.clientWidth, behavior: "instant" }));
+let coverPauseUntil = 0;
+window.setInterval(() => {
+  if (reduceMotion.matches || document.visibilityState !== "visible" || byId("hero").hidden || Date.now() < coverPauseUntil) return;
+  moveCover(1, true);
+}, 7000);
+updateCoverCaption();
 const notesSection = byId("notes");
 const letterGallery = byId("letter-gallery");
 const letterReader = byId("letter-reader");
