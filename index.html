@@ -112,8 +112,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4
 .object-label,.object-action{position:relative;z-index:1}
 .object-label{font:500 1.22rem/1.4 Georgia,SimSun,serif;text-align:center}
 .object-action{font:italic .78rem/1.4 Georgia,SimSun,serif;letter-spacing:.04em;color:#846471;opacity:.9}
-.object-memory{--tilt:5deg;left:5%;bottom:4%}
-.object-letters{--tilt:4deg;right:5%;top:11%}
+.object-memory{--tilt:5deg;right:5%;bottom:4%}
 .object-note{--tilt:-6deg;left:3%;top:8%}
 .chapter:focus,.letter h1:focus{outline:2px solid var(--p-accent);outline-offset:5px}
 .chapter-return{width:max-content;min-width:12rem;min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:.65rem;margin:0 auto 1.2rem 0;padding:.65rem 1rem;border:1px solid #e7aec3;border-radius:.8rem;background:#fff8fb;color:#873d5c;text-decoration:none;box-shadow:0 4px 14px #7b315017;touch-action:manipulation}
@@ -135,8 +134,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4
   .object-label{font-size:1.02rem}
   .object-action{font-size:.7rem}
   .object-note{left:1%;top:1.5%}
-  .object-letters{right:1%;top:3.5%}
-  .object-memory{left:2%;bottom:1.5%}
+  .object-memory{right:1%;left:auto;top:auto;bottom:1.5%}
   .post .envelope{width:min(86%,18rem);margin:.6rem 0 .8rem}
   .hero{padding:2rem 0}
 }
@@ -291,24 +289,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .object-label{font-family:var(--font-display);font-size:1.35rem;font-weight:500;color:inherit}
 .object-action{font-family:var(--font-text);font-size:.82rem;font-style:normal;letter-spacing:.02em;color:var(--p-muted);opacity:1}
 .object-note{left:8%;top:14%}
-.object-letters{right:8%;top:16%}
-.object-memory{left:8%;bottom:13%}
-.object-note .object-label::before,.object-letters .object-label::before,.object-memory .object-label::before{display:block;margin-bottom:.1rem;color:var(--p-accent);font:500 .7rem/1.4 var(--font-text);letter-spacing:.12em}
-.object-note .object-label::before{content:"01"}.object-letters .object-label::before{content:"02"}.object-memory .object-label::before{content:"03"}
-.guestbook{width:min(100%,48rem);margin:0 auto;color:var(--paper-ink);background:linear-gradient(130deg,#fff9f1,#f9e9ed);padding:clamp(1.2rem,5vw,2.4rem);border:1px solid #f2cbd9;border-radius:1rem;box-shadow:0 1rem 3rem #120b124c}
-.guestbook-intro{color:#775a68;margin:.3rem 0 1.2rem}
-.guestbook-form{display:grid;gap:.75rem}
-.guestbook-form input,.guestbook-form textarea{width:100%;border:1px solid #d9b8c4;border-radius:.55rem;background:#fffdfb;color:#33232b;padding:.75rem .9rem;font:inherit}
-.guestbook-form textarea{min-height:7rem;resize:vertical}
-.guestbook-form .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.guestbook-form .pill{justify-self:start}
-.guestbook-status{min-height:1.5rem;color:#74455a;font-size:.92rem}
-.guestbook-list{display:grid;gap:.75rem;margin-top:1.35rem}
-.guestbook-entry{padding:.9rem 1rem;border-left:3px solid #d88da8;background:#fffdfacc;border-radius:.25rem .65rem .65rem .25rem;overflow-wrap:anywhere}
-.guestbook-entry header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;color:#765d67;font-size:.86rem}
-.guestbook-entry time{white-space:nowrap;font-size:.8rem}
-.guestbook-entry p{margin:.4rem 0 0;white-space:pre-wrap;line-height:1.75;color:#3d2b34}
-.guestbook-empty{color:#806b74;text-align:center;padding:1rem}
+.object-memory{right:8%;bottom:13%}
+.object-note .object-label::before,.object-memory .object-label::before{display:block;margin-bottom:.1rem;color:var(--p-accent);font:500 .7rem/1.4 var(--font-text);letter-spacing:.12em}
+.object-note .object-label::before{content:"01"}.object-memory .object-label::before{content:"02"}
 .object-link:active{transform:translateY(0);filter:none}
 .letter{width:min(100%,48rem);border:0;border-top:1px solid #c34d7a;background:#fffdfd;padding:clamp(1.5rem,6vw,4rem);box-shadow:0 16px 48px #11111112;animation:reveal .4s ease both}
 .letter .eyebrow{color:var(--p-accent)}
@@ -428,8 +411,8 @@ dialog::backdrop{background:#1119}
   .object-link{min-width:0;min-height:4rem;padding:.25rem .15rem .4rem;gap:.08rem}
   .object-label{font-size:1.08rem}
   .object-action{font-size:.72rem;max-width:8.5rem;text-align:center}
-  .object-note{left:2%;top:12%}.object-letters{right:2%;top:14%}
-  .object-memory{left:3%;bottom:10%}
+  .object-note{left:2%;top:12%}
+  .object-memory{right:3%;left:auto;top:auto;bottom:10%}
   .memory-card{grid-template-columns:1fr;gap:.8rem}
   .memory-image{min-height:15rem}
   .memory-copy{padding:.4rem 0}
@@ -517,8 +500,6 @@ dialog::backdrop{background:#1119}
     </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
-      <a class="object-link object-letters" href="#guestbook"><span class="object-label">talking</span></a>
-
       <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
     </nav>
     </div>
@@ -543,20 +524,6 @@ dialog::backdrop{background:#1119}
         <section class="album-page" aria-label="相册右页"><div class="album-photo-grid" id="album-right"></div></section>
       </div>
       <div class="album-controls"><button id="album-previous" class="pill" type="button">上一页</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button">下一页</button></div>
-    </section>
-    <section class="chapter wrap" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1" hidden>
-      <a href="#home" class="chapter-return"><span aria-hidden="true">←</span><span>返回首页</span></a>
-      <p class="eyebrow">02 · 留言</p>
-      <h2 id="guestbook-title">记录当下</h2>
-      <div class="guestbook">
-        <form class="guestbook-form" id="guestbook-form">
-          <label>想说的话 <textarea id="guestbook-message" name="message" maxlength="280" required placeholder="最多 280 字"></textarea></label>
-          <label class="honeypot" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="pill" id="guestbook-submit" type="submit">发送留言</button>
-          <div class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></div>
-        </form>
-        <div class="guestbook-list" id="guestbook-list" aria-live="polite"><p class="guestbook-empty">留言加载中……</p></div>
-      </div>
     </section>
     <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
       <a href="#home" class="chapter-return" id="notes-return"><span aria-hidden="true">←</span><span id="notes-return-label">返回首页</span></a>
@@ -735,7 +702,7 @@ const birthday = {
     "其实有好多好多话想说的，但是等到动笔的时候又不知道从何说起了。。",
     "首先实在对不起哈，我太疲惫了，这个大三过得我又累又忙，每天感觉连轴转。所以真的没有太多时间去给你准备这些了，明年拿到offer了绝对补起来！！",
     "不过，我做了个小网页。但是它还在不断完善中，后面会慢慢变好看的，一些排版和细节我还在慢慢抠。至于礼物的话，也恰好对上了哈，拆开就知道啦，也是一条围巾。",
-    "原谅我的敷衍哈，虽然我也挑了好久（主要是感觉白色太容易脏了，纠结了半天。。），但确实没有办法花太多心思为你准备。希望这个小网站算一个小惊喜吧。后面我会为它加上交互功能，没准你以后可以直接在上面给我留言呢，希望你会喜欢。",
+    "原谅我的敷衍哈，虽然我也挑了好久（主要是感觉白色太容易脏了，纠结了半天。。），但确实没有办法花太多心思为你准备。希望这个小网站算一个小惊喜吧。后面我会为它加上交互功能，希望你会喜欢。",
     "困死了，今天晚上还要去考试，唉怎么每次都是在你生日附近一堆ddl啊，真的撞得我头大。期待下一个一起过的生日，happy birthday oxygen!!"
   ],
   signature: "你永远的 passerby，黄鸭",
@@ -780,7 +747,7 @@ const envelope = byId("envelope");
 const openButton = byId("open");
 const hero = byId("hero");
 const viewer = byId("viewer");
-const pages = { home: hero, guestbook: byId("guestbook"), memories: byId("memories"), notes: byId("notes") };
+const pages = { home: hero, memories: byId("memories"), notes: byId("notes") };
 const chapterReturn = byId("notes-return");
 let openingTimer;
 
@@ -1150,86 +1117,6 @@ byId("close").addEventListener("click", () => {
 viewer.addEventListener("click", (event) => {
   if (event.target === viewer) viewer.close();
 });
-const guestbookApi = "https://oxygen.amber-shark-5627.chatgpt.site/api/messages";
-const guestbookForm = byId("guestbook-form");
-const guestbookList = byId("guestbook-list");
-const guestbookStatus = byId("guestbook-status");
-function renderGuestbook(messages) {
-  guestbookList.replaceChildren();
-  if (!messages.length) {
-    const empty = document.createElement("p");
-    empty.className = "guestbook-empty";
-    empty.textContent = "还没有留言，来写第一句吧。";
-    guestbookList.append(empty);
-    return;
-  }
-  for (const item of messages) {
-    const article = document.createElement("article");
-    article.className = "guestbook-entry";
-    const header = document.createElement("header");
-    const time = document.createElement("time");
-    time.dateTime = item.created_at;
-    time.textContent = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(item.created_at));
-    const message = document.createElement("p");
-    message.textContent = item.message;
-    header.append(time);
-    article.append(header, message);
-    guestbookList.append(article);
-  }
-}
-async function refreshGuestbook() {
-  try {
-    const response = await fetch(guestbookApi, { headers: { Accept: "application/json" }, cache: "no-store" });
-    if (!response.ok) throw new Error("留言服务暂时不可用");
-    const data = await response.json();
-    renderGuestbook(Array.isArray(data.messages) ? data.messages : []);
-    guestbookStatus.textContent = "留言每几秒自动更新。";
-  } catch {
-    if (!guestbookList.childElementCount || guestbookList.querySelector(".guestbook-empty")) {
-      guestbookList.replaceChildren();
-      const empty = document.createElement("p");
-      empty.className = "guestbook-empty";
-      empty.textContent = "暂时连不上留言服务，稍后再试试。";
-      guestbookList.append(empty);
-    }
-    guestbookStatus.textContent = "服务暂时无法连接，请稍后重试。";
-  }
-}
-guestbookForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const submit = byId("guestbook-submit");
-  const form = new FormData(guestbookForm);
-  submit.disabled = true;
-  guestbookStatus.textContent = "正在发送……";
-  try {
-    const response = await fetch(guestbookApi, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ message: form.get("message"), website: form.get("website") }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "发送失败，请稍后再试。");
-    guestbookForm.reset();
-    guestbookStatus.textContent = "留言送到了，谢谢你留下这句话。";
-    await refreshGuestbook();
-  } catch (error) {
-    guestbookStatus.textContent = error.message || "发送失败，请稍后再试。";
-  } finally {
-    submit.disabled = false;
-  }
-});
-let guestbookPoll;
-function syncGuestbookPolling() {
-  if (location.hash === "#guestbook") {
-    refreshGuestbook();
-    if (!guestbookPoll) guestbookPoll = window.setInterval(refreshGuestbook, 8000);
-  } else if (guestbookPoll) {
-    clearInterval(guestbookPoll);
-    guestbookPoll = undefined;
-  }
-}
-window.addEventListener("hashchange", syncGuestbookPolling);
-syncGuestbookPolling();
 window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || viewer.open) return;
   if (!letterReader.hidden) closeLetterReader();
