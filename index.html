@@ -1063,11 +1063,19 @@ dialog .pill{border:0;border-bottom:1px solid #d0ab72;background:transparent;col
 .hero-memory figcaption span:first-child{color:#e3c58e}
 .hero-memory .hero-carousel-controls{filter:drop-shadow(0 2px 7px #0009)}
 .hero-memory::after{inset:48% 0 0;background:linear-gradient(180deg,transparent 5%,#10171335 48%,#101713a6 100%)}
-.object-link{min-height:0;padding:.45rem .35rem;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;grid-template-columns:auto 1fr;column-gap:.7rem}
-.object-link::before{width:1.8rem;height:1.8rem;border:0;border-radius:50%;background:#d0ab72;color:#17231e}
-.object-label{font-size:1.2rem}
+.post{position:relative;left:auto;bottom:auto;width:min(100%,21rem);margin:2rem 0 0;transform:rotate(-3deg)}
+.post .envelope{width:min(100%,19rem);aspect-ratio:1.63;margin:0 0 .7rem}
+.post .pill{min-height:50px;padding:.65rem 1.35rem;font-size:.92rem;letter-spacing:.08em}
+.hero-memory{inset:.4rem 1rem 6.2rem 2rem}
+.desk-nav{inset:auto .5rem .2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.object-link{position:relative;display:grid;grid-template-columns:2rem 1fr;grid-template-rows:auto auto;align-items:center;justify-content:start;width:auto;min-height:4.5rem;aspect-ratio:auto;overflow:visible;padding:.35rem .3rem;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;text-align:left;column-gap:.65rem;row-gap:.12rem}
+.object-link::before{position:static;display:grid;place-items:center;grid-column:1;grid-row:1 / 3;width:1.8rem;height:1.8rem;border:0;border-radius:50%;background:#d0ab72;color:#17231e;font:600 .7rem/1 var(--font-text)}
+.object-note::before{content:"01"}
+.object-memory::before{content:"02"}
+.object-label{grid-column:2;grid-row:1;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.2}
 .object-action{color:#e0d5c4}
-.object-link:hover,.object-link:focus-visible{border:0;background:transparent;box-shadow:none;color:#e3c58e}
+.object-action{grid-column:2;grid-row:2;font-size:.8rem}
+.object-link:hover,.object-link:focus-visible{transform:translateY(-2px);border:0;background:transparent;box-shadow:none;color:#e3c58e}
 .music-controls{border:0;background:#17231e99;box-shadow:none;backdrop-filter:blur(10px)}
 .music-hint{background:transparent;border:0;box-shadow:none;color:#f3e9d6}
 .reader-paper{min-height:0;padding:clamp(1rem,4vw,2.2rem) 0;border:0;border-radius:0;background:transparent;background-image:none;box-shadow:none}
@@ -1085,17 +1093,26 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
  .album-photo{flex-basis:84%;max-width:25rem}
  .album-photo figcaption{right:.35rem;bottom:.35rem;left:.35rem;font-size:.76rem}
  .reader-paper{min-height:0;padding:1rem 0}
- .cover-stage{height:clamp(24rem,88vw,32rem);min-height:24rem}
- .hero{padding-bottom:1rem}
- .object-link{padding:.35rem .2rem;column-gap:.4rem}
+ .cover-stage{height:clamp(27rem,92vw,36rem);min-height:27rem}
+ .hero-memory{inset:.25rem .25rem 6.1rem .8rem}
+ .desk-nav{inset:auto .2rem .15rem;gap:.5rem}
+ .object-link{grid-template-columns:1.65rem 1fr;min-height:4.35rem;column-gap:.42rem;padding:.25rem .1rem}
  .object-link::before{width:1.5rem;height:1.5rem}
- .object-label{font-size:1.05rem}
+ .hero{padding-bottom:1rem}
+ .object-label{font-size:1.08rem}
+ .object-action{font-size:.66rem}
 }
 @media(max-width:420px){
  .chapters{padding:4.2rem .9rem 1.6rem}
  .album-photo{flex-basis:88%}
- .cover-stage{height:clamp(23rem,88vw,27rem);min-height:23rem}
- .object-action{font-size:.56rem}
+ .cover-stage{height:27rem;min-height:27rem}
+ .post{width:min(100%,17.5rem);margin-top:1.4rem}
+ .post .envelope{width:min(100%,16.5rem)}
+ .desk-nav{gap:.25rem}
+ .object-link{grid-template-columns:1.4rem 1fr;column-gap:.3rem}
+ .object-link::before{width:1.3rem;height:1.3rem}
+ .object-label{font-size:1rem}
+ .object-action{font-size:.58rem}
 }
 </style>
 </head>
@@ -1116,6 +1133,12 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
     <p class="eyebrow"><time datetime="2026-12-08">2026.12.08</time></p>
     <h1 id="welcome"><span class="oxygen">oxygen</span>21 岁生日快乐</h1>
     <p class="date">8years <img class="duck-mini duck-mark" src="images/psyduck-flex.jpg" alt=""></p>
+    <div class="post">
+    <button class="envelope" id="envelope" type="button" aria-label="拆开生日信" aria-controls="letter">
+      <span class="insert"></span><span class="fold"></span><span class="flap"></span><span class="seal" aria-hidden="true"><img class="duck-mark" src="images/psyduck-flex.jpg" alt=""></span>
+    </button>
+    <button class="pill" id="open" type="button" aria-controls="letter">拆开信封</button>
+    </div>
     </div>
     <div class="cover-stage">
     <figure class="hero-memory" aria-label="精选回忆">
@@ -1124,18 +1147,10 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
       </div>
       <figcaption><span id="hero-memory-number">MEMORY NO. 01</span><strong id="hero-memory-title">成人礼那天</strong><time id="hero-memory-date">高中时光</time><span class="hero-carousel-controls"><button class="hero-arrow hero-arrow-previous" id="hero-previous" type="button" aria-label="上一张封面照片">←</button><button class="hero-arrow hero-arrow-next" id="hero-next" type="button" aria-label="下一张封面照片">→</button></span></figcaption>
     </figure>
-    <div class="desk">
-    <div class="post">
-    <button class="envelope" id="envelope" type="button" aria-label="拆开生日信" aria-controls="letter">
-      <span class="insert"></span><span class="fold"></span><span class="flap"></span><span class="seal" aria-hidden="true"><img class="duck-mark" src="images/psyduck-flex.jpg" alt=""></span>
-    </button>
-    <button class="pill" id="open" type="button" aria-controls="letter">拆开信封</button>
-    </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
       <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
     </nav>
-    </div>
     </div>
   </section>
   <article id="letter" class="letter" aria-labelledby="greeting" hidden>
