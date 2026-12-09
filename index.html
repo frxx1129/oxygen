@@ -295,6 +295,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .object-memory{left:8%;bottom:13%}
 .object-note .object-label::before,.object-letters .object-label::before,.object-memory .object-label::before{display:block;margin-bottom:.1rem;color:var(--p-accent);font:500 .7rem/1.4 var(--font-text);letter-spacing:.12em}
 .object-note .object-label::before{content:"01"}.object-letters .object-label::before{content:"02"}.object-memory .object-label::before{content:"03"}
+.guestbook{width:min(100%,48rem);margin:0 auto;color:var(--paper-ink);background:linear-gradient(130deg,#fff9f1,#f9e9ed);padding:clamp(1.2rem,5vw,2.4rem);border:1px solid #f2cbd9;border-radius:1rem;box-shadow:0 1rem 3rem #120b124c}
+.guestbook-intro{color:#775a68;margin:.3rem 0 1.2rem}
+.guestbook-form{display:grid;gap:.75rem}
+.guestbook-form input,.guestbook-form textarea{width:100%;border:1px solid #d9b8c4;border-radius:.55rem;background:#fffdfb;color:#33232b;padding:.75rem .9rem;font:inherit}
+.guestbook-form textarea{min-height:7rem;resize:vertical}
+.guestbook-form .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.guestbook-form .pill{justify-self:start}
+.guestbook-status{min-height:1.5rem;color:#74455a;font-size:.92rem}
+.guestbook-list{display:grid;gap:.75rem;margin-top:1.35rem}
+.guestbook-entry{padding:.9rem 1rem;border-left:3px solid #d88da8;background:#fffdfacc;border-radius:.25rem .65rem .65rem .25rem;overflow-wrap:anywhere}
+.guestbook-entry header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;color:#765d67;font-size:.86rem}
+.guestbook-entry time{white-space:nowrap;font-size:.8rem}
+.guestbook-entry p{margin:.4rem 0 0;white-space:pre-wrap;line-height:1.75;color:#3d2b34}
+.guestbook-empty{color:#806b74;text-align:center;padding:1rem}
 .object-link:active{transform:translateY(0);filter:none}
 .letter{width:min(100%,48rem);border:0;border-top:1px solid #c34d7a;background:#fffdfd;padding:clamp(1.5rem,6vw,4rem);box-shadow:0 16px 48px #11111112;animation:reveal .4s ease both}
 .letter .eyebrow{color:var(--p-accent)}
@@ -503,6 +517,7 @@ dialog::backdrop{background:#1119}
     </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
+      <a class="object-link object-letters" href="#guestbook"><span class="object-label">留言</span><span class="object-action">留下几句话</span></a>
 
       <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
     </nav>
@@ -528,6 +543,21 @@ dialog::backdrop{background:#1119}
         <section class="album-page" aria-label="相册右页"><div class="album-photo-grid" id="album-right"></div></section>
       </div>
       <div class="album-controls"><button id="album-previous" class="pill" type="button">上一页</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button">下一页</button></div>
+    </section>
+    <section class="chapter wrap" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1" hidden>
+      <p class="eyebrow">02 · 留言</p>
+      <h2 id="guestbook-title">留句话吧</h2>
+      <p class="guestbook-intro">不用登录，写下想说的话。留言会显示发送时间。</p>
+      <div class="guestbook">
+        <form class="guestbook-form" id="guestbook-form">
+          <label>怎么称呼你 <input id="guestbook-name" name="name" maxlength="30" autocomplete="nickname" placeholder="留空也可以"></label>
+          <label>想说的话 <textarea id="guestbook-message" name="message" maxlength="280" required placeholder="最多 280 字"></textarea></label>
+          <label class="honeypot" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="pill" id="guestbook-submit" type="submit">发送留言</button>
+          <div class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></div>
+        </form>
+        <div class="guestbook-list" id="guestbook-list" aria-live="polite"><p class="guestbook-empty">留言加载中……</p></div>
+      </div>
     </section>
     <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
       <h2 id="notes-title">一些信件</h2>
@@ -750,7 +780,7 @@ const envelope = byId("envelope");
 const openButton = byId("open");
 const hero = byId("hero");
 const viewer = byId("viewer");
-const pages = { home: hero, memories: byId("memories"), notes: byId("notes") };
+const pages = { home: hero, guestbook: byId("guestbook"), memories: byId("memories"), notes: byId("notes") };
 const chapterReturn = byId("chapter-return");
 let openingTimer;
 
@@ -1115,6 +1145,88 @@ byId("close").addEventListener("click", () => {
 viewer.addEventListener("click", (event) => {
   if (event.target === viewer) viewer.close();
 });
+const guestbookApi = "https://oxygen.amber-shark-5627.chatgpt.site/api/messages";
+const guestbookForm = byId("guestbook-form");
+const guestbookList = byId("guestbook-list");
+const guestbookStatus = byId("guestbook-status");
+function renderGuestbook(messages) {
+  guestbookList.replaceChildren();
+  if (!messages.length) {
+    const empty = document.createElement("p");
+    empty.className = "guestbook-empty";
+    empty.textContent = "还没有留言，来写第一句吧。";
+    guestbookList.append(empty);
+    return;
+  }
+  for (const item of messages) {
+    const article = document.createElement("article");
+    article.className = "guestbook-entry";
+    const header = document.createElement("header");
+    const name = document.createElement("strong");
+    name.textContent = item.name || "访客";
+    const time = document.createElement("time");
+    time.dateTime = item.created_at;
+    time.textContent = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(item.created_at));
+    const message = document.createElement("p");
+    message.textContent = item.message;
+    header.append(name, time);
+    article.append(header, message);
+    guestbookList.append(article);
+  }
+}
+async function refreshGuestbook() {
+  try {
+    const response = await fetch(guestbookApi, { headers: { Accept: "application/json" }, cache: "no-store" });
+    if (!response.ok) throw new Error("留言服务暂时不可用");
+    const data = await response.json();
+    renderGuestbook(Array.isArray(data.messages) ? data.messages : []);
+    guestbookStatus.textContent = "留言每几秒自动更新。";
+  } catch {
+    if (!guestbookList.childElementCount || guestbookList.querySelector(".guestbook-empty")) {
+      guestbookList.replaceChildren();
+      const empty = document.createElement("p");
+      empty.className = "guestbook-empty";
+      empty.textContent = "暂时连不上留言服务，稍后再试试。";
+      guestbookList.append(empty);
+    }
+    guestbookStatus.textContent = "服务暂时无法连接，请稍后重试。";
+  }
+}
+guestbookForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const submit = byId("guestbook-submit");
+  const form = new FormData(guestbookForm);
+  submit.disabled = true;
+  guestbookStatus.textContent = "正在发送……";
+  try {
+    const response = await fetch(guestbookApi, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: form.get("name"), message: form.get("message"), website: form.get("website") }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "发送失败，请稍后再试。");
+    guestbookForm.reset();
+    guestbookStatus.textContent = "留言送到了，谢谢你留下这句话。";
+    await refreshGuestbook();
+  } catch (error) {
+    guestbookStatus.textContent = error.message || "发送失败，请稍后再试。";
+  } finally {
+    submit.disabled = false;
+  }
+});
+let guestbookPoll;
+function syncGuestbookPolling() {
+  if (location.hash === "#guestbook") {
+    refreshGuestbook();
+    if (!guestbookPoll) guestbookPoll = window.setInterval(refreshGuestbook, 8000);
+  } else if (guestbookPoll) {
+    clearInterval(guestbookPoll);
+    guestbookPoll = undefined;
+  }
+}
+window.addEventListener("hashchange", syncGuestbookPolling);
+syncGuestbookPolling();
 window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || viewer.open) return;
   if (!letterReader.hidden) closeLetterReader();
