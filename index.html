@@ -503,7 +503,7 @@ dialog::backdrop{background:#1119}
     </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
-      <a class="object-link object-letters" href="#old-letters"><span class="object-label">随记</span><span class="object-action">还在思考做什么板块，待完善中</span></a>
+
       <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
     </nav>
     </div>
@@ -521,17 +521,13 @@ dialog::backdrop{background:#1119}
     <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">↖</span>返回首页</a>
     <section class="chapter wrap" id="memories" aria-labelledby="memories-title" tabindex="-1" hidden>
       <p class="eyebrow">2018 — 2026</p>
-      <h2 id="memories-title">回忆</h2>
+      <h2 id="memories-title">老照片</h2>
       <p class="album-hint">慢慢完善中，图片慢慢补齐中……</p>
-      <div class="album-spread" id="album-spread" aria-live="polite" aria-label="回忆相册">
+      <div class="album-spread" id="album-spread" aria-live="polite" aria-label="老照片相册">
         <section class="album-page" aria-label="相册左页"><div class="album-photo-grid" id="album-left"></div></section>
         <section class="album-page" aria-label="相册右页"><div class="album-photo-grid" id="album-right"></div></section>
       </div>
       <div class="album-controls"><button id="album-previous" class="pill" type="button">上一页</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button">下一页</button></div>
-    </section>
-    <section class="chapter notes wrap" id="old-letters" aria-labelledby="old-letters-title" tabindex="-1" hidden>
-      <h2 id="old-letters-title">随记</h2>
-      <p>记录随心所想所得。</p>
     </section>
     <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
       <h2 id="notes-title">一些信件</h2>
@@ -744,10 +740,7 @@ const birthday = {
     { title: "南滨路街拍", date: "2026 年 2 月 5 日", caption: "街拍，摄影师", fit: "contain", src: "images/26-nanbin-street-2026-02-05.jpg" },
     { title: "难得见面", date: "2026 年 2 月 23 日", caption: "难得见一次mermer哈，感觉大家都还是老样子", fit: "contain", src: "images/27-meetup-2026-02-23.jpg" },
     { title: "未完待续", caption: "暑假实习没见到呢，下次见吧！！", textOnly: true, src: "" },
-    { title: "那时候的我们", src: "" },
-    { title: "后来", src: "" }, { title: "一起走过的日子", src: "" },
-    { title: "再见面的时候", src: "" }, { title: "普通又珍贵的瞬间", src: "" },
-    { title: "最近", src: "" }, { title: "还没写完的回忆", src: "" }
+
   ]
 };
 const byId = (id) => document.getElementById(id);
@@ -757,7 +750,7 @@ const envelope = byId("envelope");
 const openButton = byId("open");
 const hero = byId("hero");
 const viewer = byId("viewer");
-const pages = { home: hero, memories: byId("memories"), notes: byId("notes"), "old-letters": byId("old-letters") };
+const pages = { home: hero, memories: byId("memories"), notes: byId("notes") };
 const chapterReturn = byId("chapter-return");
 let openingTimer;
 
