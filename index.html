@@ -116,7 +116,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4
 .object-letters{--tilt:4deg;right:5%;top:11%}
 .object-note{--tilt:-6deg;left:3%;top:8%}
 .chapter:focus,.letter h1:focus{outline:2px solid var(--p-accent);outline-offset:5px}
-.chapter-return{width:max-content;display:flex;align-items:center;gap:.4rem;margin:0 0 1.2rem auto;padding:.6rem .9rem;border:1px solid #e7aec3;border-radius:999px;background:#fff8fb;color:#873d5c;text-decoration:none;text-underline-offset:4px;box-shadow:0 4px 14px #7b315017}
+.chapter-return{width:max-content;min-width:12rem;min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:.65rem;margin:0 auto 1.2rem 0;padding:.65rem 1rem;border:1px solid #e7aec3;border-radius:.8rem;background:#fff8fb;color:#873d5c;text-decoration:none;box-shadow:0 4px 14px #7b315017;touch-action:manipulation}
 #chapter-return[hidden]{display:none}
 .chapter{backdrop-filter:blur(15px);background:linear-gradient(140deg,#4d2a40df,#311e30e8)}
 .chapter:not([hidden]){animation:chapter-arrive .46s cubic-bezier(.2,.75,.25,1) both}
@@ -126,8 +126,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4
 .object-link:active{transform:scale(.98) rotate(0);filter:brightness(1.08)}
 .memory-card.memory-changing{animation:memory-swap .28s ease-out both}
 @keyframes memory-swap{from{opacity:.35;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
-.chapter-return{transition:color .2s,transform .2s}
-.chapter-return:hover{color:#fff;transform:translateX(-3px)}
+.chapter-return{transition:color .2s,background .2s,box-shadow .2s}
+.chapter-return:hover{color:#fff;background:#a85f7d;box-shadow:0 6px 16px #7b315035}
 @media(max-width:760px){
   .desk{min-height:clamp(35rem,112vw,41rem);margin-top:.7rem}
   .desk::before{inset:10% 2%}
@@ -319,7 +319,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .chapter h2{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.1rem);font-weight:500;letter-spacing:-.025em;color:var(--p-ink)}
 .chapter .eyebrow{color:var(--p-accent)}
 .chapter:not([hidden]){animation:chapter-arrive .32s ease both}
-.chapter-return{position:fixed;z-index:20;top:max(1rem,env(safe-area-inset-top));left:max(1rem,env(safe-area-inset-left));margin:0;min-height:42px;padding:.5rem .75rem;border:1px solid #c34d7a30;border-radius:999px;background:#fffafce8;color:var(--p-accent);text-decoration:none;backdrop-filter:blur(10px);box-shadow:0 2px 8px #40202b12}
+.chapter-return{position:relative;z-index:2;width:min(100%,16rem);min-height:50px;margin:.5rem 0 1.4rem;padding:.7rem 1rem;border-color:#c34d7a55;border-radius:.8rem;background:#fffafcf5;color:var(--p-accent);font-size:1rem;backdrop-filter:blur(10px);box-shadow:0 3px 12px #40202b18}
 .chapter-return:hover{color:#9d365e;background:#fff}
 .memory-card{min-height:18rem;grid-template-columns:1.15fr 1fr;gap:clamp(1.4rem,4vw,3.5rem);overflow:visible;border:0;border-radius:0;background:transparent;color:var(--p-ink)}
 .memory-image{min-height:18rem;background:#f8e8ee}
@@ -517,7 +517,7 @@ dialog::backdrop{background:#1119}
     </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
-      <a class="object-link object-letters" href="#guestbook"><span class="object-label">留言</span><span class="object-action">留下几句话</span></a>
+      <a class="object-link object-letters" href="#guestbook"><span class="object-label">talking</span></a>
 
       <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
     </nav>
@@ -533,7 +533,7 @@ dialog::backdrop{background:#1119}
   </article>
   </section>
   <div class="chapters wrap">
-    <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">←</span>返回上一级</a>
+    <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">←</span><span id="chapter-return-label">返回首页</span></a>
     <section class="chapter wrap" id="memories" aria-labelledby="memories-title" tabindex="-1" hidden>
       <p class="eyebrow">2018 — 2026</p>
       <h2 id="memories-title">老照片</h2>
@@ -546,8 +546,7 @@ dialog::backdrop{background:#1119}
     </section>
     <section class="chapter wrap" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1" hidden>
       <p class="eyebrow">02 · 留言</p>
-      <h2 id="guestbook-title">留句话吧</h2>
-      <p class="guestbook-intro">不用登录，写下想说的话。留言会显示发送时间。</p>
+      <h2 id="guestbook-title">记录当下</h2>
       <div class="guestbook">
         <form class="guestbook-form" id="guestbook-form">
           <label>想说的话 <textarea id="guestbook-message" name="message" maxlength="280" required placeholder="最多 280 字"></textarea></label>
@@ -1010,12 +1009,14 @@ function openLetterReader(entry, paragraphs, title, button) {
   byId("letter-gallery-intro").hidden = true;
   letterGallery.hidden = true;
   letterReader.hidden = false;
+  byId("chapter-return-label").textContent = "返回信件列表";
   renderLetterPage();
   chapterReturn.focus({ preventScroll: true });
 }
 
 function closeLetterReader() {
   letterReader.hidden = true;
+  byId("chapter-return-label").textContent = "返回首页";
   letterGallery.hidden = false;
   byId("letter-gallery-intro").hidden = false;
   if (selectedLetterButton) selectedLetterButton.focus({ preventScroll: true });
