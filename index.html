@@ -117,7 +117,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4
 .object-note{--tilt:-6deg;left:3%;top:8%}
 .chapter:focus,.letter h1:focus{outline:2px solid var(--p-accent);outline-offset:5px}
 .chapter-return{width:max-content;min-width:12rem;min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:.65rem;margin:0 auto 1.2rem 0;padding:.65rem 1rem;border:1px solid #e7aec3;border-radius:.8rem;background:#fff8fb;color:#873d5c;text-decoration:none;box-shadow:0 4px 14px #7b315017;touch-action:manipulation}
-#chapter-return[hidden]{display:none}
+.chapter-return[hidden]{display:none}
 .chapter{backdrop-filter:blur(15px);background:linear-gradient(140deg,#4d2a40df,#311e30e8)}
 .chapter:not([hidden]){animation:chapter-arrive .46s cubic-bezier(.2,.75,.25,1) both}
 @keyframes chapter-arrive{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -533,8 +533,8 @@ dialog::backdrop{background:#1119}
   </article>
   </section>
   <div class="chapters wrap">
-    <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">←</span><span id="chapter-return-label">返回首页</span></a>
     <section class="chapter wrap" id="memories" aria-labelledby="memories-title" tabindex="-1" hidden>
+      <a href="#home" class="chapter-return"><span aria-hidden="true">←</span><span>返回首页</span></a>
       <p class="eyebrow">2018 — 2026</p>
       <h2 id="memories-title">老照片</h2>
       <p class="album-hint">慢慢完善中，图片慢慢补齐中……</p>
@@ -545,6 +545,7 @@ dialog::backdrop{background:#1119}
       <div class="album-controls"><button id="album-previous" class="pill" type="button">上一页</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button">下一页</button></div>
     </section>
     <section class="chapter wrap" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1" hidden>
+      <a href="#home" class="chapter-return"><span aria-hidden="true">←</span><span>返回首页</span></a>
       <p class="eyebrow">02 · 留言</p>
       <h2 id="guestbook-title">记录当下</h2>
       <div class="guestbook">
@@ -558,6 +559,7 @@ dialog::backdrop{background:#1119}
       </div>
     </section>
     <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
+      <a href="#home" class="chapter-return" id="notes-return"><span aria-hidden="true">←</span><span id="notes-return-label">返回首页</span></a>
       <h2 id="notes-title">一些信件</h2>
       <div class="letter-gallery-intro" id="letter-gallery-intro"><p class="gallery-whisper">大大小小收录了点，有些找不到了……慢慢补齐</p></div>
       <div class="letter-gallery" id="letter-gallery" aria-label="按日期排列的信纸"></div>
@@ -779,7 +781,7 @@ const openButton = byId("open");
 const hero = byId("hero");
 const viewer = byId("viewer");
 const pages = { home: hero, guestbook: byId("guestbook"), memories: byId("memories"), notes: byId("notes") };
-const chapterReturn = byId("chapter-return");
+const chapterReturn = byId("notes-return");
 let openingTimer;
 
 function showPage(moveFocus = false) {
@@ -795,7 +797,6 @@ function showPage(moveFocus = false) {
   for (const [key, section] of Object.entries(pages)) {
     section.hidden = key !== current;
   }
-  chapterReturn.hidden = current === "home";
   window.scrollTo({ top: 0, behavior: moveFocus && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
   if (moveFocus) {
     const target = current === "home" ? (letter.hidden ? openButton : byId("greeting")) : pages[current];
@@ -1009,14 +1010,14 @@ function openLetterReader(entry, paragraphs, title, button) {
   byId("letter-gallery-intro").hidden = true;
   letterGallery.hidden = true;
   letterReader.hidden = false;
-  byId("chapter-return-label").textContent = "返回信件列表";
+  byId("notes-return-label").textContent = "返回信件列表";
   renderLetterPage();
   chapterReturn.focus({ preventScroll: true });
 }
 
 function closeLetterReader() {
   letterReader.hidden = true;
-  byId("chapter-return-label").textContent = "返回首页";
+  byId("notes-return-label").textContent = "返回首页";
   letterGallery.hidden = false;
   byId("letter-gallery-intro").hidden = false;
   if (selectedLetterButton) selectedLetterButton.focus({ preventScroll: true });
