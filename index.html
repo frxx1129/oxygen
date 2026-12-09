@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一封生日信，打开后读信、看照片。">
+<title>给你的生日信</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f9e9e6;--muted:#ddb9c7;--pink:#f8bdd2;--paper:#fff4e7;--paper-ink:#492b38}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 32%,#49253e 0%,transparent 62%),#231420;color:var(--ink);font:1rem/1.75 system-ui,"Microsoft YaHei",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(circle,#e8bfcb 1px,transparent 1.6px),radial-gradient(circle,#e8bfcb 1px,transparent 1.6px);background-size:113px 109px,163px 137px;background-position:29px 21px,75px 62px;mask-image:radial-gradient(ellipse,transparent 25%,black 90%)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #ffd19d;outline-offset:5px}
+.serif,h1,h2{font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+.cover{text-align:center;width:min(100%,42rem)}
+.cover h1{font-size:clamp(2.35rem,7.5vw,4.6rem);font-weight:500;letter-spacing:.045em;line-height:1.17;margin:0 0 1rem}
+.eyebrow{letter-spacing:.23em;color:var(--pink);font:600 .82rem/1.5 system-ui,sans-serif;margin:0 0 .9rem;text-transform:uppercase}
+.envelope{display:block;position:relative;isolation:isolate;width:min(88%,23rem);aspect-ratio:1.63;margin:3.2rem auto 2.6rem;background:linear-gradient(125deg,#d889a7,#bf6c91);border:0;border-radius:.48rem;padding:0;box-shadow:0 1.5rem 4rem #15101985;perspective:900px;transition:transform .25s;animation:envelope-drift 4.8s ease-in-out infinite}
+.envelope:hover{animation-play-state:paused;transform:translateY(-4px) rotate(-1deg)}
+.envelope:active{transform:scale(.97)}
+@keyframes envelope-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.envelope > span{position:absolute;display:block}
+.insert{z-index:1;inset:7% 7% 10%;border-radius:.27rem;background:linear-gradient(#fff4e8,#f6d8d1);transition:transform .55s .15s}
+.insert::after{content:"";position:absolute;height:5%;width:31%;top:20%;left:34.5%;border-block:1px solid #bb8b92}
+.fold{z-index:2;inset:0;clip-path:polygon(0 0,51% 60%,100% 0,100% 100%,0 100%);background:linear-gradient(142deg,#eaa7bf 0 48%,#d58ca7 49% 100%);border-radius:inherit}
+.fold::after{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,50% 38%,100% 100%);background:linear-gradient(10deg,#eeb3c6,#dc8fab)}
+.flap{z-index:3;inset:0;clip-path:polygon(0 0,100% 0,50% 63%);background:linear-gradient(#f7bed1,#df93af);transform-origin:50% 0;transition:transform .55s; border-radius:inherit}
+.seal{z-index:4;left:50%;top:58%;transform:translate(-50%,-50%);width:clamp(2.9rem,10vw,3.55rem)!important;height:clamp(2.9rem,10vw,3.55rem)!important;min-height:0!important;max-height:3.55rem;overflow:hidden;aspect-ratio:1;border-radius:50%;display:grid!important;place-items:center;background:radial-gradient(circle at 33% 25%,#b95579,#873457 75%);border:2px solid #9f4166;color:#ffd7df;text-shadow:0 1px #6b2646;box-shadow:0 3px 7px #63264270;font-size:1.4rem;transition:opacity .22s;animation:seal-glow 2.6s ease-in-out infinite}
+@keyframes seal-glow{50%{box-shadow:0 0 0 8px #f9c4d21b,0 4px 18px #632642a0}}
+.envelope.opening{animation:none}
+.opening .flap{transform:rotateX(182deg);z-index:0}
+.opening .insert{transform:translateY(-38%)}
+.opening .seal{opacity:0}
+.pill{border:1px solid #efb6cc;color:#fff5f3;background:#914c69;padding:.62rem 1.45rem;border-radius:999px;min-height:48px;box-shadow:0 4px 12px #180d1d38;transition:transform .18s,background .18s,box-shadow .18s}
+.pill:hover:not(:disabled){transform:translateY(-2px);background:#a85f7d;box-shadow:0 7px 16px #180d1d55}
+.pill:active:not(:disabled){transform:translateY(0) scale(.98)}
+.letter{width:min(100%,47rem);margin:auto;color:var(--paper-ink);background:linear-gradient(120deg,#fff9ee,var(--paper));border-radius:4px 4px 8px 8px;padding:clamp(1.5rem,6vw,4rem);border-top:5px solid #e29ab5;box-shadow:0 1.3rem 4rem #120b125e;animation:reveal .55s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.letter .eyebrow{color:#8b4962;letter-spacing:.15em}
+.letter h1{font-weight:500;font-size:clamp(2rem,6vw,3.55rem);margin:.35rem 0 1.2rem;line-height:1.25}
+.letter p{line-height:1.9}
+.letter #message p{margin:0 0 1.15em;line-height:2;text-indent:2em}
+.letter #message p:last-child{margin-bottom:0}
+.letter #message p{animation:letter-line .42s ease both}
+.letter #message p:nth-child(2){animation-delay:.04s}.letter #message p:nth-child(3){animation-delay:.08s}.letter #message p:nth-child(4){animation-delay:.12s}.letter #message p:nth-child(5){animation-delay:.16s}.letter #message p:nth-child(6){animation-delay:.2s}.letter #message p:nth-child(7){animation-delay:.24s}
+@keyframes letter-line{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.signature{margin-top:1.5rem;color:#79465b}
+.letter-date{margin:.35rem 0 0;color:#9a7584;font-size:.9rem;text-align:right}
+.letter .pill{margin-top:1.85rem;background:#f6e1e6;color:#6e344f;border-color:#d6a7b7}
+.letter button:focus-visible{outline-color:#813e5e}
+dialog{width:min(calc(100% - 2rem),58rem);max-height:92svh;padding:.7rem;border:0;border-radius:.55rem;background:#2b1926;color:var(--ink)}
+dialog::backdrop{background:#180e17d9}
+dialog img{max-width:100%;max-height:74svh;object-fit:contain;display:block;margin:auto}
+dialog form{margin-top:.55rem;text-align:right}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{min-height:100svh;display:grid;place-items:center;padding:2.5rem 0 3.4rem}
+.hero.reading{min-height:0;padding:4rem 0 2rem}
+.cover .date{color:var(--muted);margin:0;font-size:.96rem;letter-spacing:.13em}
+.envelope{margin:2.6rem auto 1.8rem}
+a:focus-visible,summary:focus-visible{outline:2px solid #ffd19d;outline-offset:4px}
+.chapters{width:min(100%,54rem);margin:0 auto}
+.chapter{position:relative;scroll-margin-top:1rem;margin:clamp(1.4rem,6vw,4rem) auto;padding:clamp(1.3rem,5vw,3.25rem);border:1px solid #e3aac04c;border-radius:1.2rem;background:linear-gradient(140deg,#4d2a40,#311e30);box-shadow:0 .8rem 3rem #190f1980}
+.chapter h2{font-size:clamp(1.85rem,5vw,2.8rem);font-weight:500;line-height:1.25;margin:0 0 1.05rem}
+.chapter .eyebrow{margin:0 0 .45rem}
+.memory-card{min-height:17rem;border:1px solid #ead2d8;border-radius:.55rem;overflow:hidden;color:var(--paper-ink);background:var(--paper);margin:0;display:grid;grid-template-columns:1.05fr 1fr}
+.memory-image{position:relative;display:grid;align-items:center;background:linear-gradient(140deg,#ddbacd,#f1d3ca);min-height:13.5rem}
+.memory-year{font:500 clamp(2.4rem,8vw,4.1rem)/1 Georgia,serif;color:#763d58;text-align:center;letter-spacing:-.04em}
+.memory-image button{display:block;width:100%;padding:0;border:0;background:none;color:inherit}
+.memory-image img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.memory-copy{padding:1.4rem;align-self:center}
+.memory-copy h3{font:500 1.55rem/1.35 Georgia,SimSun,serif;margin:0 0 .5rem}
+.memory-copy p{margin:0}
+.memory-controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:space-between;margin-top:1.05rem}
+.memory-controls .pill{padding:.44rem .86rem}
+.memory-controls button:disabled{opacity:.42;cursor:default}
+.memory-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.notes details{border:1px solid #de9fb859;border-radius:.65rem;background:#59344d;padding:.65rem .95rem}
+.notes summary{cursor:pointer;min-height:44px;padding:.5rem 0;color:#fff0e9}
+.notes p{margin:.28rem 0 .75rem;color:#f0d3de}
+.notes details+details{margin-top:.65rem}
+@media(max-width:570px){
+  .hero.reading{min-height:0}
+  .memory-card{grid-template-columns:1fr}
+  .memory-image{min-height:10rem}
+}
+
+
+.scene{position:relative;width:min(calc(100% - 2.2rem),72rem);margin:auto}
+.cover{width:min(100%,63rem)}
+.cover h1{margin-bottom:.7rem}
+.cover .date{margin-top:.4rem}
+
+.scenery{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.scenery img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+.scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#21162291 0%,#27182542 56%,#2116228c)}
+.scene{z-index:1}
+.desk{position:relative;display:grid;place-items:center;min-height:34rem;margin:.75rem auto 0;width:min(100%,62rem)}
+.post{position:relative;z-index:1;display:grid;justify-items:center;width:min(100%,25rem)}
+.post .envelope{width:min(100%,23rem);margin:.8rem 0 1.45rem}
+.desk::before{content:"";position:absolute;inset:8% 7%;border:1px solid #efb7d02b;border-radius:48% 52% 45% 55%;transform:rotate(-5deg);pointer-events:none}
+.desk-nav{position:absolute;z-index:2;inset:0;pointer-events:none}
+.object-link{--tilt:0deg;position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.55rem;width:clamp(9rem,17vw,10.5rem);aspect-ratio:1.12;padding:1.15rem .8rem .9rem;border:0;border-radius:.12rem;pointer-events:auto;overflow:hidden;color:#4d3540;text-decoration:none;background:linear-gradient(135deg,#fff9edf5,#f1e3d1f2);box-shadow:0 1px 2px #1a101833,2px 8px 20px #160e1c65,inset 0 0 28px #d6bca12c;transform:rotate(var(--tilt));transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .3s}
+.object-link::before{content:"";position:absolute;inset:.48rem;border:1px solid #ad879158;background:repeating-linear-gradient(to bottom,transparent 0 1.45rem,#8c66721c 1.48rem 1.52rem);pointer-events:none}
+.object-link::after{content:"";position:absolute;top:0;right:0;width:1.35rem;height:1.35rem;background:linear-gradient(225deg,#d6c4b1 0 49%,#fff8e9 51%);box-shadow:-1px 1px 3px #4e324118}
+.object-link:hover,.object-link:focus-visible{z-index:3;transform:translateY(-8px) rotate(0) scale(1.045);filter:brightness(1.04);box-shadow:0 3px 5px #1a101833,3px 18px 27px #160e1c80,inset 0 0 28px #d6bca12c}
+.object-label,.object-action{position:relative;z-index:1}
+.object-label{font:500 1.22rem/1.4 Georgia,SimSun,serif;text-align:center}
+.object-action{font:italic .78rem/1.4 Georgia,SimSun,serif;letter-spacing:.04em;color:#846471;opacity:.9}
+.object-memory{--tilt:5deg;left:5%;bottom:4%}
+.object-letters{--tilt:4deg;right:5%;top:11%}
+.object-note{--tilt:-6deg;left:3%;top:8%}
+.chapter:focus,.letter h1:focus{outline:2px solid var(--p-accent);outline-offset:5px}
+.chapter-return{width:max-content;display:flex;align-items:center;gap:.4rem;margin:0 0 1.2rem auto;padding:.6rem .9rem;border:1px solid #e7aec3;border-radius:999px;background:#fff8fb;color:#873d5c;text-decoration:none;text-underline-offset:4px;box-shadow:0 4px 14px #7b315017}
+#chapter-return[hidden]{display:none}
+.chapter{backdrop-filter:blur(15px);background:linear-gradient(140deg,#4d2a40df,#311e30e8)}
+.chapter:not([hidden]){animation:chapter-arrive .46s cubic-bezier(.2,.75,.25,1) both}
+@keyframes chapter-arrive{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.notes details[open] .diary-text{animation:letter-unfold .34s ease-out both;transform-origin:top center}
+@keyframes letter-unfold{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+.object-link:active{transform:scale(.98) rotate(0);filter:brightness(1.08)}
+.memory-card.memory-changing{animation:memory-swap .28s ease-out both}
+@keyframes memory-swap{from{opacity:.35;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+.chapter-return{transition:color .2s,transform .2s}
+.chapter-return:hover{color:#fff;transform:translateX(-3px)}
+@media(max-width:760px){
+  .desk{min-height:clamp(35rem,112vw,41rem);margin-top:.7rem}
+  .desk::before{inset:10% 2%}
+  .object-link{width:clamp(7.15rem,31vw,8.5rem);aspect-ratio:1.14;padding:.9rem .45rem .65rem;gap:.4rem}
+  .object-label{font-size:1.02rem}
+  .object-action{font-size:.7rem}
+  .object-note{left:1%;top:1.5%}
+  .object-letters{right:1%;top:3.5%}
+  .object-memory{left:2%;bottom:1.5%}
+  .post .envelope{width:min(86%,18rem);margin:.6rem 0 .8rem}
+  .hero{padding:2rem 0}
+}
+
+.notes .diary-entry{background:#fff2e9ed;border-color:#f2d4d3;padding:clamp(.8rem,3vw,1.55rem) clamp(1rem,4vw,2rem);color:var(--paper-ink)}
+.diary-entry summary{padding:.45rem 0 .65rem;font-weight:650;color:#6c3f56}
+.entry-time{margin-left:.75rem;font-size:.88rem;font-weight:500;color:#84546b;white-space:nowrap}
+.diary-text{border-top:1px solid #dbb6c5;padding-top:.85rem}
+.notes .diary-text p{color:#4d2d3d;line-height:1.94;margin:0 0 .9rem;overflow-wrap:anywhere}
+.notes .diary-text p:last-child{margin-bottom:.15rem}
+.diary-entry summary:focus-visible{outline-color:#8e496d}
+.notes .diary-text .reading-note{color:#784b64;background:#f3dee7;padding:.5rem .8rem;border-radius:.35rem;margin-bottom:1.15rem}
+.letter-postscript{border-top:1px dashed #c397ae;padding-top:1rem;margin-top:1.25rem}
+.notes.enhanced>.diary-entry{display:none}
+.letter-gallery-intro{max-width:38rem;margin:0 auto 1.2rem;text-align:center;color:#f2dce5}
+.letter-gallery-intro p{margin:.25rem 0}
+.letter-gallery-intro .gallery-whisper{font:italic 1rem/1.5 Georgia,SimSun,serif;color:#e3bbca}
+.letter-gallery{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:.9rem 1.35rem;padding:1.15rem .25rem 2rem;perspective:1100px}
+.letter-slip{--tilt:0deg;--lift:0px;position:relative;isolation:isolate;flex:0 1 clamp(10.5rem,22vw,13rem);min-height:15.2rem;padding:1.35rem 1.05rem 1rem;border:1px solid #ddc9b1;border-radius:.1rem;overflow:hidden;text-align:left;color:#4d3540;text-decoration:none;cursor:pointer;background-color:#f6eedf;background-image:linear-gradient(to right,transparent 1.45rem,#c9878745 1.47rem 1.51rem,transparent 1.53rem),repeating-linear-gradient(to bottom,transparent 0 1.58rem,#8d6a7624 1.6rem 1.63rem);box-shadow:1px 2px 3px #110b1238,2px 10px 22px #120d1a65;transform:translateY(var(--lift)) rotate(var(--tilt));transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,filter .32s}
+.letter-slip::after{content:"";position:absolute;z-index:-1;right:0;top:0;width:1.45rem;height:1.45rem;background:linear-gradient(225deg,#ddcbb7 0 49%,#f6eedf 51%);box-shadow:-1px 1px 2px #392b2b16}
+.letter-slip:hover,.letter-slip:focus-visible{z-index:4;transform:translateY(-8px) rotate(0) scale(1.035);filter:brightness(1.035);box-shadow:2px 5px 7px #110b1238,4px 19px 30px #120d1a82}
+.letter-slip:active{transform:translateY(-2px) rotate(0) scale(.99)}
+.letter-slip time,.letter-slip strong,.letter-slip .slip-excerpt,.letter-slip .slip-seal{position:relative;z-index:1;display:block}
+.letter-slip time{font-size:.78rem;letter-spacing:.04em;color:#875970;margin-bottom:1.45rem}
+.letter-slip strong{font:500 1.15rem/1.45 Georgia,SimSun,serif;margin-bottom:.7rem}
+.letter-slip .slip-excerpt{font-size:.82rem;line-height:1.7;color:#6a5059;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slip-seal{width:1.7rem;height:1.7rem;margin:1rem 0 0 auto;border:1px solid #b86f83;border-radius:50%;display:grid!important;place-items:center;color:#a65872;font:500 .85rem Georgia,serif;opacity:.8}
+.letter-slip:nth-child(4n+1){--tilt:-2.5deg;--lift:8px;background-color:#fbf3e5}
+.letter-slip:nth-child(4n+2){--tilt:2deg;--lift:-5px;background-color:#f2e9df}
+.letter-slip:nth-child(4n+3){--tilt:-1.5deg;--lift:5px;background-color:#f8efdf}
+.letter-slip:nth-child(4n){--tilt:2.7deg;--lift:-2px;background-color:#f4eadc}
+.letter-reader{max-width:54rem;margin:0 auto;animation:chapter-arrive .42s ease both}
+.reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .85rem}
+.reader-back{display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.55rem 1rem;border:1px solid #f0c5d3;border-radius:.7rem;background:#fff3e8;color:#563548;font-weight:650;box-shadow:0 3px 10px #180d1d30}
+.reader-back:hover{background:#fff9f2;transform:translateY(-2px)}
+.reader-back:active{transform:translateY(0)}
+.reader-position{font-size:.88rem;color:#efd5df;white-space:nowrap}
+.reader-paper{--page-turn:0deg;position:relative;isolation:isolate;min-height:56svh;padding:clamp(1.4rem,5vw,3.5rem);border:1px solid #e2cdb5;border-radius:.12rem;color:#3d2933;background-color:#fff9ef;background-image:linear-gradient(to right,transparent 2.05rem,#bd7e862e 2.08rem 2.11rem,transparent 2.14rem),repeating-linear-gradient(to bottom,transparent 0 1.85rem,#92758214 1.88rem 1.91rem);box-shadow:1px 3px 5px #100a123a,0 1.4rem 3.1rem #100a126e;transform-origin:left center;backface-visibility:hidden;touch-action:pan-y;cursor:grab}
+.reader-paper::after{content:"";position:absolute;z-index:-1;right:0;top:0;width:2rem;height:2rem;background:linear-gradient(225deg,#d9c5ad 0 49%,#fff9ef 51%);box-shadow:-1px 1px 3px #372a2518}
+.reader-paper.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none;transition:none;will-change:transform;transform:perspective(1100px) translateX(var(--drag-x,0px)) rotateY(var(--drag-angle,0deg))}
+.reader-paper.turn-forward{animation:turn-forward .48s cubic-bezier(.22,.72,.25,1) both}
+.reader-paper.turn-backward{animation:turn-backward .48s cubic-bezier(.22,.72,.25,1) both}
+@keyframes turn-forward{0%{transform:perspective(1100px) rotateY(-18deg) translateX(14px);opacity:.45}100%{transform:perspective(1100px) rotateY(0) translateX(0);opacity:1}}
+@keyframes turn-backward{0%{transform:perspective(1100px) rotateY(18deg) translateX(-14px);opacity:.45}100%{transform:perspective(1100px) rotateY(0) translateX(0);opacity:1}}
+.reader-paper-header{display:flex;justify-content:space-between;align-items:start;gap:1rem;border-bottom:1px solid #d7bdc0;padding:0 0 .9rem;margin:0 0 1.2rem;color:#75485f}
+.reader-paper-header h3{font:600 1.4rem/1.4 Georgia,"Microsoft YaHei",SimSun,serif;margin:0;color:#432936}
+.reader-paper-header time{text-align:right;font-size:.83rem;white-space:nowrap}
+.reader-page-content{min-height:35svh}
+.reader-page-content p{margin:.1rem 0 .9rem;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:clamp(1.02rem,1.8vw,1.1rem);font-weight:500;line-height:1.95;color:#34212b;overflow-wrap:anywhere}
+.reader-page-footer{display:flex;justify-content:flex-end;border-top:1px solid #d7bdc080;margin-top:1rem;padding-top:.55rem;color:#987687;font:italic .85rem Georgia,serif}
+.reader-controls{display:flex;justify-content:center;align-items:center;gap:.8rem;width:min(100%,33rem);margin:1rem auto .25rem}
+.reader-controls .page-control{display:flex;align-items:center;justify-content:center;gap:.55rem;min-width:8.25rem;min-height:52px;padding:.6rem 1rem;border:1px solid #edc4d1;border-radius:.75rem;background:#fff3e8;color:#563548;font-weight:700;box-shadow:0 4px 12px #180d1d30}
+.reader-controls .page-control:hover:not(:disabled){transform:translateY(-2px);background:#fff9f2;box-shadow:0 7px 16px #180d1d55}
+.reader-controls .page-control:active:not(:disabled){transform:translateY(0) scale(.98)}
+.reader-controls .page-control:disabled{border-color:#76566a;background:#51394c;color:#d4bdc8;opacity:1;cursor:default;box-shadow:none}
+.reader-controls .next-page{border-color:#f1bbcc;background:#b96281;color:#fff9f5}
+.reader-controls .next-page:hover:not(:disabled){background:#cc7895}
+.page-arrow{font-size:1.18rem;line-height:1}
+.reader-page-count{min-width:7rem;text-align:center;color:#fff0f4;font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reader-drag-hint{text-align:center;margin:.25rem 0 0;color:#ead0dc;font-size:.82rem;letter-spacing:.04em}
+@media(max-width:570px){
+  .letter-gallery{gap:.8rem .45rem;padding:.7rem 0 1.4rem}
+  .letter-slip{flex-basis:calc(50% - .6rem);min-height:13.5rem;padding:1.05rem .78rem .8rem}
+  .letter-slip time{font-size:.7rem;margin-bottom:1rem}
+  .letter-slip strong{font-size:1.02rem}
+  .letter-slip .slip-excerpt{font-size:.76rem}
+  .reader-toolbar{align-items:start}
+  .reader-back{min-height:46px;padding:.45rem .75rem;font-size:.92rem;white-space:nowrap}
+  .reader-position{font-size:.78rem;text-align:right;white-space:normal}
+  .reader-paper{min-height:60svh;padding:1.4rem 1.05rem 1.1rem 1.65rem;background-image:linear-gradient(to right,transparent 1.2rem,#bd7e862e 1.22rem 1.25rem,transparent 1.28rem),repeating-linear-gradient(to bottom,transparent 0 1.72rem,#92758214 1.75rem 1.78rem)}
+  .reader-paper-header{flex-direction:column;gap:.25rem}
+  .reader-paper-header time{text-align:left}
+  .reader-page-content{min-height:42svh}
+  .reader-controls{gap:.38rem}
+  .reader-controls .page-control{min-width:0;flex:1;padding:.55rem .4rem;gap:.35rem;font-size:.9rem}
+  .reader-page-count{min-width:4.9rem;font-size:.82rem}
+}
+</style>
+<style>
+/* Taste skill direction: Sheet and biro palette; custom paper-and-arc composition for a personal letter archive. */
+:root{
+  color-scheme:light;
+  --p-bg:#fcf2f5;--p-surface:#f8e8ee;--p-ink:#30252a;--p-muted:#765f68;--p-accent:#c34d7a;
+  --paper:#fffdfd;--paper-ink:#30252a;--ink:#30252a;--muted:#6c565f;--pink:#c34d7a;
+  --font-display:"Bricolage Grotesque","KaiTi","STKaiti","Songti SC",serif;
+  --font-text:"Figtree","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+body{background:var(--p-bg);color:var(--p-ink);font-family:var(--font-text);line-height:1.75}
+body::before{opacity:.045;background-image:radial-gradient(circle,#c34d7a 0.7px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,black,transparent 34%,transparent 66%,black)}
+button{color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--p-accent);outline-offset:5px}
+.scene{width:min(calc(100% - 2.5rem),76rem)}
+.skip-link{position:fixed;z-index:20;top:.75rem;left:.75rem;padding:.65rem 1rem;background:#fff;color:var(--p-accent);transform:translateY(-180%);box-shadow:0 3px 12px #1112}
+.skip-link:focus{transform:translateY(0)}
+.scenery::after{background:rgba(255,255,255,.76)}
+.hero{min-height:100svh;padding:1.5rem 0 2.5rem}
+.cover{width:min(100%,66rem)}
+.cover .eyebrow{color:var(--p-accent);font-size:.78rem;letter-spacing:.18em}
+.cover .eyebrow{display:inline-flex;align-items:center;gap:.65rem;padding:.35rem .9rem;border:1px solid #c34d7a36;border-radius:999px;background:#fffafc}
+.cover .eyebrow::before,.cover .eyebrow::after{content:"✦";font-size:.72em;color:#d88ba5;letter-spacing:0}
+.cover h1{position:relative;font-family:var(--font-display);font-size:clamp(2.65rem,7vw,5rem);font-weight:500;letter-spacing:-.035em;color:var(--p-ink);margin-bottom:.6rem;text-shadow:0 5px 20px #c34d7a1c}
+.cover h1::before,.cover h1::after{position:absolute;top:.12em;color:#d88ba5;font-family:Georgia,serif;font-size:.28em;line-height:1}
+.cover h1::before{content:"✧";left:calc(50% - 6.3em);transform:rotate(-14deg)}
+.cover h1::after{content:"✦";right:calc(50% - 6.3em);top:.62em;transform:rotate(12deg)}
+.cover .oxygen{display:inline-block;margin-right:.16em;color:#b44971;font-family:Georgia,"Noto Serif SC","Songti SC",serif;font-style:italic;letter-spacing:.005em}
+.cover .oxygen::after{content:"";display:block;width:72%;height:2px;margin:.02em auto 0;border-radius:50%;background:linear-gradient(90deg,transparent,#d885a4,transparent);transform:rotate(-3deg)}
+.cover .date{color:var(--p-muted);font-size:1rem;letter-spacing:.03em}
+.cover .eyebrow{animation:cover-enter .55s cubic-bezier(.2,.75,.25,1) both}
+.cover h1{animation:cover-enter .68s .06s cubic-bezier(.2,.75,.25,1) both}
+.cover .date{animation:cover-enter .65s .13s cubic-bezier(.2,.75,.25,1) both}
+@keyframes cover-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.music-controls{position:fixed;z-index:20;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));display:flex;align-items:center;gap:.55rem;padding:.35rem .45rem;border:1px solid #c34d7a36;border-radius:999px;background:#fffafcf0;box-shadow:0 5px 18px #6533481a;backdrop-filter:blur(10px)}
+.music-hint{position:absolute;top:calc(100% + .5rem);right:.35rem;padding:.3rem .62rem;border:1px solid #c34d7a30;border-radius:999px;background:#fffafcf2;color:#9d4f6d;font-size:.74rem;white-space:nowrap;box-shadow:0 4px 12px #65334816;animation:hint-bob 1.8s ease-in-out 3 both}
+.music-hint::before{content:"";position:absolute;right:1.25rem;bottom:100%;border:5px solid transparent;border-bottom-color:#fffafcf2}
+@keyframes hint-bob{50%{transform:translateY(2px)}}
+.music-toggle{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.45rem .8rem;border:1px solid #c34d7a55;border-radius:999px;background:#fff;color:#8f3e61;font-size:.88rem}
+.music-toggle{transition:transform .18s,background .18s}
+.music-toggle:hover{background:#f9e8ef}
+.music-toggle:active{transform:scale(.96)}
+.volume-control{display:flex;align-items:center;gap:.3rem;padding:0 .35rem;color:#8f3e61;font-size:.9rem}
+.volume-control input{width:clamp(4.4rem,12vw,6.5rem);height:24px;margin:0;accent-color:#b44971;cursor:pointer}
+.volume-control input:focus-visible{outline:2px solid #b44971;outline-offset:2px;border-radius:999px}
+.desk{width:min(100%,66rem);min-height:39rem;margin:1rem auto 0;isolation:isolate}
+.desk::before{z-index:-2;inset:7% 8% 8%;border:1px solid #c34d7a4b;border-radius:50%;transform:rotate(-4deg)}
+.desk::after{content:"";position:absolute;z-index:-1;inset:1% 20%;border:1px solid transparent;border-top-color:#c34d7a3a;border-bottom-color:#c34d7a3a;border-radius:50%;transform:rotate(7deg);pointer-events:none}
+.post{width:min(100%,24rem)}
+.post .envelope{width:min(100%,22rem);margin:.4rem 0 1.15rem;background:#f6dce5;border:1px solid #c34d7a3a;border-radius:2px;box-shadow:0 15px 34px #6f28431b;animation:envelope-drift 5.2s ease-in-out infinite;transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s}
+@keyframes envelope-drift{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.post .envelope:hover,.post .envelope:focus-visible{animation-play-state:paused;transform:translateY(-4px) rotate(-1deg);filter:brightness(1.025)}
+.post .envelope:active{transform:translateY(0) scale(.97);filter:brightness(.99)}
+.post .envelope:focus-visible{outline:2px solid #b44971;outline-offset:6px}
+.post .envelope.opening{animation:none;translate:0 0}
+.insert{inset:0;background:linear-gradient(#fffdfd,#f8e8ee);border-radius:0}
+.fold{background:#f5d6e2;border-radius:0}
+.fold::after{background:#fcecf1}
+.flap{background:#eeb8cc;border-radius:0}
+.seal{background:linear-gradient(145deg,#f8e4eb,#edc5d3);border:1px solid #dba7b9;color:#4d3c1c;text-shadow:none;box-shadow:0 3px 8px #7c5a2026;animation:seal-breathe 3.6s ease-in-out infinite}
+@keyframes seal-breathe{0%,100%{box-shadow:0 3px 8px #7c5a2026}50%{box-shadow:0 3px 9px #7c5a2033,0 0 0 5px #d885a414}}
+.duck-mark{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 1px 1px #7b52602b)}
+.seal .duck-mark{width:2.65rem;height:2.65rem;max-width:none;max-height:none;position:relative;z-index:1}
+.duck-mini{display:inline-block;width:2.15rem;height:2.15rem;margin-left:.35rem;vertical-align:middle;transform:rotate(3deg)}
+.pill{min-height:48px;border:1px solid var(--p-accent);border-radius:999px;background:var(--p-accent);color:#fff;padding:.62rem 1.35rem;box-shadow:none;font-weight:600;transition:background .18s,color .18s,transform .18s}
+.pill:hover:not(:disabled){transform:translateY(-2px);background:#9d365e;box-shadow:none}
+.pill:active:not(:disabled){transform:translateY(0)}
+.desk-nav{inset:0}
+.object-link{width:auto;min-width:9.5rem;aspect-ratio:auto;min-height:4.5rem;padding:.35rem .35rem .55rem;gap:.15rem;overflow:visible;border:0;border-radius:0;background:transparent;color:var(--p-ink);box-shadow:none;transform:none;transition:color .18s,transform .18s}
+.object-link::before{inset:auto 0 0;height:1px;border:0;background:var(--p-accent);opacity:.5;transition:height .18s,opacity .18s}
+.object-link::after{display:none}
+.object-link:hover,.object-link:focus-visible{z-index:3;transform:translateY(-3px);filter:none;color:var(--p-accent);background:transparent;box-shadow:none}
+.object-link:hover::before,.object-link:focus-visible::before{height:2px;opacity:1}
+.object-link:active{transform:translateY(0) scale(.97)}
+.object-label{font-family:var(--font-display);font-size:1.35rem;font-weight:500;color:inherit}
+.object-action{font-family:var(--font-text);font-size:.82rem;font-style:normal;letter-spacing:.02em;color:var(--p-muted);opacity:1}
+.object-note{left:8%;top:14%}
+.object-letters{right:8%;top:16%}
+.object-memory{left:8%;bottom:13%}
+.object-note .object-label::before,.object-letters .object-label::before,.object-memory .object-label::before{display:block;margin-bottom:.1rem;color:var(--p-accent);font:500 .7rem/1.4 var(--font-text);letter-spacing:.12em}
+.object-note .object-label::before{content:"01"}.object-letters .object-label::before{content:"02"}.object-memory .object-label::before{content:"03"}
+.object-link:active{transform:translateY(0);filter:none}
+.letter{width:min(100%,48rem);border:0;border-top:1px solid #c34d7a;background:#fffdfd;padding:clamp(1.5rem,6vw,4rem);box-shadow:0 16px 48px #11111112;animation:reveal .4s ease both}
+.letter .eyebrow{color:var(--p-accent)}
+.letter h1{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em}
+.letter .pill{margin-top:1.85rem;background:var(--p-accent);color:#fff;border-color:var(--p-accent)}
+.chapters{width:min(100%,72rem)}
+.chapter{margin:clamp(1.4rem,6vw,4rem) auto;padding:clamp(1rem,3vw,2rem) clamp(.25rem,2vw,1rem);border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;color:var(--p-ink)}
+.chapter h2{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.1rem);font-weight:500;letter-spacing:-.025em;color:var(--p-ink)}
+.chapter .eyebrow{color:var(--p-accent)}
+.chapter:not([hidden]){animation:chapter-arrive .32s ease both}
+.chapter-return{position:fixed;z-index:20;top:max(1rem,env(safe-area-inset-top));left:max(1rem,env(safe-area-inset-left));margin:0;min-height:42px;padding:.55rem .9rem;border-color:#c34d7a55;border-radius:999px;background:#fffafcf0;color:var(--p-accent);text-underline-offset:5px;backdrop-filter:blur(10px)}
+.chapter-return:hover{color:#9d365e}
+.memory-card{min-height:18rem;grid-template-columns:1.15fr 1fr;gap:clamp(1.4rem,4vw,3.5rem);overflow:visible;border:0;border-radius:0;background:transparent;color:var(--p-ink)}
+.memory-image{min-height:18rem;background:#f8e8ee}
+.memory-year{color:var(--p-accent);font-family:var(--font-display)}
+.memory-copy{padding:1rem 0}
+.memory-copy h3{font-family:var(--font-display);font-size:1.75rem;font-weight:500;color:var(--p-ink)}
+.memory-copy p{color:#333}
+.memory-controls{justify-content:center;gap:1rem;margin-top:1.5rem}
+.memory-controls .pill{min-width:7rem;background:transparent;color:var(--p-ink);border-color:#1114}
+.memory-controls .pill:hover:not(:disabled){background:#f8e8ee;color:var(--p-accent)}
+.memory-count{min-width:4.5rem;text-align:center;color:var(--p-muted)}
+.album-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:62rem;margin:1.4rem auto 0;perspective:1800px;filter:drop-shadow(0 18px 25px #67334816)}
+.album-page{position:relative;min-width:0;min-height:32rem;padding:clamp(1rem,3vw,2rem);background:#fffaf5;border:1px solid #e9d8d2}
+.album-page:first-child{border-radius:.28rem 0 0 .28rem;box-shadow:inset -12px 0 18px -18px #75535e}
+.album-page:last-child{border-radius:0 .28rem .28rem 0;box-shadow:inset 12px 0 18px -18px #75535e}
+.album-page::after{position:absolute;bottom:.65rem;color:#b37b8f;font:italic .8rem Georgia,serif;letter-spacing:.08em}
+.album-page:first-child::after{content:"SOUVENIRS";left:1.2rem}
+.album-page:last-child::after{content:"2018 — 2026";right:1.2rem}
+.album-photo-grid{display:grid;grid-template-rows:1fr 1fr;gap:1.15rem;height:100%}
+.album-photo{min-height:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:.45rem}
+.album-frame{position:relative;display:grid;place-items:center;min-height:0;aspect-ratio:1.36;padding:.45rem;background:#fff;border:1px solid #eadfdb;box-shadow:0 4px 12px #51313b12;overflow:hidden}
+.album-frame>button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.album-frame>button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .38s cubic-bezier(.2,.75,.25,1),filter .38s}
+.album-photo .album-frame{transition:border-color .25s,box-shadow .25s,transform .25s}
+.album-photo:hover .album-frame,.album-photo:focus-within .album-frame{transform:translateY(-2px);border-color:#d69ab0;box-shadow:0 8px 20px #6b3e4b20}
+.album-frame>button:hover img,.album-frame>button:focus-visible img{transform:scale(1.035);filter:saturate(1.04)}
+.album-frame>button:focus-visible{outline:2px solid #b44971;outline-offset:-3px}
+.album-frame>button img.contain{object-fit:contain;background:#f5eff1}
+.album-empty{display:grid;place-items:center;width:100%;height:100%;color:#bd8b9f;background:linear-gradient(135deg,#f9eaf0,#f5e4df);font:500 .9rem/1.5 var(--font-text);letter-spacing:.08em}
+.album-frame.text-only{aspect-ratio:1.36;background:linear-gradient(145deg,#fffaf8,#f9edf1);border-color:#ead5dc;padding:1rem}
+.album-text-only{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;width:100%;height:100%;text-align:center;color:#74515e;font-family:var(--font-display)}
+.album-text-only strong{font-size:clamp(.85rem,1.8vw,1.15rem);font-weight:500;letter-spacing:.08em;color:#b66d88}
+.album-text-only span{max-width:26em;font-size:clamp(.85rem,1.7vw,1.05rem);line-height:1.9;white-space:pre-line}
+.album-photo.text-entry figcaption{display:none}
+.album-photo figcaption{overflow:hidden;color:#6f5961;font:500 .83rem/1.4 var(--font-text);text-overflow:ellipsis;white-space:nowrap}
+.album-spread.turning .album-page:last-child{animation:album-page-turn .48s cubic-bezier(.2,.7,.2,1) both;transform-origin:left center}
+@keyframes album-page-turn{0%{transform:rotateY(0);opacity:1}45%{opacity:.72}100%{transform:rotateY(-8deg);opacity:1}}
+.album-hint{margin:.8rem 0 0;text-align:center;color:var(--p-muted);font-size:.83rem}
+.album-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.15rem auto 0}
+.album-controls .pill{min-width:7rem;background:transparent;color:var(--p-ink);border-color:#1113}
+.album-controls .pill:hover:not(:disabled){background:#f8e8ee;color:var(--p-accent)}
+.album-controls .pill:active:not(:disabled){transform:scale(.96)}
+.album-controls button:disabled{opacity:.42;cursor:default}
+.album-count{min-width:4.5rem;text-align:center;color:var(--p-muted);font-variant-numeric:tabular-nums}
+.notes details,.notes .diary-entry{border:0;border-top:1px solid #c34d7a33;border-radius:0;background:transparent;color:var(--p-ink)}
+.notes summary,.diary-entry summary{color:var(--p-ink)}
+.notes p,.notes .diary-text p{color:#262626}
+.diary-entry summary{font-weight:600}
+.entry-time{color:var(--p-muted)}
+.notes .diary-text .reading-note{border-radius:0;border-left:2px solid var(--p-accent);background:#f8e8ee;color:#43343a}
+.letter-gallery-intro{margin:.2rem auto 1.25rem;color:var(--p-muted)}
+.letter-gallery-intro .gallery-whisper{color:#4b4b4b;font-family:var(--font-display);font-style:normal;font-size:1.08rem}
+.letter-gallery{position:relative;display:grid;grid-template-columns:1.04fr .96fr 1fr .94fr;align-items:start;gap:1rem 1.5rem;padding:2.4rem .75rem 2.7rem;perspective:1400px}
+.letter-gallery::before{content:"";position:absolute;z-index:0;inset:10% 3% 9%;border:1px solid #c34d7a70;border-radius:50%;transform:rotate(-2deg);pointer-events:none}
+.letter-slip{--paper-tone:#fffdfd;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;flex:initial;min-width:0;min-height:14.8rem;padding:1.1rem 1rem .9rem;border:0;border-top:1px solid #c34d7a74;border-radius:0;overflow:visible;text-align:left;color:var(--p-ink);background:linear-gradient(var(--paper-tone),var(--paper-tone));background-image:linear-gradient(to right,transparent 1.05rem,#c34d7a28 1.07rem 1.09rem,transparent 1.11rem),repeating-linear-gradient(to bottom,transparent 0 1.68rem,#c34d7a15 1.7rem 1.72rem);box-shadow:0 5px 12px #1111110a;transform:none;transition:transform .2s,box-shadow .2s,color .2s}
+.letter-slip::after{content:"";position:absolute;z-index:-1;right:-.18rem;top:.3rem;width:100%;height:100%;border-top:1px solid #c34d7a22;background:#fffdfd;pointer-events:none}
+.letter-slip:hover,.letter-slip:focus-visible{z-index:4;transform:translateY(-5px);filter:none;color:#9d365e;box-shadow:0 8px 18px #1111111c}
+.letter-slip:active{transform:translateY(-1px)}
+.letter-slip time{display:block;position:relative;z-index:1;margin-bottom:1.2rem;color:var(--p-accent);font-size:.78rem;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.letter-slip strong{position:relative;z-index:1;display:block;margin:0 0 .65rem;font:500 1.1rem/1.45 var(--font-display);color:inherit}
+.letter-slip .slip-excerpt{position:relative;z-index:1;display:-webkit-box;margin:0;color:#383838;font-size:.86rem;line-height:1.7;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slip-seal{position:relative;z-index:1;display:none!important}
+.letter-slip:nth-child(4n+1){transform:translate(10px,3.5rem)}
+.letter-slip:nth-child(4n+2){transform:translate(0,-.5rem)}
+.letter-slip:nth-child(4n+3){transform:translate(-5px,-.3rem)}
+.letter-slip:nth-child(4n){transform:translate(-12px,4rem)}
+.letter-slip:nth-child(4n+1):hover,.letter-slip:nth-child(4n+1):focus-visible,.letter-slip:nth-child(4n+2):hover,.letter-slip:nth-child(4n+2):focus-visible,.letter-slip:nth-child(4n+3):hover,.letter-slip:nth-child(4n+3):focus-visible,.letter-slip:nth-child(4n):hover,.letter-slip:nth-child(4n):focus-visible{transform:translateY(-5px)}
+.letter-reader{max-width:58rem;margin:1.2rem auto 0}
+.reader-toolbar{margin-bottom:.65rem}
+.reader-back{min-height:48px;padding:.55rem .2rem;border:0;border-radius:0;background:transparent;color:var(--p-accent);box-shadow:none;font-weight:600}
+.reader-back:hover{background:transparent;color:#9d365e;transform:translateX(-2px)}
+.reader-position{display:none;color:var(--p-muted);font-size:.9rem}
+.reader-paper{min-height:62svh;padding:clamp(1.5rem,5vw,3.6rem);border:0;border-top:1px solid #c34d7a8a;border-radius:0;color:var(--p-ink);background-color:#fffdfd;background-image:linear-gradient(to right,transparent 2.25rem,#c34d7a2b 2.28rem 2.31rem,transparent 2.34rem),repeating-linear-gradient(to bottom,transparent 0 1.92rem,#c34d7a18 1.95rem 1.97rem);box-shadow:0 14px 36px #11111112;touch-action:pan-y;cursor:grab}
+.reader-paper::after{content:none}
+.reader-paper-header{border-bottom:1px solid #c34d7a4d;color:var(--p-accent)}
+.reader-paper-header h3{color:var(--p-ink);font-family:var(--font-display);font-weight:500}
+.reader-paper-header time{color:var(--p-muted);font-variant-numeric:tabular-nums}
+.reader-page-content{min-height:38svh}
+.reader-page-content p{font-family:var(--font-text);font-size:clamp(1.05rem,1.85vw,1.15rem);font-weight:400;line-height:2;color:#171717}
+.reader-page-footer{border-color:#c34d7a25;color:var(--p-muted)}
+.reader-controls{gap:1rem;margin:1rem auto .25rem}
+.reader-controls .page-control{min-height:52px;min-width:8rem;border:0;border-bottom:1px solid #c34d7a5c;border-radius:0;background:transparent;color:var(--p-ink);box-shadow:none;font-weight:600}
+.reader-controls .page-control:hover:not(:disabled){transform:translateY(-2px);background:#f8e8ee;box-shadow:none;color:var(--p-accent)}
+.reader-controls .page-control:disabled{border-color:#1112;background:transparent;color:#999;opacity:1;box-shadow:none}
+.reader-controls .next-page{border-color:var(--p-accent);background:var(--p-accent);color:#fff}
+.reader-controls .next-page:hover:not(:disabled){background:#9d365e;color:#fff}
+.reader-page-count{color:var(--p-muted);font-weight:500}
+.reader-drag-hint{margin:.45rem 0 0;color:var(--p-muted);font-size:.82rem}
+dialog{border:1px solid #1112;border-radius:0;background:#fff;color:var(--p-ink);box-shadow:0 18px 60px #1114}
+dialog::backdrop{background:#1119}
+.photo-viewer{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(13rem,.8fr);gap:clamp(1rem,3vw,2rem);align-items:center}
+.photo-viewer figure{min-width:0;margin:0}
+.photo-viewer figure img{width:100%;max-height:78svh;object-fit:contain}
+.photo-viewer figcaption{margin-top:.55rem;color:#906a78;font-size:.78rem}
+.photo-viewer-copy{padding:1rem .5rem;color:#44333a}
+.photo-viewer-copy h2{margin:0 0 .8rem;font:500 clamp(1.35rem,3vw,2rem)/1.35 var(--font-display)}
+.photo-viewer-copy p{margin:0;white-space:pre-line;line-height:1.9}
+@media(max-width:650px){.photo-viewer{grid-template-columns:1fr;gap:.7rem}.photo-viewer figure img{max-height:58svh}.photo-viewer-copy{padding:.2rem .4rem}.photo-viewer-copy h2{margin-bottom:.35rem}}
+@media(max-width:760px){
+  .scene{width:min(calc(100% - 1.5rem),42rem)}
+  .desk{min-height:clamp(35rem,118vw,42rem);margin-top:.5rem}
+  .desk::before{inset:8% 8% 7%;transform:none}
+  .desk::after{inset:1% 16%;transform:none}
+  .hero{min-height:100svh;padding:4.6rem 0 1.5rem}
+  .post{width:min(66%,19rem)}
+  .object-link{min-width:0;min-height:4rem;padding:.25rem .15rem .4rem;gap:.08rem}
+  .object-label{font-size:1.08rem}
+  .object-action{font-size:.72rem;max-width:8.5rem;text-align:center}
+  .object-note{left:2%;top:12%}.object-letters{right:2%;top:14%}
+  .object-memory{left:3%;bottom:10%}
+  .memory-card{grid-template-columns:1fr;gap:.8rem}
+  .memory-image{min-height:15rem}
+  .memory-copy{padding:.4rem 0}
+  .album-spread{margin:1rem .1rem 0}
+  .album-page{min-height:25rem;padding:.8rem .65rem}
+  .album-photo-grid{gap:.8rem}
+  .album-frame{padding:.3rem}
+  .album-photo figcaption{font-size:.72rem}
+  .album-page:first-child::after{left:.7rem}.album-page:last-child::after{right:.7rem}
+  .album-controls{gap:.5rem}.album-controls .pill{min-width:5.7rem;padding-inline:.65rem}
+  .letter-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .9rem;padding:1.7rem .35rem 2rem}
+  .letter-gallery::before{inset:4% 0;border-radius:48%}
+  .letter-slip{min-height:14.2rem;padding:1rem .75rem .8rem}
+  .letter-slip time{font-size:.72rem;margin-bottom:.9rem}
+  .letter-slip strong{font-size:1rem}
+  .letter-slip .slip-excerpt{font-size:.8rem}
+  .letter-slip:nth-child(4n+1){transform:translate(4px,.7rem)}
+  .letter-slip:nth-child(4n+2){transform:translate(0,-.1rem)}
+  .letter-slip:nth-child(4n+3){transform:translate(-3px,0)}
+  .letter-slip:nth-child(4n){transform:translate(-5px,.7rem)}
+  .reader-paper{min-height:64svh;padding:1.25rem .9rem 1rem 1.65rem;background-image:linear-gradient(to right,transparent 1.15rem,#c34d7a2b 1.18rem 1.21rem,transparent 1.24rem),repeating-linear-gradient(to bottom,transparent 0 1.82rem,#c34d7a18 1.85rem 1.87rem)}
+  .reader-page-content{min-height:42svh}
+}
+@media(max-width:650px){
+  .music-controls{gap:.25rem;padding:.25rem .35rem}
+  .music-toggle{min-height:36px;padding:.35rem .55rem;gap:.25rem;font-size:.76rem}
+  .volume-control{gap:.1rem;padding-inline:.2rem}
+  .volume-control input{width:3.35rem;height:22px}
+  .music-hint{font-size:.72rem}
+  .cover h1::before,.cover h1::after{display:none}
+  .cover .date{max-width:32rem;margin:.3rem auto 0;font-size:.92rem;line-height:1.55}
+  .duck-mini{width:1.7rem;height:1.7rem}
+  .post{width:min(78%,18rem)}
+  .album-spread{grid-template-columns:minmax(0,1fr);gap:.75rem;perspective:none}
+  .album-page,.album-page:first-child,.album-page:last-child{min-height:0;padding:.85rem .75rem 1.7rem;border-radius:.25rem;box-shadow:0 3px 12px #67334812}
+  .album-photo-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:1rem;height:auto}
+  .album-frame{aspect-ratio:1.5;padding:.35rem}
+  .album-photo figcaption{font-size:.86rem;line-height:1.5;white-space:normal}
+  .album-spread.turning .album-page:last-child{transform-origin:center top;animation:album-page-turn-mobile .36s ease both}
+  .letter-gallery::before{display:none}
+}
+@keyframes album-page-turn-mobile{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){
+  .cover h1{font-size:clamp(2.1rem,8vw,2.55rem);line-height:1.2;padding-inline:.25rem}
+  .desk{min-height:34rem}
+  .object-action{max-width:7.2rem;font-size:.72rem}
+  .letter-gallery{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem 0 1.4rem}
+  .letter-slip{min-height:0;padding:1rem .9rem .9rem;transform:none}
+  .letter-slip:hover,.letter-slip:focus-visible{transform:translateY(-3px)}
+  .letter-slip:active{transform:scale(.99)}
+  .letter-slip time{font-size:.78rem;letter-spacing:0;margin-bottom:.7rem}
+  .letter-slip strong{font-size:1.08rem}
+  .letter-slip .slip-excerpt{font-size:.9rem;line-height:1.65;-webkit-line-clamp:2}
+  .reader-toolbar{align-items:start}
+  .reader-position{font-size:.78rem;text-align:right}
+  .reader-controls{gap:.25rem}
+  .reader-controls .page-control{min-width:0;flex:1;padding:.5rem .25rem;gap:.25rem;font-size:.86rem}
+  .reader-page-count{min-width:5.4rem;font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){.chapter:not([hidden]),.memory-card.memory-changing{animation:none!important}}
+</style>
+</head>
+<body>
+<!-- Taste direction: custom editorial letter archive, white-link-blue palette, Bricolage/Figtree pairing; arc envelope hero and loose dated letters. -->
+<div class="scenery" id="scenery" aria-hidden="true" hidden><img id="background-photo" alt=""></div>
+<a class="skip-link" href="#home">跳到主要内容</a>
+<div class="music-controls" role="group" aria-label="背景音乐控制">
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">♫ 播放音乐</button>
+  <label class="volume-control"><span aria-hidden="true">♪</span><input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.2" aria-label="背景音乐音量"></label>
+  <span class="music-hint" id="music-hint" aria-hidden="true">搭配音乐</span>
+</div>
+<audio id="background-music" src="audio/background.mp3" loop preload="auto" autoplay></audio>
+<main class="scene wrap" id="home">
+  <section class="hero wrap" id="hero">
+  <section id="cover" class="cover wrap" aria-labelledby="welcome">
+    <p class="eyebrow"><time datetime="2026-12-08">2026.12.08</time></p>
+    <h1 id="welcome"><span class="oxygen">oxygen</span>21 岁生日快乐</h1>
+    <p class="date">从 2018 年初中相识，到 2026 年 <img class="duck-mini duck-mark" src="images/psyduck-flex.jpg" alt=""></p>
+    <div class="desk">
+    <div class="post">
+    <button class="envelope" id="envelope" type="button" aria-label="拆开生日信" aria-controls="letter">
+      <span class="insert"></span><span class="fold"></span><span class="flap"></span><span class="seal" aria-hidden="true"><img class="duck-mark" src="images/psyduck-flex.jpg" alt=""></span>
+    </button>
+    <button class="pill" id="open" type="button" aria-controls="letter">拆开信封</button>
+    </div>
+    <nav class="desk-nav" aria-label="纪念册栏目">
+      <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
+      <a class="object-link object-letters" href="#old-letters"><span class="object-label">随记</span><span class="object-action">还在思考做什么板块，待完善中</span></a>
+      <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
+    </nav>
+    </div>
+  </section>
+  <article id="letter" class="letter" aria-labelledby="greeting" hidden>
+    <p class="eyebrow">写给 oxygen</p>
+    <h1 id="greeting" tabindex="-1"></h1>
+    <div id="message"></div>
+    <p class="signature" id="signature"></p>
+    <p class="letter-date" id="letter-date"></p>
+    <button class="pill" id="close" type="button">收好信件</button>
+  </article>
+  </section>
+  <div class="chapters wrap">
+    <a href="#home" class="chapter-return" id="chapter-return" hidden><span aria-hidden="true">↖</span>返回首页</a>
+    <section class="chapter wrap" id="memories" aria-labelledby="memories-title" tabindex="-1" hidden>
+      <p class="eyebrow">2018 — 2026</p>
+      <h2 id="memories-title">回忆</h2>
+      <p class="album-hint">慢慢完善中，图片慢慢补齐中……</p>
+      <div class="album-spread" id="album-spread" aria-live="polite" aria-label="回忆相册">
+        <section class="album-page" aria-label="相册左页"><div class="album-photo-grid" id="album-left"></div></section>
+        <section class="album-page" aria-label="相册右页"><div class="album-photo-grid" id="album-right"></div></section>
+      </div>
+      <div class="album-controls"><button id="album-previous" class="pill" type="button">上一页</button><span id="album-count" class="album-count" aria-live="polite"></span><button id="album-next" class="pill" type="button">下一页</button></div>
+    </section>
+    <section class="chapter notes wrap" id="old-letters" aria-labelledby="old-letters-title" tabindex="-1" hidden>
+      <h2 id="old-letters-title">随记</h2>
+      <p>记录随心所想所得。</p>
+    </section>
+    <section class="chapter notes wrap" id="notes" aria-labelledby="notes-title" tabindex="-1" hidden>
+      <h2 id="notes-title">一些信件</h2>
+      <div class="letter-gallery-intro" id="letter-gallery-intro"><p class="gallery-whisper">大大小小收录了点，有些找不到了……慢慢补齐</p></div>
+      <div class="letter-gallery" id="letter-gallery" aria-label="按日期排列的信纸"></div>
+      <div class="letter-reader" id="letter-reader" hidden>
+        <div class="reader-toolbar"><button class="reader-back" id="reader-back" type="button" aria-label="返回信纸列表"><span aria-hidden="true">←</span><span>回到信纸堆</span></button><span class="reader-position" id="reader-date"></span></div>
+        <article class="reader-paper" id="reader-paper" aria-live="polite">
+          <header class="reader-paper-header"><h3 id="reader-title"></h3><time id="reader-paper-date"></time></header>
+          <div class="reader-page-content" id="reader-page-content"></div>
+          <footer class="reader-page-footer" id="reader-page-footer"></footer>
+        </article>
+        <div class="reader-controls"><button class="page-control previous-page" id="reader-prev" type="button" aria-label="翻到上一页"><span class="page-arrow" aria-hidden="true">←</span><span>上一页</span></button><span class="reader-page-count" id="reader-page-count" aria-live="polite"></span><button class="page-control next-page" id="reader-next" type="button" aria-label="翻到下一页"><span>下一页</span><span class="page-arrow" aria-hidden="true">→</span></button></div>
+        <p class="reader-drag-hint">拖动信纸左右翻页 · 触屏可滑动</p>
+      </div>
+      <details class="diary-entry" open>
+        <summary><time datetime="2026-12-03T01:52:00+08:00">2026 年 12 月 3 日</time><span class="entry-time">1:52</span></summary>
+        <div class="diary-text">
+          <p>现在是12月3日1点52呀，十几分钟前刚给你分享了条很痛的抖音</p>
+          <p>“以后每个生日都要陪你过”。</p>
+          <p>希望如此🥳</p>
+          <p>这次我回家，又专门绕了一圈去南滨路。车窗外的人和街景在飞速往后倒退。每经过一个熟悉的路口，画面就跟放电影一样，我好像把所有好的坏的记忆，都留在那里了</p>
+          <p>想起去年生日还是在重庆开的party 呢，怎么那么快，你就二十又一了。总觉得前不久才见过，其实已经好久好久没见了吧</p>
+          <p>……</p>
+          <p>有点伤感。但就像我说的，等待是为了更好地相遇！！没准下次生日，我又在场了呢</p>
+          <p>一年过得好快啊杨子萱，快得我都不想接受，咱们大学时光都开始倒计时了，我还总觉得才高中毕业没多久</p>
+          <p>算算，我们竟然都认识八年了</p>
+          <p>有时候想想，有这么长的时间摆在这，感觉真的没什么东西能再高于我们了</p>
+          <p>记得我给你说，其实这一年我最大的收获，大概就是我不再从别人那里获取情感需求了</p>
+          <p>所以好像也因为这点，加上咱们确实都太忙了，没什么精力与时间去特意维护关系</p>
+          <p>但这段友谊的高度，已经不需要这些东西去拔高了</p>
+          <p>晚安吧</p>
+        </div>
+      </details>
+      <details class="diary-entry">
+        <summary><time datetime="2025-12-07T20:20:00+08:00">2025 年 12 月 7 日</time><span class="entry-time">20:20</span></summary>
+        <div class="diary-text">
+          <p class="reading-note">搭配《去北极忘记你》读，因为我边听边写的</p>
+          <p>亲爱的O₂x:</p>
+          <p>现在是12月7日20点20分，我结束了一个无比难忘的周末，乘上了回校的列车。</p>
+          <p>在最终敲定回来之前，我一直在犹豫，要不要抽那么一两天来看看你，看看家。12月一堆的ddl，1月八场final，部门的活动，都让人无形压力于肩上。我权衡时间与成本，但是那么三天下来，我知道以后再有类似的情况我不会再犹豫了。</p>
+          <p>昨天在车上无意问到</p>
+          <p>:下次回来是多久？</p>
+          <p>:今年放假可能不回来了…</p>
+          <p>……</p>
+          <p>我好像突然意识到，我们都长大了</p>
+          <p>还有3个多小时你也20岁了。都说，20岁开始的人生就像是被按下了快进键，我想，不是时间变快了，是身边没有从前的人，回忆便略显单薄与无趣。我们都认识了新的朋友与伙伴，逐步踏入社会，会在学习与工作中结实形形色色的人。生活的节奏加快了我们的步伐，每天都有事情会做都有任务去完成。你会参加实习，我会专注科研与实验，生活将我们分到大江南北。</p>
+          <p>初中的时候，天天抬头不见低头见，那个时候多好呀，大家都盼望着未来，不知道当下的意义。后面高中了，隔日撞见互相打招呼，反正都在一个学校经常会看见的嘛…高考结束了，不同志愿将大家分开。“等放假了一起玩”“下次我们去吃这个”“等我来xx找你玩”。刚上大学的我们怀着半只脚踏入社会的期盼，在这个网络发达的时代，并不觉得离别和长大是很沉重的话题。直到现实的包袱越来越沉重，我们不得不只有抬抬头才能往回看看以前的时光了。随着时间的拉长，或许我们见面的次数会越来越少。但这并不是什么伤感难过的，人总是要长大的，我们长大的标志就是能从容面对每一次离别，期待下一次的相遇。</p>
+          <p>我第一次在重庆订酒店，第一次在离家2km的地方却不能回家。我走到东原1891的时候，眼下的每一步都是走过的路，抬头看看南滨路的夜景，望着对岸的来福士和江上的东水门大桥，它们还是那么美。</p>
+          <p>故地重游似刻舟求剑。我并不怀念发生在这里的任何人和事，只对时过境迁有些感叹。</p>
+          <p>重逢故人，重游故地，回忆是弥足珍贵的。往后的日子里我们都要好好面对生活，如你所说，你对我而言就像家人，我坚信我们永远不会走散。在19岁最后的几个小时，再好好看看这座养育了我们的山城吧。</p>
+          <p>——爱你的Passerby</p>
+        </div>
+      </details>
+      <details class="diary-entry">
+        <summary><time datetime="2025-11-29T14:30:00+08:00">2025 年 11 月 29 日</time><span class="entry-time">14:30</span></summary>
+        <div class="diary-text">
+          <p>现在是11月29号14点30分，我在成都东站候车。票买晚了，还要候车2小时。</p>
+          <p>刚刚听着歌踏进高铁站的路上，感到无以言说的轻松与愉快，或许是因为我已经走上了回家的路。这就是旅途的意义，无论身处何处，有怎样的困境。此时此刻你只有一个念想——快一点回家。家的归属感是凌驾于一切情绪上的。世界上最美的风景，都不及回家的路。Ozx你在走下廊桥时，有没有这样的感觉呢</p>
+        </div>
+      </details>
+      <details class="diary-entry">
+        <summary><time datetime="2025-05-23">2025 年 5 月 23 日</time></summary>
+        <div class="diary-text">
+          <p>你最想选的肩膀又是否想与你同心 而细腻的你唯独没发现自己的珍贵</p>
+        </div>
+      </details>
+      <details class="diary-entry" id="birthday-letter-2024">
+        <summary><time datetime="2024-12-04T12:07:00+08:00">2024 年 12 月 4 日</time><span class="entry-time">12:07</span></summary>
+        <div class="diary-text">
+          <p>To O₂x</p>
+          <p>生日快乐！！！</p>
+          <p>进入了十九岁，愿你享受这一年。人们总说，二十岁后的人生像按下加速键。我希望你能暂时放慢自己的脚步，多回头看看前十八年的自己。</p>
+          <p>“劝君莫惜金缕衣，劝君惜取少年时。<br>花开堪折直须折，莫待无花空折枝。”</p>
+          <p>我收到过好多生日祝福，但从无一份如你这般真诚，No one but you.</p>
+          <p>我想了很久很久，也写下一些想对你说的话，但迟迟不敢动笔写下去。对于在乎的人，我总害怕回应不上期待，害怕收获大于付出。时间一直到了现在，我说，再不写就来不及了。</p>
+          <p>其实，什么又算正文，什么又叫随记呢？无论怎样的文字，落在纸上都是两个灵魂的交流。我不在所谓的条条框框，没有华丽的文笔，做不到规范的格式，但你愿意讲时，我就会听；你需要时，我就会在。或许，这封信最合适的方式，是如平日般的你言我语。</p>
+          <p>生活常伴快乐与悲伤。我看见别人的悲伤，就想着怎么带来快乐。很多时候，我也很开心。</p>
+          <p>你不开心时，我会期待你收到奶茶快乐的样子。<br>你烦躁与无聊时，我会接通电话。倾听本来就是一种快乐，这意味着信任与认可。<br>你生病时，我迫切买药，想你快点好起来。<br>有一种开心是你开心了，我就开心。你值得被这一切环绕，要一直是快乐的小女孩！</p>
+          <p>杨子萱，你很重要。我有过很多很好的朋友，有好多好多也渐渐疏远。我与其中的一些人也交过心，但好像每个人都有自己的世界，好多时候，能被他人倾听也是一种奢侈。</p>
+          <p>后面后面，我不去要求别人，也不去说了。我一直都告诉自己，情绪要自己消化。每个人都在缝缝补补。</p>
+          <p>在一次次的回应中消耗耐心，所以我把自己封闭起来，不断地写日记。还记得11月5日那晚的电话吗？我们都提到已故的亲人，我们都哭了。我已经记不得上一次在外失态是多久了。你是第一个会认真倾听并产生共鸣的人，那天我真的好感动。我从不曾想过，我会提起这些。</p>
+          <p>正如你所说，不是孤单把我们绑在一起，是两颗真诚的心脏之间有天然的磁力。你已经对我很好很好了，现在的你就是我的值得。</p>
+          <p>我从来不是一个会主动离开的人，也不喜欢去承诺去描述未来。承诺的价值在于当下这一刻的真心，而非凭着一份承诺在期待。人无法回到过去，没法到未来，当今我们是真诚的，是珍贵的，这就足够了。不要讲太多不离开就是最好的承诺。</p>
+          <p>比起孤单，我更害怕一时的陪伴。</p>
+          <p>我们一直不会变，我们一直是挚友。<br>完整的你和完整的我。</p>
+          <p>我不纠结于细枝末节，因为我看见过你的真诚，不加任何修饰与伪装，不正是我们的意义吗？</p>
+          <p>附上一段话吧。</p>
+          <p>“人生这条漫长的旅途中，本就有无数的路口。我们生命的每个人，过去发生的每一件事，都会成为旅途中的纪念品。人生旅途虽然漫长，但我们始终会有被旅途中的人或事所治愈的时刻。所以大胆走你的路吧，去你的那座山，去你想去的山顶，我就在旁边的山上，一同攀登。”</p>
+          <p>万语难尽涩于口，祈尔繁芜胜常春</p>
+          <p>十九岁的 O₂x，一定要天天开心！！<br>I'll stay with you.</p>
+          <p>想你的 Passerby<br>2024年12月4日 12:07</p>
+        </div>
+      </details>
+      <details class="diary-entry">
+        <summary><time datetime="2024-12-03T08:22:00+08:00">2024 年 12 月 3 日</time><span class="entry-time">08:22</span></summary>
+        <div class="diary-text">
+          <p>To O₂x</p>
+          <p>现在是 12.3，08:05。</p>
+          <p>正在物理课早八，刚做完习题。</p>
+          <p>距离你生日还有 5 天，但是我的工期还未赶完，感觉时间有些紧张了。第一次尝试这种手工类织品，没弄好别嫌弃，你不要就还给我。</p>
+          <p>关于这个围巾嘛，我本来很早就开始织了，但我不知道送给谁。</p>
+          <p>我在想，谁值得这份时间呢。</p>
+          <p>11 月 23 日，你分享给我的那条抖音，里面有一条评论：</p>
+          <p>“手工礼物之所以珍贵，是因为有人把它生命中的一段时间物化给了你。”</p>
+          <p>我想，现在的你值得，所以这段时间是属于你的。</p>
+          <p>我从来不去设想以后，去期待，但哪天要是把你惹生气了，希望这是一块免死金牌吧。</p>
+          <p>你会一直值得，我们的友谊会越来越久。</p>
+          <p>——Passerby</p>
+          <p>2024.12.03　08:22 am.</p>
+        </div>
+      </details>
+      <details class="diary-entry" id="train-letter-2024">
+        <summary><time datetime="2024-11-29T17:13:00+08:00">2024 年 11 月 29 日</time><span class="entry-time">17:13</span></summary>
+        <div class="diary-text">
+          <p>To O₂x</p>
+          <p>现在是 16:47，刚动笔就收到你的微信。<br>“川农咋样”</p>
+          <p>列车已经出发 10 分钟了。我正向着沙坪坝靠近。回家的感觉很好。每一次高铁票我都买终点站为沙坪坝的。每一次都想多走几步，去学校看看。</p>
+          <p>其实我也不知道现在想写什么。<br>但坐在驶向家的高铁上，<br>听着一首《convolk - gone》，<br>给一个距离 1887 km 的人写信，<br>本就是一件值得记录的事。</p>
+          <p>书信是最古老、最真诚的沟通方式。<br>昨天读到你在高铁上写的信。<br>“谁此刻孤独，就永远孤独呢？”</p>
+          <p>真有随着文字，窥见狂奔的列车。小女孩对着窗外的景色发呆，提笔在明信片写下孤独。</p>
+          <p>其实不孤独。在这个 moment 里，我们像笔友。正如现在，我在回复你的孤独。</p>
+          <p>我想就算现实中不认识彼此，文字与书信也会将灵魂聚在一起。</p>
+          <p>像你所说，此刻的心情是独一无二的，这理应记录下来并分享给你。</p>
+          <p>或许隔日再阅此文，难有此刻所想，但有一瞬间的共鸣便够了。</p>
+          <p>里尔克还有一句话：“春天大概需要你，某些星辰大概要求你察觉它们。”</p>
+          <p>你不会一直孤单。</p>
+          <p>——Passerby<br>2024.11.29　17:13</p>
+        </div>
+      </details>
+      <details class="diary-entry" id="unboxing-letter">
+        <summary><time datetime="2024-11-28T01:01:00+08:00">2024 年 11 月 28 日</time><span class="entry-time">01:01</span></summary>
+        <div class="diary-text">
+          <p>To O₂x</p>
+          <p>现在是 11.28，01:01。我刚刚打开那个盲盒。</p>
+          <p>关于给你的信，我想了很久。从哪里写起，又写到哪里了？正文稍待几时吧。我只是想将此时的心情记录下来。</p>
+          <p>关于礼物，我想过很多可能，任何物品。今天收到顺丰的短信时，寄件人是“杨子萱”。</p>
+          <p>一份礼物，最重要的部分不在于其物品本身，而是其携带的情感。寄件地为北京，寄件人是你，它已经经过了二次的包装，赋予上了额外的心意。</p>
+          <p>开箱前，我摇了一下，里面不重，感到好奇。<br>割开……一封“京爷来信”。</p>
+          <p>我把物品一件件铺放在桌上，每件都贴上了纸条。</p>
+          <p>我记得，你去环球影城时，问我喜欢漫威吗。<br>我说“你看过蜘蛛侠没，那是我最喜欢的角色”。于是我得到了好多蜘蛛侠人偶。</p>
+          <p>我记得我在语音里随口说过“手很冷”，你竟然记下来了。<br>于是又有了合尺寸的手套。</p>
+          <p>刚拆开的 little prince，是“爱慕虚荣”。<br>但，“我是整个星球上最英俊、穿着最讲究、最富有、最聪明的人”。</p>
+          <p>在我看来，这番话可能自大，可能狂妄，可能虚荣，但也是一种自我肯定。有时候，不在意其本身的释义，我们觉得好，那就是好。</p>
+          <p>厚厚的一沓信和明信片。</p>
+          <p>你最好，你是最好最好的 O₂x。<br>我从没收到过那么用心的礼物 T^T<br>好多时候我不去在意好多事，不曾期待好多人。<br>这真的是一份打破观念的惊喜。</p>
+          <div class="letter-postscript">
+            <p>PS：刚试了手套，很合适。</p>
+            <p>现在是 01:58。我猜你肯定还没睡。手机少玩，感冒了就别熬夜了吧。</p>
+            <p>余华（favorite writer）说过<br>“友情是独立人格之间互相呼应和确认。它使人们独而不孤，互相辨认自己存在的意义。”</p>
+            <p>至少可以真正地感觉到，很多方面上我们得到了呼应。<br>用《绿皮书》来结尾吧。</p>
+            <p>“这世界上有各种各样的人，恰巧我们成为了朋友。<br>这不是缘分，是因为我们本就应该是朋友。”</p>
+            <p>——Passerby<br>2024.11.29.02:01 am.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+<dialog id="viewer" aria-label="照片预览">
+  <div class="photo-viewer">
+    <figure><img id="large-photo" alt=""><figcaption id="large-photo-date"></figcaption></figure>
+    <div class="photo-viewer-copy"><h2 id="large-photo-title"></h2><p id="large-photo-caption"></p></div>
+  </div>
+  <form method="dialog"><button class="pill">关闭照片</button></form>
+</dialog>
+<script>
+const birthday = {
+  // 把背景照片放到网页目录后，填写文件名或相对路径。
+  background: "",
+  greeting: "To oxygen：",
+  message: [
+    "生日快乐呀，好久好久好久不见了。我忘了上次是多久了……感觉真的隔了好久好久，久到我都算不清日子了。",
+    "好神奇啊，你给我的信和我12.3的随笔居然呼应上了hhh。",
+    "其实有好多好多话想说的，但是等到动笔的时候又不知道从何说起了。。",
+    "首先实在对不起哈，我太疲惫了，这个大三过得我又累又忙，每天感觉连轴转。所以真的没有太多时间去给你准备这些了，明年拿到offer了绝对补起来！！",
+    "不过，我做了个小网页。但是它还在不断完善中，后面会慢慢变好看的，一些排版和细节我还在慢慢抠。至于礼物的话，也恰好对上了哈，拆开就知道啦，也是一条围巾。",
+    "原谅我的敷衍哈，虽然我也挑了好久（主要是感觉白色太容易脏了，纠结了半天。。），但确实没有办法花太多心思为你准备。希望这个小网站算一个小惊喜吧。后面我会为它加上交互功能，没准你以后可以直接在上面给我留言呢，希望你会喜欢。",
+    "困死了，今天晚上还要去考试，唉怎么每次都是在你生日附近一堆ddl啊，真的撞得我头大。期待下一个一起过的生日，happy birthday oxygen!!"
+  ],
+  signature: "你永远的 passerby，黄鸭",
+  letterDate: "2026年12月8日3点30分",
+  // 收到照片后在此按顺序填写路径和说明；每次摊开显示四张，照片可点开放大。
+  memories: [
+    { title: "初中毕业照", date: "2021 年 5 月", caption: "初中毕业照啊，好像有点模糊了……过段时间找找原图。", src: "images/01-middle-school-graduation.jpg" },
+    { title: "那颗球", caption: "这是你送的那个球，坏消息是我打了2次就被别人偷了TAT……", src: "images/02-gift-basketball.jpg" },
+    { title: "看老师 · 2023", date: "2023 年 · 高二", caption: "看老师呢，23年，高二hhh", src: "images/03-teacher-visit-a.jpg" },
+    { title: "看老师 · 2023", date: "2023 年 · 高二", caption: "看老师呢，23年，高二hhh", src: "images/04-teacher-visit-b.jpg" },
+    { title: "成人礼那天", caption: "高中唯一的合照，成人礼那天，感觉近在眼前啊。", src: "images/05-high-school-adult-ceremony.jpg" },
+    { title: "成人礼补照", caption: "为什么我11月才收到这张，给我瘦成140斤了", fit: "contain", src: "images/13-adult-ceremony-supplement.jpg" },
+    { title: "看陈老师", caption: "看陈老师，我受不了了，我好装啊，我记得那天你刚好要从沙坪坝赶高铁去成都", fit: "contain", src: "images/06-visit-chen-laoshi.jpg" },
+    { title: "夜爬缙云山 · 01", caption: "夜爬记，爬完回来发烧了……", fit: "contain", src: "images/07-night-hike-01.jpg" },
+    { title: "夜爬缙云山 · 02", caption: "夜爬记，爬完回来发烧了……", fit: "contain", src: "images/08-night-hike-02.jpg" },
+    { title: "夜爬缙云山 · 03", caption: "夜爬记，爬完回来发烧了……", fit: "contain", src: "images/09-night-hike-03.jpg" },
+    { title: "夜爬缙云山 · 04", caption: "夜爬记，爬完回来发烧了……", fit: "contain", src: "images/10-night-hike-04.jpg" },
+    { title: "夜爬缙云山 · 05", caption: "夜爬记，爬完回来发烧了……", src: "images/11-night-hike-05.jpg" },
+    { title: "夜爬缙云山 · 06", caption: "夜爬记，爬完回来发烧了……", src: "images/12-night-hike-06.jpg" },
+    { title: "又去看老师了", date: "2025 年 1 月 14 日", caption: "一月又回去看老师了", src: "images/14-teacher-visit-2025-01-14.jpg" },
+    { title: "先锋书店", caption: "先锋书店hhh", fit: "contain", src: "images/15-xianfeng-bookstore.jpg" },
+    { title: "暑期故事分享大会 · 01", caption: "暑期故事分享大会", fit: "contain", src: "images/16-summer-story-share-01.jpg" },
+    { title: "暑期故事分享大会 · 02", caption: "暑期故事分享大会", fit: "contain", src: "images/17-summer-story-share-02.jpg" },
+    { title: "暑期故事分享大会 · 03", caption: "暑期故事分享大会", fit: "contain", src: "images/18-summer-story-share-03.jpg" },
+    { title: "国庆 KTV", caption: "国庆 KTV", src: "images/19-national-day-karaoke.jpg" },
+    { title: "Birthday party · 01", caption: "birthday party，想rua椰子了", fit: "contain", src: "images/20-birthday-party-01.jpg" },
+    { title: "Birthday party · 02", caption: "birthday party，想rua椰子了", fit: "contain", src: "images/21-birthday-party-02.jpg" },
+    { title: "Birthday party · 03", caption: "birthday party，想rua椰子了", fit: "contain", src: "images/22-birthday-party-03.jpg" },
+    { title: "顺道看曾老师", caption: "顺道看了曾老师hhhh，冷知识，曾老师已经教书5年了，老教师了", src: "images/23-visit-teacher-zeng.jpg" },
+    { title: "一直要天天开心", caption: "一直要天天开心哈！！", fit: "contain", src: "images/24-happy-in-snow.jpg" },
+    { title: "南滨路那天的火锅", date: "2026 年 2 月 5 日", caption: "南滨路", fit: "contain", src: "images/25-nanbin-hotpot-2026-02-05.jpg" },
+    { title: "南滨路街拍", date: "2026 年 2 月 5 日", caption: "街拍，摄影师", fit: "contain", src: "images/26-nanbin-street-2026-02-05.jpg" },
+    { title: "难得见面", date: "2026 年 2 月 23 日", caption: "难得见一次mermer哈，感觉大家都还是老样子", fit: "contain", src: "images/27-meetup-2026-02-23.jpg" },
+    { title: "未完待续", caption: "暑假实习没见到呢，下次见吧！！", textOnly: true, src: "" },
+    { title: "那时候的我们", src: "" },
+    { title: "后来", src: "" }, { title: "一起走过的日子", src: "" },
+    { title: "再见面的时候", src: "" }, { title: "普通又珍贵的瞬间", src: "" },
+    { title: "最近", src: "" }, { title: "还没写完的回忆", src: "" }
+  ]
+};
+const byId = (id) => document.getElementById(id);
+const cover = byId("cover");
+const letter = byId("letter");
+const envelope = byId("envelope");
+const openButton = byId("open");
+const hero = byId("hero");
+const viewer = byId("viewer");
+const pages = { home: hero, memories: byId("memories"), notes: byId("notes"), "old-letters": byId("old-letters") };
+const chapterReturn = byId("chapter-return");
+let openingTimer;
+
+function showPage(moveFocus = false) {
+  const name = location.hash.slice(1);
+  const current = Object.hasOwn(pages, name) ? name : "home";
+  if (current !== "home" && openingTimer !== undefined) {
+    clearTimeout(openingTimer);
+    openingTimer = undefined;
+    envelope.classList.remove("opening");
+    envelope.disabled = false;
+    openButton.disabled = false;
+  }
+  for (const [key, section] of Object.entries(pages)) {
+    section.hidden = key !== current;
+  }
+  chapterReturn.hidden = current === "home";
+  window.scrollTo({ top: 0, behavior: moveFocus && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
+  if (moveFocus) {
+    const target = current === "home" ? (letter.hidden ? openButton : byId("greeting")) : pages[current];
+    target.focus({ preventScroll: true });
+  }
+}
+window.addEventListener("hashchange", () => showPage(true));
+showPage();
+const largePhoto = byId("large-photo");
+if (birthday.background) {
+  const background = byId("background-photo");
+  background.addEventListener("load", () => { byId("scenery").hidden = false; }, { once: true });
+  background.src = birthday.background;
+}
+function photoButton(photo) {
+  const image = new Image();
+  image.src = photo.src;
+  image.alt = photo.title;
+  if (photo.fit === "contain") image.classList.add("contain");
+  const enlarge = document.createElement("button");
+  enlarge.type = "button";
+  enlarge.setAttribute("aria-label", "放大照片：" + photo.title);
+  enlarge.append(image);
+  enlarge.addEventListener("click", () => {
+    largePhoto.src = photo.src;
+    largePhoto.alt = photo.title;
+    byId("large-photo-title").textContent = photo.title || "";
+    byId("large-photo-caption").textContent = photo.caption || "";
+    byId("large-photo-date").textContent = photo.date || "";
+    viewer.showModal();
+  });
+  return enlarge;
+}
+byId("greeting").textContent = birthday.greeting;
+byId("signature").textContent = birthday.signature;
+byId("letter-date").textContent = birthday.letterDate;
+for (const line of birthday.message) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = line;
+  byId("message").append(paragraph);
+}
+let albumIndex = 0;
+function makeAlbumPhoto(photo, index) {
+  const figure = document.createElement("figure");
+  figure.className = "album-photo" + (photo.textOnly ? " text-entry" : "");
+  const frame = document.createElement("div");
+  frame.className = "album-frame";
+  if (photo.textOnly) {
+    frame.classList.add("text-only");
+    const textPage = document.createElement("div");
+    textPage.className = "album-text-only";
+    const title = document.createElement("strong");
+    title.textContent = photo.title || "";
+    const message = document.createElement("span");
+    message.textContent = photo.caption || "";
+    textPage.append(title, message);
+    frame.append(textPage);
+  } else if (photo.src) frame.append(photoButton(photo));
+  else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "album-empty";
+    placeholder.textContent = "照片 " + String(index + 1).padStart(2, "0");
+    frame.append(placeholder);
+  }
+  const caption = document.createElement("figcaption");
+  caption.textContent = photo.title || "那一刻";
+  figure.append(frame, caption);
+  return figure;
+}
+function showAlbum() {
+  const pages = Math.max(1, Math.ceil(birthday.memories.length / 4));
+  const first = albumIndex * 4;
+  const spreadPhotos = birthday.memories.slice(first, first + 4);
+  const mobileLayout = matchMedia("(max-width: 650px)").matches;
+  const leftIndexes = mobileLayout ? [0, 1] : [0, 2];
+  const rightIndexes = mobileLayout ? [2, 3] : [1, 3];
+  const renderIndexes = indexes => indexes
+    .filter(index => spreadPhotos[index])
+    .map(index => makeAlbumPhoto(spreadPhotos[index], first + index));
+  byId("album-left").replaceChildren(...renderIndexes(leftIndexes));
+  byId("album-right").replaceChildren(...renderIndexes(rightIndexes));
+  byId("album-count").textContent = String(albumIndex + 1).padStart(2, "0") + " / " + String(pages).padStart(2, "0");
+  byId("album-previous").disabled = albumIndex === 0;
+  byId("album-next").disabled = albumIndex >= pages - 1;
+  const spread = byId("album-spread");
+  spread.classList.remove("turning");
+  void spread.offsetWidth;
+  spread.classList.add("turning");
+}
+for (const [id, direction] of [["album-previous", -1], ["album-next", 1]]) {
+  byId(id).addEventListener("click", () => {
+    const pages = Math.max(1, Math.ceil(birthday.memories.length / 4));
+    albumIndex = Math.max(0, Math.min(pages - 1, albumIndex + direction));
+    showAlbum();
+  });
+}
+let albumPointerX = null;
+byId("album-spread").addEventListener("pointerdown", event => {
+  albumPointerX = event.target.closest("button") ? null : event.clientX;
+});
+byId("album-spread").addEventListener("pointerup", event => {
+  if (albumPointerX === null) return;
+  const delta = event.clientX - albumPointerX;
+  albumPointerX = null;
+  if (Math.abs(delta) < 65) return;
+  const control = byId(delta < 0 ? "album-next" : "album-previous");
+  if (!control.disabled) control.click();
+});
+showAlbum();
+const albumLayoutQuery = matchMedia("(max-width: 650px)");
+if (albumLayoutQuery.addEventListener) albumLayoutQuery.addEventListener("change", showAlbum);
+else albumLayoutQuery.addListener(showAlbum);
+const notesSection = byId("notes");
+const letterGallery = byId("letter-gallery");
+const letterReader = byId("letter-reader");
+const readerPaper = byId("reader-paper");
+const readerContent = byId("reader-page-content");
+let selectedLetter = null;
+let selectedLetterButton = null;
+let letterPages = [];
+let letterPageIndex = 0;
+
+function splitLetterIntoPages(paragraphs) {
+  const limit = matchMedia("(max-width: 570px)").matches ? 260 : 470;
+  const result = [];
+  let page = [];
+  let length = 0;
+  for (const paragraph of paragraphs) {
+    const paragraphLength = paragraph.textContent.trim().length;
+    if (page.length && (length + paragraphLength > limit || page.length >= 5)) {
+      result.push(page);
+      page = [];
+      length = 0;
+    }
+    page.push(paragraph);
+    length += paragraphLength;
+  }
+  if (page.length) result.push(page);
+  return result.length ? result : [[]];
+}
+
+function letterHeading(paragraphs, dateText) {
+  const texts = paragraphs.filter((paragraph) => !paragraph.classList.contains("reading-note")).map((paragraph) => paragraph.textContent.trim()).filter(Boolean);
+  const birthdayTitle = texts.find((text) => text.includes("生日快乐"));
+  if (birthdayTitle) return birthdayTitle;
+  const candidate = texts.find((text) => !/^To\s+O₂x/i.test(text) && !/^亲爱的\s*O₂x/i.test(text) && !/^现在是/.test(text));
+  if (!candidate) return dateText + " 的信";
+  return candidate.length > 18 ? candidate.slice(0, 18) + "……" : candidate;
+}
+
+function letterPreview(paragraphs, heading) {
+  const candidate = paragraphs.filter((paragraph) => !paragraph.classList.contains("reading-note")).map((paragraph) => paragraph.textContent.trim()).find((text) => text && !/^To\s+O₂x/i.test(text) && !/^亲爱的\s*O₂x/i.test(text) && !/^现在是/.test(text) && text !== heading);
+  if (!candidate) return "写给你的几行字。";
+  return candidate.length > 54 ? candidate.slice(0, 54) + "……" : candidate;
+}
+
+function buildLetterGallery() {
+  const entries = [...notesSection.querySelectorAll(":scope > .diary-entry")];
+  for (const entry of entries) {
+    const date = entry.querySelector("summary time");
+    const paragraphs = [...entry.querySelectorAll(".diary-text p")];
+    const title = letterHeading(paragraphs, date.textContent.trim());
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "letter-slip";
+    card.setAttribute("aria-label", `打开 ${date.textContent.trim()} 的信：${title}`);
+
+    const dateLabel = document.createElement("time");
+    dateLabel.dateTime = date.dateTime;
+    dateLabel.textContent = date.textContent.trim() + (entry.querySelector(".entry-time") ? " · " + entry.querySelector(".entry-time").textContent.trim() : "");
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    const excerpt = document.createElement("span");
+    excerpt.className = "slip-excerpt";
+    excerpt.textContent = letterPreview(paragraphs, title);
+    const seal = document.createElement("span");
+    seal.className = "slip-seal";
+    seal.setAttribute("aria-hidden", "true");
+    seal.textContent = "信";
+    card.append(dateLabel, heading, excerpt, seal);
+    card.addEventListener("click", () => openLetterReader(entry, paragraphs, title, card));
+    letterGallery.append(card);
+  }
+  notesSection.classList.add("enhanced");
+}
+
+function renderLetterPage(direction = "forward") {
+  const source = letterPages[letterPageIndex] || [];
+  readerContent.replaceChildren(...source.map((paragraph) => paragraph.cloneNode(true)));
+  const date = selectedLetter.querySelector("summary time");
+  const time = selectedLetter.querySelector(".entry-time");
+  const fullDate = date.textContent.trim() + (time ? " · " + time.textContent.trim() : "");
+  byId("reader-date").textContent = fullDate;
+  byId("reader-paper-date").textContent = fullDate;
+  byId("reader-title").textContent = selectedLetter.title;
+  byId("reader-page-count").textContent = `第 ${letterPageIndex + 1} 页 / 共 ${letterPages.length} 页`;
+  byId("reader-prev").disabled = letterPageIndex === 0;
+  byId("reader-next").disabled = letterPageIndex === letterPages.length - 1;
+  byId("reader-page-footer").textContent = `— ${letterPageIndex + 1} —`;
+  readerPaper.classList.remove("turn-forward", "turn-backward");
+  void readerPaper.offsetWidth;
+  readerPaper.classList.add(direction === "backward" ? "turn-backward" : "turn-forward");
+}
+
+function openLetterReader(entry, paragraphs, title, button) {
+  selectedLetter = entry;
+  selectedLetter.title = title;
+  selectedLetterButton = button;
+  letterPages = splitLetterIntoPages(paragraphs);
+  letterPageIndex = 0;
+  byId("letter-gallery-intro").hidden = true;
+  letterGallery.hidden = true;
+  letterReader.hidden = false;
+  renderLetterPage();
+  byId("reader-back").focus({ preventScroll: true });
+}
+
+function closeLetterReader() {
+  letterReader.hidden = true;
+  letterGallery.hidden = false;
+  byId("letter-gallery-intro").hidden = false;
+  if (selectedLetterButton) selectedLetterButton.focus({ preventScroll: true });
+}
+
+buildLetterGallery();
+byId("reader-back").addEventListener("click", closeLetterReader);
+byId("reader-prev").addEventListener("click", () => {
+  if (letterPageIndex === 0) return;
+  letterPageIndex -= 1;
+  renderLetterPage("backward");
+});
+byId("reader-next").addEventListener("click", () => {
+  if (letterPageIndex >= letterPages.length - 1) return;
+  letterPageIndex += 1;
+  renderLetterPage("forward");
+});
+let pageDrag = null;
+readerPaper.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  pageDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+});
+readerPaper.addEventListener("pointermove", (event) => {
+  if (!pageDrag || event.pointerId !== pageDrag.id) return;
+  const dx = event.clientX - pageDrag.x;
+  const dy = event.clientY - pageDrag.y;
+  if (!pageDrag.dragging) {
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 9) { pageDrag = null; return; }
+    if (Math.abs(dx) < 12 || Math.abs(dx) <= Math.abs(dy)) return;
+    pageDrag.dragging = true;
+    readerPaper.classList.add("is-dragging");
+    readerPaper.setPointerCapture(event.pointerId);
+  }
+  event.preventDefault();
+  const boundedX = Math.max(-150, Math.min(150, dx));
+  readerPaper.style.setProperty("--drag-x", `${boundedX}px`);
+  readerPaper.style.setProperty("--drag-angle", `${-boundedX * 0.12}deg`);
+});
+function finishPageDrag(event, allowTurn = true) {
+  if (!pageDrag || event.pointerId !== pageDrag.id) return;
+  const dx = event.clientX - pageDrag.x;
+  const didDrag = pageDrag.dragging;
+  pageDrag = null;
+  if (!didDrag) return;
+  event.preventDefault();
+  readerPaper.classList.remove("is-dragging");
+  readerPaper.style.removeProperty("--drag-x");
+  readerPaper.style.removeProperty("--drag-angle");
+  if (!allowTurn || Math.abs(dx) < 58) return;
+  if (dx < 0 && letterPageIndex < letterPages.length - 1) {
+    letterPageIndex += 1;
+    renderLetterPage("forward");
+  } else if (dx > 0 && letterPageIndex > 0) {
+    letterPageIndex -= 1;
+    renderLetterPage("backward");
+  }
+}
+readerPaper.addEventListener("pointerup", (event) => finishPageDrag(event));
+readerPaper.addEventListener("pointercancel", (event) => finishPageDrag(event, false));
+function openLetter() {
+  if (openButton.disabled) return;
+  openButton.disabled = true;
+  envelope.disabled = true;
+  envelope.classList.add("opening");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  openingTimer = setTimeout(() => {
+    openingTimer = undefined;
+    cover.hidden = true;
+    hero.classList.add("reading");
+    letter.hidden = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    byId("greeting").focus({ preventScroll: true });
+  }, reduceMotion ? 0 : 710);
+}
+openButton.addEventListener("click", openLetter);
+envelope.addEventListener("click", openLetter);
+const backgroundMusic = byId("background-music");
+const musicToggle = byId("music-toggle");
+const musicVolume = byId("music-volume");
+backgroundMusic.volume = Number(musicVolume.value);
+function syncMusicButton() {
+  const playing = !backgroundMusic.paused;
+  musicToggle.textContent = playing ? "♫ 暂停音乐" : "♫ 播放音乐";
+  musicToggle.setAttribute("aria-pressed", String(playing));
+  byId("music-hint").hidden = playing;
+}
+async function startBackgroundMusic() {
+  try {
+    await backgroundMusic.play();
+    syncMusicButton();
+  } catch {
+    musicToggle.textContent = "♫ 播放音乐";
+    musicToggle.setAttribute("aria-pressed", "false");
+  }
+}
+startBackgroundMusic();
+const resumeMusicAfterGesture = (event) => {
+  if (event.target.closest?.(".music-controls")) return;
+  if (backgroundMusic.paused) startBackgroundMusic();
+  window.removeEventListener("pointerdown", resumeMusicAfterGesture);
+  window.removeEventListener("keydown", resumeMusicAfterGesture);
+};
+window.addEventListener("pointerdown", resumeMusicAfterGesture);
+window.addEventListener("keydown", resumeMusicAfterGesture);
+musicVolume.addEventListener("input", () => {
+  backgroundMusic.volume = Number(musicVolume.value);
+});
+musicToggle.addEventListener("click", async () => {
+  if (backgroundMusic.paused) {
+    await startBackgroundMusic();
+  } else {
+    backgroundMusic.pause();
+    syncMusicButton();
+  }
+});
+byId("close").addEventListener("click", () => {
+  letter.hidden = true;
+  cover.hidden = false;
+  hero.classList.remove("reading");
+  envelope.classList.remove("opening");
+  envelope.disabled = false;
+  openButton.disabled = false;
+  window.scrollTo(0, 0);
+  openButton.focus({ preventScroll: true });
+});
+viewer.addEventListener("click", (event) => {
+  if (event.target === viewer) viewer.close();
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || viewer.open) return;
+  if (!letterReader.hidden) closeLetterReader();
+  else if (location.hash && location.hash !== "#home") location.hash = "#home";
+});
+</script>
+</body>
+</html>
+
+
