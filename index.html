@@ -1516,16 +1516,19 @@ window.setInterval(() => {
 
 const coverTrack = byId("hero-carousel-track");
 const coverCarousel = byId("hero-carousel");
+const featuredPhotosById = new Map(birthday.memories
+  .filter(photo => photo.src && !photo.textOnly)
+  .map(photo => [Number(photo.src.match(/\/(\d+)-/)?.[1]), photo]));
 const featuredMemories = [
-  { index: 4, period: "高中时光" },
-  { index: 12, period: "夜爬缙云山" },
-  { index: 7, period: "夜爬缙云山" },
-  { index: 8, period: "夜爬缙云山" },
-  { index: 16, period: "暑期故事分享" },
-  { index: 18, period: "国庆" },
-  { index: 19, period: "Birthday party" },
-  { index: 21, period: "Birthday party" }
-].map(item => ({ ...item, photo: birthday.memories[item.index] })).filter(item => item.photo && !item.photo.textOnly);
+  { id: 5, period: "高中时光" },
+  { id: 13, period: "成人礼" },
+  { id: 8, period: "夜爬缙云山" },
+  { id: 9, period: "夜爬缙云山" },
+  { id: 17, period: "暑期故事分享" },
+  { id: 19, period: "国庆" },
+  { id: 20, period: "Birthday party" },
+  { id: 22, period: "Birthday party" }
+].map(item => ({ ...item, photo: featuredPhotosById.get(item.id) })).filter(item => item.photo);
 for (const [order, item] of featuredMemories.entries()) {
   const slide = document.createElement("div");
   slide.className = "hero-carousel-slide";
