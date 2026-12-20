@@ -1203,8 +1203,7 @@ dialog .pill,.letter .pill{background:transparent!important;border-bottom-color:
 .dumpling.is-hot .dumpling-steam path{animation-duration:1.3s}
 .dumpling.is-hot .dumpling-svg{animation:dumpling-bob .6s ease-in-out 2}
 @keyframes dumpling-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px) rotate(1deg)}}
-.dumpling-wish{margin:.1rem 0 0;color:var(--w-red);font:500 .95rem/1.5 var(--font-text);letter-spacing:.08em;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
-.dumpling-wish.show{opacity:1;transform:translateY(0)}
+.dumpling-wish{margin:.1rem 0 0;color:var(--w-red);font:500 .9rem/1.5 var(--font-text);letter-spacing:.1em;opacity:1}
 .dumpling-caption{margin:.15rem 0 0;color:var(--w-muted);font-size:.72rem;letter-spacing:.22em}
 @media(max-width:760px){
  .dumpling-stage{width:min(100%,20rem);margin-top:.8rem}
@@ -1323,7 +1322,7 @@ dialog .pill,.letter .pill{background:transparent!important;border-bottom-color:
       </button>
       <span class="solstice-seal">冬至<br>一九</span>
       <span class="dumpling-verse">阴极之至<br>阳气始生</span>
-      <p class="dumpling-wish" id="dumpling-wish" aria-live="polite">冬至快乐，趁热吃 🥟</p>
+      <p class="dumpling-wish">点开饺子，读一封冬至的信</p>
       <p class="dumpling-caption">一盘热饺子 · 数九第一天</p>
       <div class="han-mei-note">
         <svg class="han-mei" viewBox="0 0 120 120" aria-hidden="true">
@@ -2164,17 +2163,22 @@ function finishPageDrag(event, allowTurn = true) {
 }
 readerPaper.addEventListener("pointerup", (event) => finishPageDrag(event));
 readerPaper.addEventListener("pointercancel", (event) => finishPageDrag(event, false));
-// 冬至限定：点一下饺子，添点热气。
+// 冬至限定：点开饺子，直接读那封冬至的信。
 const dumpling = byId("dumpling");
-const dumplingWish = byId("dumpling-wish");
-let wishTimer;
 dumpling.addEventListener("click", () => {
   dumpling.classList.remove("is-hot");
   void dumpling.offsetWidth;
   dumpling.classList.add("is-hot");
-  dumplingWish.classList.add("show");
-  clearTimeout(wishTimer);
-  wishTimer = setTimeout(() => dumplingWish.classList.remove("show"), 2600);
+  const openSolsticeLetter = () => {
+    // 冬至信是「一些信件」下的第一封，画廊按 DOM 顺序生成信纸。
+    const slip = byId("letter-gallery").querySelector(".letter-slip");
+    if (slip) slip.click();
+  };
+  if (location.hash === "#notes") openSolsticeLetter();
+  else {
+    window.addEventListener("hashchange", openSolsticeLetter, { once: true });
+    location.hash = "#notes";
+  }
 });
 const backgroundMusic = byId("background-music");
 const musicToggle = byId("music-toggle");
