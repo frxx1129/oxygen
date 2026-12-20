@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="一封生日信，打开后读信、看照片。冬至快乐，记得吃碗热的。">
-<title>给你的生日信 · 冬至快乐</title>
+<meta name="description" content="冬至快乐。一盘热饺子，一些信，一些老照片。">
+<title>冬至快乐 · 给你的信</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
@@ -1114,30 +1114,103 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
  .object-label{font-size:1rem}
  .object-action{font-size:.58rem}
 }
-/* 冬至限定：飘雪、汤圆、暖金红 */
+/* ===== 冬至版：白色纸墨 + 冬至红，主视觉大饺子 ===== */
+:root{--w-bg:#f7f5f0;--w-card:#fffdf8;--w-ink:#303a34;--w-muted:#7d857c;--w-red:#b23b30;--w-gold:#c8a76a;--w-line:#e4dfd4}
+html,body{background:var(--w-bg)!important;color:var(--w-ink)!important}
+body::before{opacity:.4;background-image:radial-gradient(#8fa09a55 .6px,transparent .9px)!important;background-size:5px 5px!important;mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)!important}
+.hero{background:radial-gradient(ellipse at 78% 26%,#fffefb 0%,#f4f1ea 55%,#eae7de 100%)!important;color:var(--w-ink)!important}
+.hero::before{background:radial-gradient(ellipse at 16% 74%,#ffffffd9,transparent 58%)!important}
+.hero::after,.chapters::before{color:#b23b3055!important}
+.cover .eyebrow{color:var(--w-red)!important}
+.cover .eyebrow::before,.cover .eyebrow::after{color:var(--w-gold)}
+.cover h1{color:var(--w-ink)!important;font-size:clamp(3rem,6.6vw,5.4rem);font-weight:500;letter-spacing:.04em;line-height:1.15;text-shadow:none}
+.cover .date{color:var(--w-muted)!important}
+.cover .date::before{background:var(--w-gold)}
+.hero-memory{border-color:#fffdf8!important;box-shadow:0 26px 60px #2f3a3426,0 0 0 1px #c8a76a55!important}
+.hero-arrow{border-color:#c8a76a99!important;background:#fffdf8e8!important;color:var(--w-ink)!important}
+.hero-arrow:hover,.hero-arrow:focus-visible{background:var(--w-red)!important;color:#fff!important}
+.music-controls{border:1px solid var(--w-line)!important;background:#fffdf8e8!important;box-shadow:0 6px 20px #2f3a341c!important}
+.music-toggle{border-color:var(--w-line)!important;background:#f7f1e6!important;color:var(--w-ink)!important}
+.music-toggle:hover{background:#efe4d2!important}
+.volume-control{color:var(--w-muted)!important}.volume-control input{accent-color:var(--w-red)}
+.music-hint{border-color:var(--w-line)!important;background:#fffdf8!important;color:var(--w-ink)!important;box-shadow:0 8px 18px #2f3a341c!important}
+.music-hint::before{border-bottom-color:#fffdf8!important}
+.object-link{color:var(--w-ink)!important}
+.object-link::before{background:var(--w-red)!important;color:#fff!important}
+.object-action{color:var(--w-muted)!important}
+.object-link:hover,.object-link:focus-visible{color:var(--w-red)!important}
+.skip-link{background:var(--w-red)!important;color:#fff!important}
+.chapters{background:radial-gradient(ellipse at 78% 12%,#ffffffcc 0%,transparent 45%),linear-gradient(110deg,#f7f5f0,#f1eee7 60%,#eae7de)!important;color:var(--w-ink)!important}
+.chapter,.chapter.notes{color:var(--w-ink)!important}
+.chapter .eyebrow,.chapter h2{color:var(--w-ink)!important}
+.chapter .eyebrow{color:var(--w-red)!important}
+.chapter .chapter-return{color:var(--w-muted)!important}
+.chapter .chapter-return:hover,.chapter .chapter-return:focus-visible{color:var(--w-red)!important}
+.album-hint,.album-photo figcaption,.album-controls .album-count,.letter-gallery-intro .gallery-whisper,.reader-position,.reader-page-count,.reader-drag-hint{color:var(--w-muted)!important}
+.album-spread{scrollbar-color:var(--w-gold) transparent}
+.album-spread::-webkit-scrollbar-thumb{background:#c8a76a99!important}
+.album-frame,.album-frame.text-only{box-shadow:0 16px 32px #2f3a3424!important}
+.album-frame>button img.contain{background:#f1ede4!important}
+.album-photo:hover .album-frame,.album-photo:focus-within .album-frame{box-shadow:0 24px 40px #2f3a3433!important}
+.album-text-only{background:radial-gradient(ellipse at 90% 0,#fffdf8,#eee9df 70%)!important;color:var(--w-ink)!important}
+.album-text-only strong{color:var(--w-red)!important}
+.album-controls .pill{background:transparent!important;border-bottom-color:var(--w-gold)!important;color:var(--w-ink)!important}
+.album-controls .pill:hover:not(:disabled){background:#ffffff88!important;border-color:var(--w-red)!important;color:var(--w-red)!important}
+.album-controls .pill:disabled{color:var(--w-muted)!important}
+.letter-slip,.letter-slip:nth-child(n){color:var(--w-ink)!important}
+.letter-slip::before{background:var(--w-red)}
+.letter-slip:hover,.letter-slip:focus-visible{background:linear-gradient(140deg,#ffffff,#f6f0e4)!important}
+.letter-slip time{color:var(--w-red)!important}
+.letter-slip strong{color:var(--w-ink)!important}
+.letter-slip .slip-excerpt{color:var(--w-muted)!important}
+.letter-gallery::before{border-color:#c8a76a66}
+.reader-paper{background:var(--w-card)!important;background-image:linear-gradient(to right,transparent 2.05rem,#b23b301c 2.08rem 2.11rem,transparent 2.14rem),repeating-linear-gradient(to bottom,transparent 0 1.85rem,#b23b300e 1.88rem 1.91rem)!important;border-top:1px solid #c8a76a88!important;color:var(--w-ink)!important}
+.reader-paper::after{display:none!important}
+.reader-paper-header{border-color:#c8a76a66!important;color:var(--w-red)!important}
+.reader-paper-header h3,.reader-paper-header time,.reader-page-footer,.reader-page-content p{color:var(--w-ink)!important}
+.reader-controls .page-control{border-bottom-color:var(--w-gold)!important;color:var(--w-ink)!important}
+.reader-controls .next-page{background:var(--w-red)!important;border-color:var(--w-red)!important;color:#fff!important}
+.reader-controls .page-control:hover:not(:disabled){background:#f2ece1!important;color:var(--w-red)!important}
+.reader-back{color:var(--w-red)!important}
+.notes details,.notes .diary-entry{border-top-color:var(--w-line)!important;color:var(--w-ink)!important}
+.notes summary,.diary-entry summary,.notes .diary-text p{color:var(--w-ink)!important}
+.entry-time,.notes .diary-text .reading-note{color:var(--w-red)!important}
+.notes .diary-text .reading-note{background:#ffffff88!important;border-left-color:var(--w-red)!important}
+dialog{background:var(--w-card)!important;color:var(--w-ink)!important;border-top:1px solid var(--w-gold)!important}
+dialog::backdrop{background:#303a3499!important}
+dialog .photo-viewer-copy h2,dialog .photo-viewer-copy p,dialog #large-photo-date{color:var(--w-ink)!important}
+dialog .pill,.letter .pill{background:transparent!important;border-bottom-color:var(--w-red)!important;color:var(--w-ink)!important}
+.pill{border-color:var(--w-red)!important;background:var(--w-red)!important;color:#fff!important}
+.pill:hover:not(:disabled){background:#933026!important}
+
+/* 冬至飘雪：白底上的银灰 / 暖金 / 淡梅 */
 .snowfall{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}
-.snowfall span{position:absolute;top:-8%;display:block;border-radius:50%;background:#fbf5e9;box-shadow:0 0 7px #fff4de9c;opacity:0;animation:snow-fall linear infinite}
-@keyframes snow-fall{0%{opacity:0;transform:translate3d(0,-10vh,0)}12%{opacity:.7}88%{opacity:.45}100%{opacity:0;transform:translate3d(var(--drift,18px),110vh,0)}}
-.solstice-ribbon{position:relative;margin:0 0 1.35rem;padding:.6rem .8rem;border:1px solid #d0ab7266;border-radius:2px;background:linear-gradient(110deg,#26382fcc,#17231ec9);color:#f6f0e6;backdrop-filter:blur(8px);box-shadow:0 8px 26px #080e0b45}
-.solstice-ribbon summary{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;list-style:none;color:#f3e4c6;font:500 .9rem/1.4 var(--font-text);letter-spacing:.1em}
-.solstice-ribbon summary::-webkit-details-marker{display:none}
-.solstice-ribbon summary:focus-visible{outline:2px solid #e3c58e;outline-offset:4px}
-.solstice-ribbon .tangyuan{flex:none;width:2.1rem;height:2.1rem;color:#e3c58e}
-.solstice-ribbon .solstice-title{font:500 1.12rem/1.2 var(--font-display);letter-spacing:.14em;color:#f6e7c8}
-.solstice-ribbon .solstice-date{margin-left:auto;font-size:.66rem;letter-spacing:.12em;color:#d0ab72}
-.solstice-ribbon .solstice-more{flex:none;font-size:1rem;color:#d0ab72;transition:transform .25s}
-.solstice-ribbon[open] .solstice-more{transform:rotate(45deg)}
-.solstice-note{margin:.65rem 0 .1rem;padding:.85rem .95rem;border-left:2px solid #d0ab72;background:#f6f1e80d;color:#e8ddc9;font-size:.86rem;line-height:1.95;animation:reveal .4s ease both}
-.solstice-note p{margin:0 0 .5rem}
-.solstice-note p:last-child{margin:0}
-.solstice-note .solstice-sign{text-align:right;color:#d0ab72;font-size:.8rem}
-.solstice-ribbon::after{content:"❄";position:absolute;top:-.55rem;right:1.1rem;color:#e3c58e;font-size:.8rem;opacity:.8;pointer-events:none}
+.snowfall span{position:absolute;top:-8%;display:block;border-radius:50%;background:#bfcdc7;box-shadow:0 0 6px #ffffff;opacity:0;animation:snow-fall linear infinite}
+.snowfall span:nth-child(5n){background:#e2c894}
+.snowfall span:nth-child(7n){background:#e7b3ac}
+@keyframes snow-fall{0%{opacity:0;transform:translate3d(0,-10vh,0)}12%{opacity:.75}88%{opacity:.5}100%{opacity:0;transform:translate3d(var(--drift,18px),110vh,0)}}
+
+/* 大大的饺子 */
+.dumpling-stage{position:relative;display:grid;justify-items:center;width:min(100%,26rem);margin:clamp(1rem,3.5vh,2.4rem) 0 0}
+.dumpling{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 18px 22px #2f3a3424)}
+.dumpling-svg{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dumpling:hover .dumpling-svg,.dumpling:focus-visible .dumpling-svg{transform:translateY(-6px) rotate(-1deg)}
+.dumpling:focus-visible{outline:2px solid var(--w-red);outline-offset:8px;border-radius:12px}
+.dumpling-steam path{transform-box:fill-box;transform-origin:center;animation:steam-rise 3s ease-in-out infinite}
+.dumpling-steam path:nth-child(2){animation-delay:.5s}
+.dumpling-steam path:nth-child(3){animation-delay:1s}
+@keyframes steam-rise{0%,100%{opacity:.28;transform:translateY(6px) scaleY(.9)}50%{opacity:.9;transform:translateY(-8px) scaleY(1.08)}}
+.dumpling.is-hot .dumpling-steam path{animation-duration:1.3s}
+.dumpling.is-hot .dumpling-svg{animation:dumpling-bob .6s ease-in-out 2}
+@keyframes dumpling-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px) rotate(1deg)}}
+.dumpling-wish{margin:.1rem 0 0;color:var(--w-red);font:500 .95rem/1.5 var(--font-text);letter-spacing:.08em;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.dumpling-wish.show{opacity:1;transform:translateY(0)}
+.dumpling-caption{margin:.15rem 0 0;color:var(--w-muted);font-size:.72rem;letter-spacing:.22em}
 @media(max-width:760px){
- .solstice-ribbon{margin-bottom:1rem;padding:.5rem .65rem}
- .solstice-ribbon .solstice-date{display:none}
- .solstice-ribbon .solstice-title{font-size:1rem}
+ .dumpling-stage{width:min(100%,20rem);margin-top:.8rem}
+ .cover h1{font-size:clamp(2.6rem,11vw,4rem)}
 }
-@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+@media(prefers-reduced-motion:reduce){.snowfall,.dumpling-steam{display:none}}
 </style>
 </head>
 <body>
@@ -1155,33 +1228,47 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
   <section class="hero wrap" id="hero">
   <section id="cover" class="cover wrap" aria-labelledby="welcome">
     <div class="cover-copy">
-    <details class="solstice-ribbon" id="solstice-ribbon">
-      <summary>
-        <svg class="tangyuan" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M6 21h28c0 8-6 13-14 13S6 29 6 21Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <circle cx="15" cy="20" r="4" fill="currentColor" fill-opacity=".55"/>
-          <circle cx="24" cy="19" r="4.2" fill="currentColor" fill-opacity=".38"/>
-          <circle cx="20" cy="24" r="3.6" fill="currentColor" fill-opacity=".7"/>
-          <path d="M13 11c1.5-2-1-3 0-5M20 10c1.5-2-1-3 0-5M27 11c1.5-2-1-3 0-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <p class="eyebrow"><time datetime="2026-12-22">2026.12.22 · 冬至</time></p>
+    <h1 id="welcome">冬至快乐</h1>
+    <p class="date">一年最长的夜 · 记得吃碗热的</p>
+    <div class="dumpling-stage">
+      <button class="dumpling" id="dumpling" type="button" aria-label="一盘热饺子，点一下添点热气">
+        <svg class="dumpling-svg" viewBox="0 0 500 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="dough" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffdf7"/>
+              <stop offset=".55" stop-color="#faf0dd"/>
+              <stop offset="1" stop-color="#ebd3af"/>
+            </linearGradient>
+            <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#e6e2d8"/>
+            </linearGradient>
+          </defs>
+          <g class="dumpling-steam" stroke="#c8a76a" stroke-width="3" stroke-linecap="round" fill="none" opacity=".65">
+            <path d="M172 72c8-10-6-18 2-28"/>
+            <path d="M250 56c8-12-6-20 2-32"/>
+            <path d="M328 72c8-10-6-18 2-28"/>
+          </g>
+          <ellipse cx="250" cy="330" rx="212" ry="40" fill="url(#plate)" stroke="#ded9ce" stroke-width="2"/>
+          <ellipse cx="250" cy="325" rx="172" ry="25" fill="#f4f1e9"/>
+          <ellipse cx="250" cy="303" rx="186" ry="18" fill="#c9b394" opacity=".26"/>
+          <path d="M55 268 Q70 188 112 152 Q122 118 148 134 Q168 98 196 106 Q222 76 250 82 Q282 76 304 106 Q336 98 352 134 Q382 118 392 152 Q432 188 445 268 C420 298 350 310 250 310 C150 310 80 298 55 268 Z" fill="url(#dough)" stroke="#d9b88b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M62 266 C150 300 350 300 438 266" fill="none" stroke="#cda97c" stroke-width="7" stroke-linecap="round"/>
+          <g fill="none" stroke="#e0c39b" stroke-width="2.4" stroke-linecap="round" opacity=".9">
+            <path d="M118 160 Q132 136 146 142"/>
+            <path d="M170 120 Q186 106 198 114"/>
+            <path d="M226 96 Q242 88 252 92"/>
+            <path d="M280 94 Q296 92 304 110"/>
+            <path d="M330 116 Q344 108 352 140"/>
+            <path d="M378 158 Q390 148 396 180"/>
+          </g>
+          <path d="M95 240 C118 178 160 145 205 132" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="250" cy="220" r="7" fill="#b23b30" opacity=".07"/>
         </svg>
-        <span class="solstice-title">冬至快乐</span>
-        <time class="solstice-date" datetime="2026-12-22">12.22 · 一九始</time>
-        <span class="solstice-more" aria-hidden="true">＋</span>
-      </summary>
-      <div class="solstice-note">
-        <p>今天是一年里夜最长的一天，记得给自己煮碗热汤圆，饺子也行。</p>
-        <p>过了今夜，白天就一天比一天长了。等下次见面，我带碗热的给你。</p>
-        <p class="solstice-sign">—— 黄鸭 · 冬至</p>
-      </div>
-    </details>
-    <p class="eyebrow"><time datetime="2026-12-08">2026.12.08</time></p>
-    <h1 id="welcome"><span class="oxygen">oxygen</span>21 岁生日快乐</h1>
-    <p class="date">8years <img class="duck-mini duck-mark" src="images/psyduck-flex.jpg" alt=""></p>
-    <div class="post">
-    <button class="envelope" id="envelope" type="button" aria-label="拆开生日信" aria-controls="letter">
-      <span class="insert"></span><span class="fold"></span><span class="flap"></span><span class="seal" aria-hidden="true"><img class="duck-mark" src="images/psyduck-flex.jpg" alt=""></span>
-    </button>
-    <button class="pill" id="open" type="button" aria-controls="letter">拆开信封</button>
+      </button>
+      <p class="dumpling-wish" id="dumpling-wish" aria-live="polite">冬至快乐，趁热吃 🥟</p>
+      <p class="dumpling-caption">一盘热饺子 · 数九第一天</p>
     </div>
     </div>
     <div class="cover-stage">
@@ -1197,14 +1284,6 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
     </nav>
     </div>
   </section>
-  <article id="letter" class="letter" aria-labelledby="greeting" hidden>
-    <p class="eyebrow">写给 oxygen</p>
-    <h1 id="greeting" tabindex="-1"></h1>
-    <div id="message"></div>
-    <p class="signature" id="signature"></p>
-    <p class="letter-date" id="letter-date"></p>
-    <button class="pill" id="close" type="button">收好信件</button>
-  </article>
   </section>
   <div class="chapters wrap">
     <section class="chapter wrap" id="memories" aria-labelledby="memories-title" tabindex="-1" hidden>
@@ -1238,6 +1317,20 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
           <p>听说过了今夜，白天就一天比一天长。那我就把这句话当成一个小约定：往后的日子，都一点点变长、变亮。</p>
           <p>等下次见面，我带碗热的给你。</p>
           <p>—— passerby，黄鸭<br>2026 年冬至</p>
+        </div>
+      </details>
+      <details class="diary-entry" id="home-letter-2026">
+        <summary><time datetime="2026-12-08T03:30:00+08:00">2026 年 12 月 8 日</time><span class="entry-time">3:30</span></summary>
+        <div class="diary-text">
+          <p>To oxygen：</p>
+          <p>好久好久好久不见了。我忘了上次是多久了……</p>
+          <p>好神奇啊，你给我的信和我12.3写的居然呼应上了hhh。</p>
+          <p>其实有好多好多话想说的，但是等到动笔的时候又不知道从何说起了。。</p>
+          <p>首先实在对不起哈，我太疲惫了，这个大三过得我又累又忙，每天感觉连轴转。所以真的没有太多时间去给你准备这些了，明年拿到offer了绝对补起来！！</p>
+          <p>不过，我做了个小网页。但是它还在不断完善中，后面会慢慢变好看的，一些排版和细节我还在慢慢抠。至于礼物的话，也恰好撞上了，拆开就知道啦，也是一条围巾。</p>
+          <p>原谅我的敷衍哈，虽然我也挑了好久（主要是感觉白色太容易脏了，纠结了半天。。），但确实没有办法花太多心思为你准备。希望这个小网站算一个小惊喜吧。后面我会慢慢为它加上其他功能。</p>
+          <p>困死了，今天晚上还要去考试，唉怎么每次都是在你生日附近一堆ddl啊，搞得我头大。期待下一个一起过的生日，happy birthday oxygen!!</p>
+          <p>你永远的 passerby，黄鸭<br>2026年12月8日3点30分</p>
         </div>
       </details>
       <details class="diary-entry" open>
@@ -1395,18 +1488,6 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
 const birthday = {
   // 把背景照片放到网页目录后，填写文件名或相对路径。
   background: "",
-  greeting: "To oxygen：",
-  message: [
-    "生日快乐呀，好久好久好久不见了。我忘了上次是多久了……",
-    "好神奇啊，你给我的信和我12.3写的居然呼应上了hhh。",
-    "其实有好多好多话想说的，但是等到动笔的时候又不知道从何说起了。。",
-    "首先实在对不起哈，我太疲惫了，这个大三过得我又累又忙，每天感觉连轴转。所以真的没有太多时间去给你准备这些了，明年拿到offer了绝对补起来！！",
-    "不过，我做了个小网页。但是它还在不断完善中，后面会慢慢变好看的，一些排版和细节我还在慢慢抠。至于礼物的话，也恰好撞上了，拆开就知道啦，也是一条围巾。",
-    "原谅我的敷衍哈，虽然我也挑了好久（主要是感觉白色太容易脏了，纠结了半天。。），但确实没有办法花太多心思为你准备。希望这个小网站算一个小惊喜吧。后面我会慢慢为它加上其他功能。",
-    "困死了，今天晚上还要去考试，唉怎么每次都是在你生日附近一堆ddl啊，搞得我头大。期待下一个一起过的生日，happy birthday oxygen!!"
-  ],
-  signature: "你永远的 passerby，黄鸭",
-  letterDate: "2026年12月8日3点30分",
   // 按照片收到顺序排列；照片在滚动相册里可点开放大。
   memories: [
     { title: "初中毕业照", date: "2021 年 5 月", caption: "初中毕业照啊，好像有点模糊了……过段时间找找原图。", src: "images/01-middle-school-graduation.jpg" },
@@ -1441,32 +1522,20 @@ const birthday = {
   ]
 };
 const byId = (id) => document.getElementById(id);
-const cover = byId("cover");
-const letter = byId("letter");
-const envelope = byId("envelope");
-const openButton = byId("open");
 const hero = byId("hero");
 const viewer = byId("viewer");
 const pages = { home: hero, memories: byId("memories"), notes: byId("notes") };
 const chapterReturn = byId("notes-return");
-let openingTimer;
 
 function showPage(moveFocus = false) {
   const name = location.hash.slice(1);
   const current = Object.hasOwn(pages, name) ? name : "home";
-  if (current !== "home" && openingTimer !== undefined) {
-    clearTimeout(openingTimer);
-    openingTimer = undefined;
-    envelope.classList.remove("opening");
-    envelope.disabled = false;
-    openButton.disabled = false;
-  }
   for (const [key, section] of Object.entries(pages)) {
     section.hidden = key !== current;
   }
   window.scrollTo({ top: 0, behavior: moveFocus && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
   if (moveFocus) {
-    const target = current === "home" ? (letter.hidden ? openButton : byId("greeting")) : pages[current];
+    const target = current === "home" ? byId("dumpling") : pages[current];
     target.focus({ preventScroll: true });
   }
 }
@@ -1547,14 +1616,6 @@ function photoButton(photo) {
     viewer.showModal();
   });
   return enlarge;
-}
-byId("greeting").textContent = birthday.greeting;
-byId("signature").textContent = birthday.signature;
-byId("letter-date").textContent = birthday.letterDate;
-for (const line of birthday.message) {
-  const paragraph = document.createElement("p");
-  paragraph.textContent = line;
-  byId("message").append(paragraph);
 }
 let albumIndex = 0;
 function makeAlbumPhoto(photo, index, staggerIndex = 0) {
@@ -2033,23 +2094,18 @@ function finishPageDrag(event, allowTurn = true) {
 }
 readerPaper.addEventListener("pointerup", (event) => finishPageDrag(event));
 readerPaper.addEventListener("pointercancel", (event) => finishPageDrag(event, false));
-function openLetter() {
-  if (openButton.disabled) return;
-  openButton.disabled = true;
-  envelope.disabled = true;
-  envelope.classList.add("opening");
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  openingTimer = setTimeout(() => {
-    openingTimer = undefined;
-    cover.hidden = true;
-    hero.classList.add("reading");
-    letter.hidden = false;
-    window.scrollTo({ top: 0, behavior: "instant" });
-    byId("greeting").focus({ preventScroll: true });
-  }, reduceMotion ? 0 : 710);
-}
-openButton.addEventListener("click", openLetter);
-envelope.addEventListener("click", openLetter);
+// 冬至限定：点一下饺子，添点热气。
+const dumpling = byId("dumpling");
+const dumplingWish = byId("dumpling-wish");
+let wishTimer;
+dumpling.addEventListener("click", () => {
+  dumpling.classList.remove("is-hot");
+  void dumpling.offsetWidth;
+  dumpling.classList.add("is-hot");
+  dumplingWish.classList.add("show");
+  clearTimeout(wishTimer);
+  wishTimer = setTimeout(() => dumplingWish.classList.remove("show"), 2600);
+});
 const backgroundMusic = byId("background-music");
 const musicToggle = byId("music-toggle");
 const musicVolume = byId("music-volume");
@@ -2096,16 +2152,6 @@ musicToggle.addEventListener("click", async () => {
     backgroundMusic.pause();
     syncMusicButton();
   }
-});
-byId("close").addEventListener("click", () => {
-  letter.hidden = true;
-  cover.hidden = false;
-  hero.classList.remove("reading");
-  envelope.classList.remove("opening");
-  envelope.disabled = false;
-  openButton.disabled = false;
-  window.scrollTo(0, 0);
-  openButton.focus({ preventScroll: true });
 });
 function closePhotoViewer() {
   if (!viewer.open || viewer.classList.contains("is-closing")) return;
