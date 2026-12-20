@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="一封生日信，打开后读信、看照片。">
-<title>给你的生日信</title>
+<meta name="description" content="一封生日信，打开后读信、看照片。冬至快乐，记得吃碗热的。">
+<title>给你的生日信 · 冬至快乐</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
@@ -1114,11 +1114,36 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
  .object-label{font-size:1rem}
  .object-action{font-size:.58rem}
 }
+/* 冬至限定：飘雪、汤圆、暖金红 */
+.snowfall{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+.snowfall span{position:absolute;top:-8%;display:block;border-radius:50%;background:#fbf5e9;box-shadow:0 0 7px #fff4de9c;opacity:0;animation:snow-fall linear infinite}
+@keyframes snow-fall{0%{opacity:0;transform:translate3d(0,-10vh,0)}12%{opacity:.7}88%{opacity:.45}100%{opacity:0;transform:translate3d(var(--drift,18px),110vh,0)}}
+.solstice-ribbon{position:relative;margin:0 0 1.35rem;padding:.6rem .8rem;border:1px solid #d0ab7266;border-radius:2px;background:linear-gradient(110deg,#26382fcc,#17231ec9);color:#f6f0e6;backdrop-filter:blur(8px);box-shadow:0 8px 26px #080e0b45}
+.solstice-ribbon summary{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;list-style:none;color:#f3e4c6;font:500 .9rem/1.4 var(--font-text);letter-spacing:.1em}
+.solstice-ribbon summary::-webkit-details-marker{display:none}
+.solstice-ribbon summary:focus-visible{outline:2px solid #e3c58e;outline-offset:4px}
+.solstice-ribbon .tangyuan{flex:none;width:2.1rem;height:2.1rem;color:#e3c58e}
+.solstice-ribbon .solstice-title{font:500 1.12rem/1.2 var(--font-display);letter-spacing:.14em;color:#f6e7c8}
+.solstice-ribbon .solstice-date{margin-left:auto;font-size:.66rem;letter-spacing:.12em;color:#d0ab72}
+.solstice-ribbon .solstice-more{flex:none;font-size:1rem;color:#d0ab72;transition:transform .25s}
+.solstice-ribbon[open] .solstice-more{transform:rotate(45deg)}
+.solstice-note{margin:.65rem 0 .1rem;padding:.85rem .95rem;border-left:2px solid #d0ab72;background:#f6f1e80d;color:#e8ddc9;font-size:.86rem;line-height:1.95;animation:reveal .4s ease both}
+.solstice-note p{margin:0 0 .5rem}
+.solstice-note p:last-child{margin:0}
+.solstice-note .solstice-sign{text-align:right;color:#d0ab72;font-size:.8rem}
+.solstice-ribbon::after{content:"❄";position:absolute;top:-.55rem;right:1.1rem;color:#e3c58e;font-size:.8rem;opacity:.8;pointer-events:none}
+@media(max-width:760px){
+ .solstice-ribbon{margin-bottom:1rem;padding:.5rem .65rem}
+ .solstice-ribbon .solstice-date{display:none}
+ .solstice-ribbon .solstice-title{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 </style>
 </head>
 <body>
 <!-- Editorial letter archive: tactile paper, quiet ink tones, and restrained depth. -->
 <div class="scenery" id="scenery" aria-hidden="true" hidden><img id="background-photo" alt=""></div>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <a class="skip-link" href="#home">跳到主要内容</a>
 <div class="music-controls" role="group" aria-label="背景音乐控制">
   <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">♫ 播放音乐</button>
@@ -1130,6 +1155,25 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
   <section class="hero wrap" id="hero">
   <section id="cover" class="cover wrap" aria-labelledby="welcome">
     <div class="cover-copy">
+    <details class="solstice-ribbon" id="solstice-ribbon">
+      <summary>
+        <svg class="tangyuan" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 21h28c0 8-6 13-14 13S6 29 6 21Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="15" cy="20" r="4" fill="currentColor" fill-opacity=".55"/>
+          <circle cx="24" cy="19" r="4.2" fill="currentColor" fill-opacity=".38"/>
+          <circle cx="20" cy="24" r="3.6" fill="currentColor" fill-opacity=".7"/>
+          <path d="M13 11c1.5-2-1-3 0-5M20 10c1.5-2-1-3 0-5M27 11c1.5-2-1-3 0-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="solstice-title">冬至快乐</span>
+        <time class="solstice-date" datetime="2026-12-22">12.22 · 一九始</time>
+        <span class="solstice-more" aria-hidden="true">＋</span>
+      </summary>
+      <div class="solstice-note">
+        <p>今天是一年里夜最长的一天，记得给自己煮碗热汤圆，饺子也行。</p>
+        <p>过了今夜，白天就一天比一天长了。等下次见面，我带碗热的给你。</p>
+        <p class="solstice-sign">—— 黄鸭 · 冬至</p>
+      </div>
+    </details>
     <p class="eyebrow"><time datetime="2026-12-08">2026.12.08</time></p>
     <h1 id="welcome"><span class="oxygen">oxygen</span>21 岁生日快乐</h1>
     <p class="date">8years <img class="duck-mini duck-mark" src="images/psyduck-flex.jpg" alt=""></p>
@@ -1186,6 +1230,16 @@ dialog{border:0;background:#17241ee8;backdrop-filter:blur(16px)}
         <div class="reader-controls"><button class="page-control previous-page" id="reader-prev" type="button" aria-label="翻到上一页"><span class="page-arrow" aria-hidden="true">←</span><span>上一页</span></button><span class="reader-page-count" id="reader-page-count" aria-live="polite"></span><button class="page-control next-page" id="reader-next" type="button" aria-label="翻到下一页"><span>下一页</span><span class="page-arrow" aria-hidden="true">→</span></button></div>
         <p class="reader-drag-hint">拖动信纸左右翻页 · 触屏可滑动</p>
       </div>
+      <details class="diary-entry" id="solstice-letter-2026">
+        <summary><time datetime="2026-12-22T04:50:00+08:00">2026 年 12 月 22 日</time><span class="entry-time">冬至 · 4:50</span></summary>
+        <div class="diary-text">
+          <p>冬至快乐呀。</p>
+          <p>今天是一年里夜最长的一天，也是数九的第一天。成都和重庆这会儿应该都冷得差不多了吧，记得吃碗热的，汤圆或者饺子都行，别又忙到忘了吃饭。</p>
+          <p>听说过了今夜，白天就一天比一天长。那我就把这句话当成一个小约定：往后的日子，都一点点变长、变亮。</p>
+          <p>等下次见面，我带碗热的给你。</p>
+          <p>—— passerby，黄鸭<br>2026 年冬至</p>
+        </div>
+      </details>
       <details class="diary-entry" open>
         <summary><time datetime="2026-12-03T01:52:00+08:00">2026 年 12 月 3 日</time><span class="entry-time">1:52</span></summary>
         <div class="diary-text">
@@ -2078,6 +2132,24 @@ window.addEventListener("keydown", (event) => {
   if (!letterReader.hidden) closeLetterReader();
   else if (location.hash && location.hash !== "#home") location.hash = "#home";
 });
+
+// 冬至限定：飘雪。系统开启「减少动态效果」时不生成。
+const snowfall = byId("snowfall");
+if (snowfall && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const flakeCount = 26;
+  for (let i = 0; i < flakeCount; i += 1) {
+    const flake = document.createElement("span");
+    const size = 2 + Math.random() * 4;
+    flake.style.left = `${(i / flakeCount) * 100 + Math.random() * 3}%`;
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    flake.style.setProperty("--drift", `${(Math.random() - 0.5) * 90}px`);
+    flake.style.animationDuration = `${9 + Math.random() * 9}s`;
+    flake.style.animationDelay = `${-Math.random() * 18}s`;
+    flake.style.opacity = `${0.3 + Math.random() * 0.5}`;
+    snowfall.append(flake);
+  }
+}
 </script>
 </body>
 </html>
