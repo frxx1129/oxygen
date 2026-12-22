@@ -2059,25 +2059,32 @@ musicVolume.addEventListener("input", () => {
   }, 300);
 });
 // 任意位置点一下（含首页 3D 场景）就开始放歌；之后由右上角按钮 / 音量条控制
+// 触摸屏上浏览器要到抬手（pointerup / click）才给“用户手势”授权，按下时 play 会被拒，所以两段都监听
 let musicGestureDone = false;
+let musicGestureStarting = false;
+const musicGestureEvents = ["pointerdown", "pointerup", "click", "keydown"];
+function stopMusicGestureWatch() {
+  for (const name of musicGestureEvents) window.removeEventListener(name, startMusicOnGesture, true);
+}
 const startMusicOnGesture = (event) => {
-  if (musicGestureDone || event.target.closest?.(".music-controls")) return;
+  if (musicGestureDone || musicGestureStarting) return;
+  if (event.type !== "keydown" && event.target.closest?.(".music-controls")) return;
   if (!backgroundMusic.paused) {
     musicGestureDone = true;
-    window.removeEventListener("pointerdown", startMusicOnGesture, true);
-    window.removeEventListener("keydown", startMusicOnGesture, true);
+    stopMusicGestureWatch();
     return;
   }
   ensureMusicGraph();
+  musicGestureStarting = true;
   backgroundMusic.play().then(() => {
     musicGestureDone = true;
-    window.removeEventListener("pointerdown", startMusicOnGesture, true);
-    window.removeEventListener("keydown", startMusicOnGesture, true);
+    stopMusicGestureWatch();
     syncMusicButton();
-  }).catch(() => {});
+  }).catch(() => {}).finally(() => {
+    musicGestureStarting = false;
+  });
 };
-window.addEventListener("pointerdown", startMusicOnGesture, true);
-window.addEventListener("keydown", startMusicOnGesture, true);
+for (const name of musicGestureEvents) window.addEventListener(name, startMusicOnGesture, true);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && !backgroundMusic.paused) ensureMusicGraph();
 });
