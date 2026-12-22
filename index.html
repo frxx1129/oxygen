@@ -1213,14 +1213,14 @@ body:has(#hero:not([hidden])){overflow:hidden}
 #hero #cover{position:absolute;inset:0;z-index:4;display:block;width:100%;max-width:none;height:100%;margin:0;padding:0;text-align:left;pointer-events:none;background:none;box-shadow:none;border:0;backdrop-filter:none}
 #hero #cover::before{display:none}
 #hero .cover-copy{position:absolute;left:clamp(22px,4.4vw,68px);top:clamp(84px,13.5vh,150px);z-index:5;width:min(44vw,30rem);max-width:30rem;padding:0;text-align:left;pointer-events:none}
-#hero #cover .eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.4rem 1rem;border:1px solid #e6c37766;border-radius:999px;background:#0a1f1873;color:#f3d184;font:600 .72rem/1.4 "Figtree",system-ui,sans-serif;letter-spacing:.22em;backdrop-filter:blur(10px);animation:none}
+#hero #cover .eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.4rem 1rem;border:1px solid #e6c37766;border-radius:999px;background:#0a1f18c4;color:#f3d184;font:600 .72rem/1.4 "Figtree",system-ui,sans-serif;letter-spacing:.22em;animation:none}
 #hero #cover .eyebrow::before,#hero #cover .eyebrow::after{content:"✦";font-size:.72em;color:#f0c96a;letter-spacing:0}
 #hero #cover h1{margin:0 0 .55rem;color:#fdf8ea;font-family:var(--font-display);font-size:clamp(2.6rem,5.4vw,4.9rem);font-weight:500;letter-spacing:.02em;line-height:1.08;text-shadow:0 8px 30px #03100b80;animation:none}
 #hero #cover h1::before,#hero #cover h1::after{display:none}
 #hero #cover h1 em{font-style:normal;color:#f0c96a;text-shadow:0 0 28px #f0c96a4d}
 #hero .xmas-wish{margin:.25rem 0 0;color:#efe3c8;font-size:clamp(.94rem,1.25vw,1.08rem);line-height:1.7;letter-spacing:.06em;text-shadow:0 1px 12px #04100b;max-width:24rem}
 #hero .desk-nav{position:absolute;left:auto;top:50%;right:clamp(22px,4.2vw,64px);bottom:auto;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:14px;width:min(18.5rem,24vw);margin:0;pointer-events:none}
-#hero .object-link{--tilt-x:0deg;--tilt-y:0deg;position:relative;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2rem;grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:.72rem;row-gap:.22rem;width:auto;min-width:0;min-height:0;aspect-ratio:auto;padding:1rem .92rem;border:1px solid #e8cc8a4a;border-radius:1rem;background:linear-gradient(140deg,#0e251feb,#081712e0);backdrop-filter:blur(16px);color:#f4ead2;text-align:left;box-shadow:0 18px 44px #04100b70,inset 0 1px 0 #fff6dc1c;pointer-events:auto;overflow:hidden;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
+#hero .object-link{--tilt-x:0deg;--tilt-y:0deg;position:relative;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2rem;grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:.72rem;row-gap:.22rem;width:auto;min-width:0;min-height:0;aspect-ratio:auto;padding:1rem .92rem;border:1px solid #e8cc8a4a;border-radius:1rem;background:linear-gradient(140deg,#0e251ff5,#081712f2);color:#f4ead2;text-align:left;box-shadow:0 18px 44px #04100b70,inset 0 1px 0 #fff6dc1c;pointer-events:auto;overflow:hidden;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
 #hero .object-link::before{position:static;inset:auto;grid-column:1;grid-row:1/3;display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid #e8cc8a66;border-radius:50%;background:#0e241d99;color:#f0c96a;font:500 .9rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
 #hero .object-note::before{content:"01"}
 #hero .object-memory::before{content:"02"}
@@ -1277,6 +1277,60 @@ body:has(#hero:not([hidden])) .music-controls{display:none!important}
 /* 首页时彻底收起 chapters，避免底部多出一截空白；底色也换成夜空色，任何缝隙都不露白 */
 body:has(#hero:not([hidden])) .chapters{display:none}
 html:has(#hero:not([hidden])),body:has(#hero:not([hidden])){background:#071420!important}
+
+/* ===== 圣诞统一：信件页 / 老照片页 同样是深松绿夜色 + 奶油纸 + 金红点缀 ===== */
+html,body{background:#0a1f18!important;color:#f6f1e4!important}
+body::before{opacity:.55!important;background-image:radial-gradient(#f0c96a1c .6px,transparent .9px)!important;background-size:5px 5px!important;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)!important}
+.chapters{background:radial-gradient(ellipse at 78% 8%,#1c4c3a 0%,transparent 48%),radial-gradient(ellipse at 8% 94%,#2e6a4e40,transparent 55%),linear-gradient(110deg,#0a1f18,#123527 55%,#0b211a)!important;color:#f6f1e4!important}
+.chapter,.chapter.notes{color:#f6f1e4!important}
+.chapter .chapter-return{color:#d8cbb0!important}
+.chapter .chapter-return:hover,.chapter .chapter-return:focus-visible{color:#f0c96a!important}
+.chapter .eyebrow{color:#f0c96a!important}
+.chapter h2{color:#fbf7ee!important;text-shadow:0 6px 26px #04140d66}
+.album-hint,.album-controls .album-count,.letter-gallery-intro .gallery-whisper,.reader-position,.reader-page-count,.reader-drag-hint{color:#cfc3a9!important}
+.reader-back{color:#f0c96a!important}
+/* 老照片 */
+.album-spread{scrollbar-color:#c9a227 transparent}
+.album-spread::-webkit-scrollbar-thumb{background:#c9a22780!important}
+.album-frame,.album-frame.text-only{box-shadow:0 18px 40px #04100b99,0 0 0 1px #e8cc8a2e!important}
+.album-frame>button img.contain{background:#0e241d!important}
+.album-photo:hover .album-frame,.album-photo:focus-within .album-frame{box-shadow:0 26px 46px #04100bd0,0 0 0 1px #e8cc8a88!important}
+.album-text-only{background:radial-gradient(ellipse at 90% 0,#17372d,#0c221b 70%)!important;color:#f3ead9!important}
+.album-text-only strong{color:#f0c96a!important}
+.album-controls .pill{background:transparent!important;border:0!important;border-bottom:1px solid #e8cc8a66!important;color:#f3ead9!important}
+.album-controls .pill:hover:not(:disabled){background:#ffffff0f!important;border-color:#f0c96a!important;color:#f0c96a!important}
+.album-controls .pill:disabled{border-color:#e8cc8a30!important;background:transparent!important;color:#f3ead94a!important}
+/* 一些信件 */
+.letter-gallery::before{border-color:#e8cc8a2e!important}
+.letter-slip,.letter-slip:nth-child(n){color:#f6f1e4!important}
+.letter-slip::before{background:#f0c96a99!important}
+.letter-slip:hover,.letter-slip:focus-visible{background:linear-gradient(140deg,#1c4c3a59,#0e251f80)!important;box-shadow:inset 0 0 0 1px #e8cc8a26!important}
+.letter-slip time{color:#f0c96a!important}
+.letter-slip strong{color:#fbf7ee!important}
+.letter-slip .slip-excerpt{color:#c8bda4!important}
+.reader-paper{box-shadow:0 24px 60px #04100b99!important}
+.reader-controls .page-control{border-bottom-color:#e8cc8a66!important;color:#f3ead9!important}
+.reader-controls .page-control:hover:not(:disabled){background:#ffffff0f!important;color:#f0c96a!important}
+.reader-controls .page-control:disabled{color:#f3ead94a!important}
+.reader-controls .next-page{border-color:#c1272d!important;background:#c1272d!important;color:#fff!important}
+.reader-controls .next-page:hover:not(:disabled){background:#e04a43!important;border-color:#e04a43!important;color:#fff!important}
+.notes details,.notes .diary-entry{border-top-color:#e8cc8a2e!important;color:#f6f1e4!important}
+.notes summary,.diary-entry summary,.notes .diary-text p{color:#f3ead9!important}
+.entry-time,.notes .diary-text .reading-note{color:#f0c96a!important}
+.notes .diary-text .reading-note{background:#ffffff0a!important;border-left-color:#f0c96a!important}
+/* 大图弹层：奶油纸卡 + 深松绿底幕 */
+dialog{background:var(--w-card)!important;color:var(--w-ink)!important;border-top:1px solid #c9a227!important}
+dialog::backdrop{background:#04100bc0!important}
+.letter .eyebrow,.letter .signature,.letter .letter-date{color:#c1272d!important}
+/* 右上角音乐控制：和首页玻璃卡同一套深绿 + 金边 */
+.music-controls{border:1px solid #e8cc8a4a!important;background:#0e251feb!important;box-shadow:0 18px 44px #04100b70!important;backdrop-filter:blur(16px)!important}
+.music-toggle{border-color:#e8cc8a66!important;background:#0e241d99!important;color:#f0c96a!important}
+.music-toggle:hover{background:#17372d!important}
+.volume-control{color:#e9cf9e!important}
+.volume-control input{accent-color:#f0c96a!important}
+.music-hint{border-color:#e8cc8a4a!important;background:#0e251f!important;color:#f3e7cc!important;box-shadow:0 8px 18px #04100b70!important}
+.music-hint::before{border-bottom-color:#0e251f!important}
+.skip-link{background:#c1272d!important;color:#fff!important}
 </style>
 <link rel="stylesheet" href="xmas/xmas.css">
 </head>
