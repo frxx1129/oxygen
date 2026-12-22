@@ -39087,7 +39087,7 @@ function kw(r, t) {
   const G = new Fw(_, m, g), w = i ? null : new vw(p), C = i ? null : new Po(new Ut(1, 1), 0.31, 0.49, 0.59), B = i ? null : new yw();
   w && (w.addPass(G), w.addPass(C), w.addPass(B));
   let q = "tree", K = 0, ot = null, tt = 0, V = 0, it = 0, W = 0, lt = 1, pt = 1, Mt = "", Yt = !1, $t = 0, H = 0, ft = 0, j = 0, et = 0, yt = !1, Rt = 0;
-  const wt = i ? [1] : [1.2, 1, 0.85, 0.72], xt = { x: 0, y: 0, active: !1, pinch: !1 };
+  const wt = i ? [1] : [1.15, 1, 0.86, 0.72], xt = { x: 0, y: 0, active: !1, pinch: !1 };
   let zt = null;
   const jt = p.domElement;
   function bt(L) {
@@ -39130,10 +39130,10 @@ function kw(r, t) {
       ot = null;
       return;
     }
-    if (yt && L - Rt < 29) return;
+    if (L - Rt < (yt ? 29 : 15)) return;
     Rt = L;
     const T = ot === null ? 1 / 60 : Math.max(0, (L - ot) / 1e3);
-    ot = L, d || (T > 0.028 ? (et = 0, j += T) : T < 0.0175 && j <= 0 && (et += T), j > 1.1 ? ft < wt.length - 1 ? (ft++, j = 0, et = 0, Ct()) : w && !yt ? (yt = !0, j = 0, et = 0) : j = 0 : j > 3.4 && (j = 0), et > 16 && ft > 0 && !yt && (ft--, et = 0, j = 0, Ct()));
+    ot = L, d || (T > 0.021 ? (et = 0, j += T) : T < 0.0175 && j <= 0 && (et += T), j > 1 ? ft < wt.length - 1 ? (ft++, j = 0, et = 0, Ct()) : w && !yt ? (yt = !0, j = 0, et = 0) : j = 0 : j > 3.4 && (j = 0), et > 16 && ft > 0 && !yt && (ft--, et = 0, j = 0, Ct()));
     const Q = Math.min(0.14, Math.max(0, T));
     d || (tt += Q), v.update();
     const ut = l.current, St = ut.present && !xt.pinch ? { x: ut.x * 2 - 1, y: 1 - ut.y * 2, active: ut.gesture !== "fist", pinch: ut.gesture === "pinch", hand: !0 } : xt, mt = ut.present && (ut.gesture === "pinch" || ut.gesture === "open"), Wt = xt.pinch || mt;

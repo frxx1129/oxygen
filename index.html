@@ -1343,7 +1343,7 @@ dialog::backdrop{background:#04100bc0!important}
   <label class="volume-control"><span aria-hidden="true">♪</span><input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.2" aria-label="背景音乐音量"></label>
   <span class="music-hint" id="music-hint" aria-hidden="true">搭配音乐</span>
 </div>
-<audio id="background-music" src="audio/christmas-knot.flac" loop preload="auto"></audio>
+<audio id="background-music" src="audio/christmas-knot.mp3" loop preload="auto"></audio>
 <main class="scene wrap" id="home">
   <section class="hero wrap" id="hero">
   <div class="winter-decor" aria-hidden="true">
@@ -1982,16 +1982,20 @@ let musicAnalyser = null;
 let musicContext = null;
 let musicSpectrum = null;
 let musicFrame = 0;
+let musicLevelTick = 0;
 function sampleMusicLevel() {
   if (!musicAnalyser || backgroundMusic.paused || document.visibilityState !== "visible") {
     musicFrame = 0;
     window.__oxygenMusicLevel = 0;
     return;
   }
-  musicAnalyser.getByteFrequencyData(musicSpectrum);
-  let sum = 0;
-  for (let bin = 1; bin < musicSpectrum.length; bin++) sum += musicSpectrum[bin];
-  window.__oxygenMusicLevel = Math.min(1, sum / ((musicSpectrum.length - 1) * 72));
+  // 隔帧采样就够了：树上的律动经过平滑，省一半频谱计算
+  if ((musicLevelTick++ & 1) === 0) {
+    musicAnalyser.getByteFrequencyData(musicSpectrum);
+    let sum = 0;
+    for (let bin = 1; bin < musicSpectrum.length; bin++) sum += musicSpectrum[bin];
+    window.__oxygenMusicLevel = Math.min(1, sum / ((musicSpectrum.length - 1) * 72));
+  }
   musicFrame = requestAnimationFrame(sampleMusicLevel);
 }
 function ensureMusicGraph() {
@@ -2025,9 +2029,14 @@ musicToggle.addEventListener("click", async () => {
   if (backgroundMusic.paused) await startBackgroundMusic();
   else backgroundMusic.pause();
 });
+let volumeSaveTimer = 0;
 musicVolume.addEventListener("input", () => {
   backgroundMusic.volume = Number(musicVolume.value);
-  try { localStorage.setItem(MUSIC_VOLUME_KEY, musicVolume.value); } catch {}
+  // 拖动滑块时别每一下都同步写 localStorage，停手后再存
+  clearTimeout(volumeSaveTimer);
+  volumeSaveTimer = setTimeout(() => {
+    try { localStorage.setItem(MUSIC_VOLUME_KEY, musicVolume.value); } catch {}
+  }, 300);
 });
 // 任意位置点一下（含首页 3D 场景）就开始放歌；之后由右上角按钮 / 音量条控制
 let musicGestureDone = false;
