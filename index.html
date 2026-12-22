@@ -1190,64 +1190,68 @@ dialog .pill,.letter .pill{background:transparent!important;border-bottom-color:
 .snowfall span:nth-child(7n){background:#ef7c70}
 @keyframes snow-fall{0%{opacity:0;transform:translate3d(0,-10vh,0)}12%{opacity:.75}88%{opacity:.5}100%{opacity:0;transform:translate3d(var(--drift,18px),110vh,0)}}
 
-/* 大大的饺子 */
-.dumpling-stage{position:relative;display:grid;justify-items:center;width:min(100%,26rem);margin:clamp(1rem,3.5vh,2.4rem) 0 0}
-.dumpling{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 18px 22px #2f3a3424)}
-.dumpling-svg{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.dumpling:hover .dumpling-svg,.dumpling:focus-visible .dumpling-svg{transform:translateY(-6px) rotate(-1deg)}
-.dumpling:focus-visible{outline:2px solid var(--w-red);outline-offset:8px;border-radius:12px}
-.dumpling-steam path{transform-box:fill-box;transform-origin:center;animation:steam-rise 3s ease-in-out infinite}
-.dumpling-steam path:nth-child(2){animation-delay:.5s}
-.dumpling-steam path:nth-child(3){animation-delay:1s}
-@keyframes steam-rise{0%,100%{opacity:.28;transform:translateY(6px) scaleY(.9)}50%{opacity:.9;transform:translateY(-8px) scaleY(1.08)}}
-.dumpling.is-hot .dumpling-steam path{animation-duration:1.3s}
-.dumpling.is-hot .dumpling-svg{animation:dumpling-bob .6s ease-in-out 2}
-@keyframes dumpling-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px) rotate(1deg)}}
-.dumpling-wish{margin:.1rem 0 0;color:var(--w-red);font:500 .9rem/1.5 var(--font-text);letter-spacing:.1em;opacity:1}
-.dumpling-caption{margin:.15rem 0 0;color:var(--w-muted);font-size:.72rem;letter-spacing:.22em}
 @media(max-width:760px){
- .dumpling-stage{width:min(100%,20rem);margin-top:.8rem}
  .cover h1{font-size:clamp(2.6rem,11vw,4rem)}
 }
-/* 冬至纹样：金线角饰、红梅、朱印、消寒梅 */
 .winter-decor{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .decor-halo{position:absolute;top:6%;right:5%;width:min(46vw,40rem);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f0c96a4d 0%,#f0c96a12 45%,transparent 70%)}
 .decor-corner{position:absolute;width:5.5rem;height:5.5rem;border-color:#c9a22780}
 .decor-corner-tl{top:2.2rem;left:2.2rem;border-top:1px solid;border-left:1px solid}
 .decor-corner-br{right:2.2rem;bottom:2.2rem;border-right:1px solid;border-bottom:1px solid}
-.decor-plum{position:absolute;right:1.5rem;bottom:-1rem;width:clamp(9rem,15vw,14rem);height:auto;opacity:.85}
-.decor-verse{position:absolute;top:4.6rem;left:3.4rem;margin:0;color:#c1272d;font:500 .8rem/1.9 var(--font-display);letter-spacing:.3em;writing-mode:vertical-rl;opacity:.75}
-.decor-verse span{margin-right:.55rem;color:#8b867a;font-size:.66rem}
 .cover h1 em{font-style:normal;color:var(--w-red)}
-.solstice-seal{position:absolute;top:1.5rem;right:-3.4rem;display:grid;place-items:center;width:3.5rem;height:3.5rem;border:2px solid var(--w-red);border-radius:3px;background:#fffdf8cc;color:var(--w-red);font:600 .8rem/1.3 var(--font-display);letter-spacing:.1em;text-align:center;transform:rotate(7deg);box-shadow:inset 0 0 0 2px #fffdf8,inset 0 0 0 3px #c1272d55}
-.dumpling-verse{position:absolute;top:7.5rem;left:-2.8rem;color:#8b867a;font:400 .7rem/1.8 var(--font-display);letter-spacing:.22em;writing-mode:vertical-rl;opacity:.85}
-.han-mei-note{display:flex;align-items:center;gap:.6rem;margin:.85rem 0 0}
-.han-mei{width:3.6rem;height:3.6rem;flex:none}
-.han-mei-copy{display:grid;gap:.15rem;font:500 .78rem/1.4 var(--font-display);letter-spacing:.1em;color:var(--w-red);text-align:left}
-.han-mei-copy small{font:400 .66rem/1.5 var(--font-text);letter-spacing:.04em;color:var(--w-muted)}
-@media(max-width:1100px){.solstice-seal{right:-1.5rem}.dumpling-verse{left:-1.4rem}}
 @media(max-width:760px){
- .decor-plum{right:-1.5rem;bottom:-2rem;width:8rem;opacity:.7}
- .decor-verse,.dumpling-verse{display:none}
  .decor-halo{right:-20%;top:2%}
- .solstice-seal{top:.2rem;right:-.5rem;width:2.9rem;height:2.9rem;font-size:.7rem}
  .decor-corner{width:3rem;height:3rem}
 }
-@media(prefers-reduced-motion:reduce){.snowfall,.dumpling-steam{display:none}}
 
-/* ===== 圣诞版：首页嵌入极光圣诞树 ===== */
-.cover{z-index:9!important;display:flex!important;flex-direction:column;align-items:center;gap:0!important;width:min(calc(100% - 3rem),68rem)!important;max-width:68rem!important;margin-inline:auto!important;text-align:center!important}
-.cover-copy{width:100%;padding:0!important;text-align:center!important}
-.cover h1{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
-.cover .date{justify-content:center}
-.cover-stage{width:min(100%,46rem)!important;height:clamp(20rem,40vw,32rem)!important;min-height:0!important;margin:2.2rem auto 0!important}
-.xmas-embed{position:relative;z-index:7;width:100%;margin:clamp(1.1rem,3vw,2rem) auto 0}
-.xmas-frame{display:block;width:100%;height:min(72vh,44rem);min-height:30rem;border:0;border-radius:1.15rem;background:#071420;box-shadow:0 24px 60px #1d2a3a3d,0 0 0 1px #c9a22766}
-.xmas-caption{margin:.9rem 0 0;color:var(--w-muted);font-size:.72rem;letter-spacing:.24em}
-@media(max-width:680px){
- .cover{width:calc(100% - 2rem)!important}
- .xmas-frame{height:min(66vh,30rem);min-height:24rem;border-radius:.9rem}
- .cover-stage{height:clamp(19rem,88vw,26rem)!important;margin-top:1.6rem!important}
+/* ===== 圣诞版：3D 圣诞树直接铺满首页（无 iframe），左文右栏目 ===== */
+#home.scene{width:100%;max-width:none;margin:0;padding:0}
+#hero{position:relative;display:block;width:100%;max-width:none;min-height:0;height:100svh;margin:0;padding:0;overflow:hidden;background:#071420;color:#f3eedd}
+.xmas-stage{position:absolute;inset:0;z-index:1}
+body:has(#hero:not([hidden])){overflow:hidden}
+#hero .winter-decor{z-index:2}
+#hero #cover{position:absolute;inset:0;z-index:4;display:block;width:100%;max-width:none;height:100%;margin:0;padding:0;text-align:left;pointer-events:none;background:none;box-shadow:none;border:0;backdrop-filter:none}
+#hero #cover::before{display:none}
+#hero .cover-copy{position:absolute;left:clamp(22px,4.4vw,68px);top:clamp(84px,13.5vh,150px);z-index:5;width:min(44vw,30rem);max-width:30rem;padding:0;text-align:left;pointer-events:none}
+#hero #cover .eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.4rem 1rem;border:1px solid #e6c37766;border-radius:999px;background:#0a1f1873;color:#f3d184;font:600 .72rem/1.4 "Figtree",system-ui,sans-serif;letter-spacing:.22em;backdrop-filter:blur(10px);animation:none}
+#hero #cover .eyebrow::before,#hero #cover .eyebrow::after{content:"✦";font-size:.72em;color:#f0c96a;letter-spacing:0}
+#hero #cover h1{margin:0 0 .55rem;color:#fdf8ea;font-family:var(--font-display);font-size:clamp(2.6rem,5.4vw,4.9rem);font-weight:500;letter-spacing:.02em;line-height:1.08;text-shadow:0 8px 30px #03100b80;animation:none}
+#hero #cover h1::before,#hero #cover h1::after{display:none}
+#hero #cover h1 em{font-style:normal;color:#f0c96a;text-shadow:0 0 28px #f0c96a4d}
+#hero #cover .date{margin:.2rem 0 0;color:#d5c8aa;font:500 .82rem/1.6 "Figtree",system-ui,sans-serif;letter-spacing:.24em;text-shadow:0 1px 10px #061322;animation:none}
+#hero #cover .date::before{display:none}
+#hero .xmas-wish{margin:.55rem 0 0;color:#efe6d2;font-size:clamp(.86rem,1.15vw,1rem);line-height:1.75;letter-spacing:.04em;text-shadow:0 1px 12px #04100b;max-width:24rem}
+#hero .desk-nav{position:absolute;left:auto;top:50%;right:clamp(22px,4.2vw,64px);bottom:auto;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:14px;width:min(18.5rem,24vw);margin:0;pointer-events:none}
+#hero .object-link{--tilt-x:0deg;--tilt-y:0deg;position:relative;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2rem;grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:.72rem;row-gap:.22rem;width:auto;min-width:0;min-height:0;aspect-ratio:auto;padding:1rem .92rem;border:1px solid #e8cc8a4a;border-radius:1rem;background:linear-gradient(140deg,#0e251feb,#081712e0);backdrop-filter:blur(16px);color:#f4ead2;text-align:left;box-shadow:0 18px 44px #04100b70,inset 0 1px 0 #fff6dc1c;pointer-events:auto;overflow:hidden;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
+#hero .object-link::before{position:static;inset:auto;grid-column:1;grid-row:1/3;display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid #e8cc8a66;border-radius:50%;background:#0e241d99;color:#f0c96a;font:500 .9rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+#hero .object-note::before{content:"01"}
+#hero .object-memory::before{content:"02"}
+#hero .object-link::after{display:grid;content:"→";position:static;inset:auto;grid-column:3;grid-row:1/3;place-items:center;width:2rem;height:2rem;border:1px solid #e8cc8a3d;border-radius:50%;background:transparent;color:#e9cf9e;font:400 1rem/1 Georgia,serif;box-shadow:none;transition:transform .3s,background .3s,color .3s}
+#hero .object-link:hover,#hero .object-link:focus-visible{z-index:7;border-color:#f0d18f99;background:linear-gradient(140deg,#17372deb,#0b1f18e6);color:#fff3d6;transform:perspective(800px) translateY(-4px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));box-shadow:0 22px 50px #04100b8c,inset 0 1px 0 #fff6dc2e;filter:none;outline:none}
+#hero .object-link:hover::after,#hero .object-link:focus-visible::after{background:#f0c96a;color:#0d221a;transform:translateX(2px)}
+#hero .object-link:focus-visible{outline:2px solid #f0c96a;outline-offset:3px}
+#hero .object-link:active{transform:perspective(800px) translateY(-1px) scale(.99)}
+#hero .object-label{position:static;grid-column:2;grid-row:1;align-self:end;font:500 1.32rem/1.25 "Cormorant Garamond","Songti SC",Georgia,serif;letter-spacing:.05em;color:inherit;text-align:left;white-space:nowrap}
+#hero .object-label::before{display:none}
+#hero .object-action{position:static;grid-column:2;grid-row:2;align-self:start;font:400 .76rem/1.45 "Figtree",system-ui,sans-serif;font-style:normal;letter-spacing:.04em;color:#c6b791;opacity:1;text-align:left}
+@media(max-width:900px){
+  #hero .cover-copy{left:20px;right:20px;top:max(22px,env(safe-area-inset-top));width:auto;max-width:none}
+  #hero #cover .eyebrow{margin-bottom:.7rem;padding:.32rem .82rem;font-size:.62rem;letter-spacing:.18em}
+  #hero #cover h1{font-size:clamp(2.05rem,9.6vw,2.9rem);margin-bottom:.35rem}
+  #hero #cover .date{font-size:.68rem;letter-spacing:.16em}
+  #hero .xmas-wish{margin-top:.35rem;font-size:.8rem;line-height:1.65;max-width:17.5rem}
+  #hero .desk-nav{left:14px;right:14px;top:auto;bottom:68px;transform:none;width:auto;flex-direction:row;gap:10px}
+  #hero .object-link{flex:1;grid-template-columns:2.2rem minmax(0,1fr);column-gap:.55rem;padding:.65rem .72rem;border-radius:.85rem;min-height:4.1rem;width:auto}
+  #hero .object-link::before{width:2.05rem;height:2.05rem;font-size:.74rem}
+  #hero .object-link::after{display:none}
+  #hero .object-label{font-size:1.08rem;letter-spacing:.04em}
+  #hero .object-action{font-size:.66rem;letter-spacing:.02em}
+  #hero .decor-corner{display:none}
+  #hero .winter-decor .decor-halo{top:auto;bottom:-18%;right:-24%;width:120vw}
+}
+@media(max-width:360px){
+  #hero .cover-copy{left:14px;right:14px}
+  #hero .object-link{padding:.55rem .55rem;column-gap:.4rem}
 }
 
 /* ===== 圣诞配色：深松绿夜 + 圣诞红 + 圣诞金 ===== */
@@ -1262,7 +1266,6 @@ html,body{background:var(--w-bg)!important;color:var(--w-ink)!important}
 .cover .date::before{background:#c9a227!important}
 .winter-decor .decor-corner{border-color:#d9b25baa!important}
 .winter-decor .decor-halo{background:radial-gradient(circle,#f0c96a3d 0%,#f0c96a10 45%,transparent 70%)!important}
-.xmas-caption{color:#bfb395!important}
 .hero .object-link{color:#f6f0dd!important}
 .hero .object-action{color:#c7b998!important}
 .hero .object-link::before{background:#c1272d!important}
@@ -1273,8 +1276,9 @@ html,body{background:var(--w-bg)!important;color:var(--w-ink)!important}
 .chapters{background:radial-gradient(ellipse at 78% 12%,#fffdf6cc 0%,transparent 45%),linear-gradient(110deg,#faf6ea,#f4eede 60%,#ece5d2)!important;color:var(--w-ink)!important}
 
 /* 首页即 3D 圣诞树场景（自带音乐按钮），主站音乐控制只在信件/老照片页出现 */
-body:has(#home:not([hidden])) .music-controls{display:none!important}
+body:has(#hero:not([hidden])) .music-controls{display:none!important}
 </style>
+<link rel="stylesheet" href="xmas/xmas.css">
 </head>
 <body>
 <!-- Editorial letter archive: tactile paper, quiet ink tones, and restrained depth. -->
@@ -1294,28 +1298,18 @@ body:has(#home:not([hidden])) .music-controls{display:none!important}
     <span class="decor-corner decor-corner-tl"></span>
     <span class="decor-corner decor-corner-br"></span>
   </div>
+  <div class="xmas-stage" id="xmas-root" tabindex="-1"></div>
   <section id="cover" class="cover wrap" aria-labelledby="welcome">
     <div class="cover-copy">
     <p class="eyebrow"><time datetime="2026-12-25">2026.12.25 · 圣诞</time></p>
     <h1 id="welcome"><em>圣诞</em>快乐</h1>
     <p class="date">极光落下来 · 雪和星光都在</p>
-    <div class="xmas-embed" id="xmas-embed">
-      <iframe id="xmas-frame" class="xmas-frame" src="aurora/index.html" title="极光圣诞树：拖动旋转，滚轮缩放，按住绽放星光" allow="autoplay; camera; microphone"></iframe>
-      <p class="xmas-caption">极光 · 星雪 · 一棵会发光的圣诞树</p>
+    <p class="xmas-wish">oxygen，圣诞快乐，愿今夜的星光落在你身旁。</p>
     </div>
-    </div>
-    <div class="cover-stage">
-    <figure class="hero-memory" aria-label="精选回忆">
-      <div class="hero-carousel" id="hero-carousel" tabindex="0" aria-label="封面照片轮播">
-        <div class="hero-carousel-track" id="hero-carousel-track"></div>
-      </div>
-      <figcaption><span id="hero-memory-number">MEMORY NO. 01</span><strong id="hero-memory-title">成人礼那天</strong><time id="hero-memory-date">高中时光</time><span class="hero-carousel-controls"><button class="hero-arrow hero-arrow-previous" id="hero-previous" type="button" aria-label="上一张封面照片">←</button><button class="hero-arrow hero-arrow-next" id="hero-next" type="button" aria-label="下一张封面照片">→</button></span></figcaption>
-    </figure>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
       <a class="object-link object-memory" href="#memories"><span class="object-label">老照片</span><span class="object-action">翻翻咯</span></a>
     </nav>
-    </div>
   </section>
   </section>
   <div class="chapters wrap">
@@ -1566,7 +1560,7 @@ function showPage(moveFocus = false) {
   }
   window.scrollTo({ top: 0, behavior: moveFocus && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
   if (moveFocus) {
-    const target = current === "home" ? byId("xmas-frame") : pages[current];
+    const target = current === "home" ? byId("xmas-root") : pages[current];
     target.focus({ preventScroll: true });
   }
 }
@@ -1722,141 +1716,6 @@ window.setInterval(() => {
   moveAlbum(1, true);
 }, 4500);
 
-const coverTrack = byId("hero-carousel-track");
-const coverCarousel = byId("hero-carousel");
-const featuredPhotosById = new Map(birthday.memories
-  .filter(photo => photo.src && !photo.textOnly)
-  .map(photo => [Number(photo.src.match(/\/(\d+)-/)?.[1]), photo]));
-const featuredMemories = [
-  { id: 5, period: "高中时光" },
-  { id: 13, period: "成人礼" },
-  { id: 8, period: "夜爬缙云山" },
-  { id: 9, period: "夜爬缙云山" },
-  { id: 17, period: "暑期故事分享" },
-  { id: 19, period: "国庆" },
-  { id: 20, period: "Birthday party" },
-  { id: 23, period: "看曾老师" }
-].map(item => ({ ...item, photo: featuredPhotosById.get(item.id) })).filter(item => item.photo);
-for (const [order, item] of featuredMemories.entries()) {
-  const slide = document.createElement("div");
-  slide.className = "hero-carousel-slide";
-  slide.setAttribute("role", "group");
-  slide.setAttribute("aria-roledescription", "幻灯片");
-  slide.setAttribute("aria-label", `${order + 1} / ${featuredMemories.length}：${item.photo.title}`);
-  slide.append(photoButton(item.photo));
-  slide.querySelector("button").className = "hero-carousel-image";
-  slide.querySelector("img").loading = order === 0 ? "eager" : "lazy";
-  coverTrack.append(slide);
-}
-const realCoverSlides = [...coverTrack.children];
-function makeCoverClone(slide) {
-  const clone = slide.cloneNode(true);
-  clone.inert = true;
-  clone.setAttribute("aria-hidden", "true");
-  clone.removeAttribute("aria-label");
-  return clone;
-}
-if (realCoverSlides.length > 1) {
-  coverTrack.prepend(makeCoverClone(realCoverSlides.at(-1)));
-  coverTrack.append(makeCoverClone(realCoverSlides[0]));
-}
-function physicalCoverIndex() {
-  return Math.round(coverCarousel.scrollLeft / (coverCarousel.clientWidth || 1));
-}
-function activeCoverIndex() {
-  return (physicalCoverIndex() - 1 + featuredMemories.length) % featuredMemories.length;
-}
-function normalizeCoverLoop() {
-  if (featuredMemories.length < 2) return;
-  const physical = physicalCoverIndex();
-  if (physical === 0) coverCarousel.scrollTo({ left: featuredMemories.length * coverCarousel.clientWidth, behavior: "instant" });
-  else if (physical === featuredMemories.length + 1) coverCarousel.scrollTo({ left: coverCarousel.clientWidth, behavior: "instant" });
-  updateCoverCaption();
-}
-function updateCoverCaption() {
-  const index = activeCoverIndex();
-  const item = featuredMemories[index];
-  if (!item) return;
-  byId("hero-memory-number").textContent = `MEMORY NO. ${String(index + 1).padStart(2, "0")}`;
-  byId("hero-memory-title").textContent = item.photo.title;
-  byId("hero-memory-date").textContent = item.period;
-}
-let coverAnimationFrame = 0;
-function animateCoverTo(physicalTarget) {
-  if (coverAnimationFrame) cancelAnimationFrame(coverAnimationFrame);
-  coverAnimationFrame = 0;
-  const target = physicalTarget * coverCarousel.clientWidth;
-  const start = coverCarousel.scrollLeft;
-  if (reduceMotion.matches || Math.abs(target - start) < 1) {
-    coverCarousel.style.removeProperty("scroll-snap-type");
-    coverCarousel.scrollTo({ left: target, behavior: "instant" });
-    normalizeCoverLoop();
-    return;
-  }
-  const beatIsFresh = performance.now() - lastBeatAt < 4000;
-  const duration = beatIsFresh ? Math.max(360, Math.min(1000, estimatedBeatMs * .82)) : 560;
-  const startedAt = performance.now();
-  coverCarousel.style.scrollSnapType = "none";
-  const step = (now) => {
-    const progress = Math.min(1, (now - startedAt) / duration);
-    const eased = progress < .5 ? 4 * progress ** 3 : 1 - ((-2 * progress + 2) ** 3) / 2;
-    coverCarousel.scrollLeft = start + (target - start) * eased;
-    if (progress < 1) {
-      coverAnimationFrame = requestAnimationFrame(step);
-      return;
-    }
-    coverCarousel.scrollLeft = target;
-    coverAnimationFrame = 0;
-    coverCarousel.style.removeProperty("scroll-snap-type");
-    normalizeCoverLoop();
-    coverSlideStartedAt = performance.now();
-    scheduleCoverAdvance();
-  };
-  coverAnimationFrame = requestAnimationFrame(step);
-}
-function moveCover(direction, automatic = false) {
-  if (!automatic) {
-    coverPauseUntil = Date.now() + 3500;
-    coverSlideStartedAt = performance.now();
-    scheduleCoverAdvance();
-  }
-  const index = activeCoverIndex();
-  let physicalTarget = index + 1 + direction;
-  if (direction > 0 && index === featuredMemories.length - 1) physicalTarget = featuredMemories.length + 1;
-  if (direction < 0 && index === 0) physicalTarget = 0;
-  animateCoverTo(physicalTarget);
-}
-byId("hero-previous").addEventListener("click", () => moveCover(-1));
-byId("hero-next").addEventListener("click", () => moveCover(1));
-let coverSettleTimer;
-coverCarousel.addEventListener("scroll", () => {
-  updateCoverCaption();
-  clearTimeout(coverSettleTimer);
-  coverSettleTimer = window.setTimeout(() => {
-    normalizeCoverLoop();
-    coverSlideStartedAt = performance.now();
-    scheduleCoverAdvance();
-  }, 180);
-}, { passive: true });
-coverCarousel.addEventListener("scrollend", () => {
-  clearTimeout(coverSettleTimer);
-  normalizeCoverLoop();
-  coverSlideStartedAt = performance.now();
-  scheduleCoverAdvance();
-}, { passive: true });
-coverCarousel.addEventListener("pointerdown", () => {
-  if (coverAnimationFrame) cancelAnimationFrame(coverAnimationFrame);
-  coverAnimationFrame = 0;
-  coverCarousel.style.removeProperty("scroll-snap-type");
-  coverPauseUntil = Date.now() + 3500;
-  coverSlideStartedAt = performance.now();
-  scheduleCoverAdvance();
-}, { passive: true });
-coverCarousel.addEventListener("keydown", event => {
-  if (event.key === "ArrowRight") { event.preventDefault(); moveCover(1); }
-  if (event.key === "ArrowLeft") { event.preventDefault(); moveCover(-1); }
-});
-window.addEventListener("resize", () => coverCarousel.scrollTo({ left: (activeCoverIndex() + 1) * coverCarousel.clientWidth, behavior: "instant" }));
 let coverPauseUntil = 0;
 let coverSlideStartedAt = performance.now();
 let coverAutoTimer;
@@ -1867,26 +1726,6 @@ let musicBeatAnalyser;
 let musicBeatContext;
 let musicBeatFrame = 0;
 let musicSpectrum;
-function coverSlideDuration() {
-  const beatIsFresh = performance.now() - lastBeatAt < 4000;
-  const beatBasedDuration = estimatedBeatMs * 8;
-  return beatIsFresh ? Math.max(3200, Math.min(8000, beatBasedDuration)) : 5000;
-}
-function scheduleCoverAdvance() {
-  clearTimeout(coverAutoTimer);
-  const targetTime = coverSlideStartedAt + coverSlideDuration();
-  const pageIsActive = document.visibilityState === "visible" && !byId("hero").hidden;
-  const delay = pageIsActive
-    ? Math.max(coverPauseUntil - Date.now(), targetTime - performance.now(), 0)
-    : 1000;
-  coverAutoTimer = window.setTimeout(() => {
-    if (document.visibilityState === "visible" && !byId("hero").hidden && Date.now() >= coverPauseUntil) {
-      moveCover(1, true);
-      coverSlideStartedAt = performance.now();
-    }
-    scheduleCoverAdvance();
-  }, delay);
-}
 function sampleMusicBeat() {
   if (!musicBeatAnalyser || backgroundMusic.paused || document.visibilityState !== "visible") {
     musicBeatFrame = 0;
@@ -1903,7 +1742,6 @@ function sampleMusicBeat() {
     const beatGap = now - lastBeatAt;
     if (lastBeatAt && beatGap >= 320 && beatGap <= 1100) {
       estimatedBeatMs = estimatedBeatMs * .72 + beatGap * .28;
-      scheduleCoverAdvance();
     }
     lastBeatAt = now;
   }
@@ -1933,12 +1771,6 @@ function startMusicBeatSync() {
     if (!musicBeatFrame) musicBeatFrame = requestAnimationFrame(sampleMusicBeat);
   }).catch(() => {});
 }
-requestAnimationFrame(() => {
-  coverCarousel.scrollTo({ left: coverCarousel.clientWidth, behavior: "instant" });
-  updateCoverCaption();
-});
-scheduleCoverAdvance();
-updateCoverCaption();
 const notesSection = byId("notes");
 const letterGallery = byId("letter-gallery");
 const letterReader = byId("letter-reader");
@@ -2146,34 +1978,23 @@ async function startBackgroundMusic() {
     musicToggle.setAttribute("aria-pressed", "false");
   }
 }
-startBackgroundMusic();
-// 圣诞树 iframe 与本页背景音乐联动：一边在响，另一边让位。
-const xmasFrame = byId("xmas-frame");
+if (byId("hero").hidden) startBackgroundMusic();
+// 首页 3D 场景与主站背景音乐互斥：同一页面内用事件通知。
 let xmasAudioPlaying = false;
-let musicPausedByXmas = false;
-if (xmasFrame) {
-  window.addEventListener("message", (event) => {
-    if (event.source !== xmasFrame.contentWindow) return;
-    const data = event.data;
-    if (!data || data.type !== "oxygen-xmas:audio") return;
-    xmasAudioPlaying = Boolean(data.playing);
-    if (xmasAudioPlaying) {
-      if (!backgroundMusic.paused) {
-        musicPausedByXmas = true;
-        backgroundMusic.pause();
-        syncMusicButton();
-      }
-    } else if (musicPausedByXmas) {
-      musicPausedByXmas = false;
-      if (backgroundMusic.paused) startBackgroundMusic();
-    }
-  });
-}
+window.addEventListener("oxygen-xmas:audio", (event) => {
+  xmasAudioPlaying = Boolean(event.detail?.playing);
+  if (xmasAudioPlaying && !backgroundMusic.paused) {
+    backgroundMusic.pause();
+    syncMusicButton();
+  }
+});
 const resumeMusicAfterGesture = (event) => {
   if (event.target.closest?.(".music-controls")) return;
-  if (!xmasAudioPlaying && backgroundMusic.paused) startBackgroundMusic();
-  window.removeEventListener("pointerdown", resumeMusicAfterGesture);
-  window.removeEventListener("keydown", resumeMusicAfterGesture);
+  if (byId("hero").hidden && !xmasAudioPlaying && backgroundMusic.paused) {
+    startBackgroundMusic();
+    window.removeEventListener("pointerdown", resumeMusicAfterGesture);
+    window.removeEventListener("keydown", resumeMusicAfterGesture);
+  }
 };
 window.addEventListener("pointerdown", resumeMusicAfterGesture);
 window.addEventListener("keydown", resumeMusicAfterGesture);
@@ -2181,14 +2002,11 @@ musicVolume.addEventListener("input", () => {
   backgroundMusic.volume = Number(musicVolume.value);
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") {
-    if (!backgroundMusic.paused) startMusicBeatSync();
-    scheduleCoverAdvance();
-  }
+  if (document.visibilityState === "visible" && !backgroundMusic.paused) startMusicBeatSync();
 });
 musicToggle.addEventListener("click", async () => {
   if (backgroundMusic.paused) {
-    xmasFrame?.contentWindow?.postMessage({ type: "oxygen-music", playing: true }, "*");
+    window.dispatchEvent(new Event("oxygen-xmas:pause"));
     await startBackgroundMusic();
   } else {
     backgroundMusic.pause();
@@ -2239,6 +2057,7 @@ if (snowfall && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }
 }
 </script>
+<script type="module" src="xmas/xmas.js"></script>
 </body>
 </html>
 
