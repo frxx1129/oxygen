@@ -1272,8 +1272,6 @@ html,body{background:var(--w-bg)!important;color:var(--w-ink)!important}
 .snowfall span:nth-child(7n){background:#ef7c70!important}
 .chapters{background:radial-gradient(ellipse at 78% 12%,#fffdf6cc 0%,transparent 45%),linear-gradient(110deg,#faf6ea,#f4eede 60%,#ece5d2)!important;color:var(--w-ink)!important}
 
-/* 首页即 3D 圣诞树场景（自带音乐按钮），主站音乐控制只在信件/老照片页出现 */
-body:has(#hero:not([hidden])) .music-controls{display:none!important}
 /* 首页时彻底收起 chapters，避免底部多出一截空白；底色也换成夜空色，任何缝隙都不露白 */
 body:has(#hero:not([hidden])) .chapters{display:none}
 html:has(#hero:not([hidden])),body:has(#hero:not([hidden])){background:#071420!important}
@@ -1323,7 +1321,8 @@ dialog{background:var(--w-card)!important;color:var(--w-ink)!important;border-to
 dialog::backdrop{background:#04100bc0!important}
 .letter .eyebrow,.letter .signature,.letter .letter-date{color:#c1272d!important}
 /* 右上角音乐控制：和首页玻璃卡同一套深绿 + 金边 */
-.music-controls{border:1px solid #e8cc8a4a!important;background:#0e251feb!important;box-shadow:0 18px 44px #04100b70!important;backdrop-filter:blur(16px)!important}
+.music-controls{border:1px solid #e8cc8a4a!important;background:#0e251f!important;box-shadow:0 18px 44px #04100b70!important}
+@media(max-width:900px){body:has(#hero:not([hidden])) .music-controls{top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:12px;left:auto;z-index:21}}
 .music-toggle{border-color:#e8cc8a66!important;background:#0e241d99!important;color:#f0c96a!important}
 .music-toggle:hover{background:#17372d!important}
 .volume-control{color:#e9cf9e!important}
@@ -1344,7 +1343,7 @@ dialog::backdrop{background:#04100bc0!important}
   <label class="volume-control"><span aria-hidden="true">♪</span><input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.2" aria-label="背景音乐音量"></label>
   <span class="music-hint" id="music-hint" aria-hidden="true">搭配音乐</span>
 </div>
-<audio id="background-music" src="audio/background.mp3" loop preload="auto" autoplay></audio>
+<audio id="background-music" src="audio/christmas-knot.flac" loop preload="auto"></audio>
 <main class="scene wrap" id="home">
   <section class="hero wrap" id="hero">
   <div class="winter-decor" aria-hidden="true">
@@ -1772,58 +1771,6 @@ window.setInterval(() => {
 let coverPauseUntil = 0;
 let coverSlideStartedAt = performance.now();
 let coverAutoTimer;
-let estimatedBeatMs = 600;
-let lastBeatAt = 0;
-let bassFloor = 0;
-let musicBeatAnalyser;
-let musicBeatContext;
-let musicBeatFrame = 0;
-let musicSpectrum;
-function sampleMusicBeat() {
-  if (!musicBeatAnalyser || backgroundMusic.paused || document.visibilityState !== "visible") {
-    musicBeatFrame = 0;
-    return;
-  }
-  musicBeatAnalyser.getByteFrequencyData(musicSpectrum);
-  const hzPerBin = musicBeatContext.sampleRate / musicBeatAnalyser.fftSize;
-  const bassEnd = Math.min(musicSpectrum.length, Math.max(4, Math.floor(150 / hzPerBin)));
-  let bassEnergy = 0;
-  for (let bin = 2; bin < bassEnd; bin++) bassEnergy += musicSpectrum[bin];
-  bassEnergy /= Math.max(1, bassEnd - 2);
-  const now = performance.now();
-  if (bassFloor && bassEnergy > Math.max(10, bassFloor * 1.32) && now - lastBeatAt > 280) {
-    const beatGap = now - lastBeatAt;
-    if (lastBeatAt && beatGap >= 320 && beatGap <= 1100) {
-      estimatedBeatMs = estimatedBeatMs * .72 + beatGap * .28;
-    }
-    lastBeatAt = now;
-  }
-  bassFloor = bassFloor ? bassFloor * .94 + bassEnergy * .06 : bassEnergy;
-  musicBeatFrame = requestAnimationFrame(sampleMusicBeat);
-}
-function startMusicBeatSync() {
-  if (!musicBeatAnalyser) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    try {
-      musicBeatContext = new AudioContextClass();
-      const analyser = musicBeatContext.createAnalyser();
-      analyser.fftSize = 2048;
-      analyser.smoothingTimeConstant = .35;
-      const source = musicBeatContext.createMediaElementSource(backgroundMusic);
-      source.connect(analyser);
-      analyser.connect(musicBeatContext.destination);
-      musicBeatAnalyser = analyser;
-      musicSpectrum = new Uint8Array(analyser.frequencyBinCount);
-    } catch {
-      musicBeatAnalyser = null;
-      return;
-    }
-  }
-  musicBeatContext.resume().then(() => {
-    if (!musicBeatFrame) musicBeatFrame = requestAnimationFrame(sampleMusicBeat);
-  }).catch(() => {});
-}
 const notesSection = byId("notes");
 const letterGallery = byId("letter-gallery");
 const letterReader = byId("letter-reader");
@@ -2013,58 +1960,97 @@ readerPaper.addEventListener("pointercancel", (event) => finishPageDrag(event, f
 const backgroundMusic = byId("background-music");
 const musicToggle = byId("music-toggle");
 const musicVolume = byId("music-volume");
+const MUSIC_VOLUME_KEY = "oxygen-music-volume";
+try {
+  const rawVolume = localStorage.getItem(MUSIC_VOLUME_KEY);
+  const savedVolume = Number(rawVolume);
+  if (rawVolume !== null && Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 1) musicVolume.value = String(savedVolume);
+} catch {}
 backgroundMusic.volume = Number(musicVolume.value);
+window.__oxygenMusicLevel = 0;
 function syncMusicButton() {
   const playing = !backgroundMusic.paused;
   musicToggle.textContent = playing ? "♫ 暂停音乐" : "♫ 播放音乐";
   musicToggle.setAttribute("aria-pressed", String(playing));
-  byId("music-hint").hidden = playing;
+  const hint = byId("music-hint");
+  if (hint) hint.hidden = playing;
+}
+backgroundMusic.addEventListener("play", syncMusicButton);
+backgroundMusic.addEventListener("pause", syncMusicButton);
+
+let musicAnalyser = null;
+let musicContext = null;
+let musicSpectrum = null;
+let musicFrame = 0;
+function sampleMusicLevel() {
+  if (!musicAnalyser || backgroundMusic.paused || document.visibilityState !== "visible") {
+    musicFrame = 0;
+    window.__oxygenMusicLevel = 0;
+    return;
+  }
+  musicAnalyser.getByteFrequencyData(musicSpectrum);
+  let sum = 0;
+  for (let bin = 1; bin < musicSpectrum.length; bin++) sum += musicSpectrum[bin];
+  window.__oxygenMusicLevel = Math.min(1, sum / ((musicSpectrum.length - 1) * 72));
+  musicFrame = requestAnimationFrame(sampleMusicLevel);
+}
+function ensureMusicGraph() {
+  if (!musicAnalyser) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      musicContext = new AudioContextClass();
+      const analyser = musicContext.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = .79;
+      const source = musicContext.createMediaElementSource(backgroundMusic);
+      source.connect(analyser);
+      analyser.connect(musicContext.destination);
+      musicAnalyser = analyser;
+      musicSpectrum = new Uint8Array(analyser.frequencyBinCount);
+    } catch {
+      musicAnalyser = null;
+      return;
+    }
+  }
+  musicContext.resume().catch(() => {});
+  if (!musicFrame) musicFrame = requestAnimationFrame(sampleMusicLevel);
 }
 async function startBackgroundMusic() {
-  try {
-    startMusicBeatSync();
-    await backgroundMusic.play();
-    startMusicBeatSync();
-    syncMusicButton();
-  } catch {
-    musicToggle.textContent = "♫ 播放音乐";
-    musicToggle.setAttribute("aria-pressed", "false");
-  }
+  ensureMusicGraph();
+  try { await backgroundMusic.play(); } catch {}
+  syncMusicButton();
 }
-if (byId("hero").hidden) startBackgroundMusic();
-// 首页 3D 场景与主站背景音乐互斥：同一页面内用事件通知。
-let xmasAudioPlaying = false;
-window.addEventListener("oxygen-xmas:audio", (event) => {
-  xmasAudioPlaying = Boolean(event.detail?.playing);
-  if (xmasAudioPlaying && !backgroundMusic.paused) {
-    backgroundMusic.pause();
-    syncMusicButton();
-  }
+musicToggle.addEventListener("click", async () => {
+  if (backgroundMusic.paused) await startBackgroundMusic();
+  else backgroundMusic.pause();
 });
-const resumeMusicAfterGesture = (event) => {
-  if (event.target.closest?.(".music-controls")) return;
-  if (byId("hero").hidden && !xmasAudioPlaying && backgroundMusic.paused) {
-    startBackgroundMusic();
-    window.removeEventListener("pointerdown", resumeMusicAfterGesture);
-    window.removeEventListener("keydown", resumeMusicAfterGesture);
-  }
-};
-window.addEventListener("pointerdown", resumeMusicAfterGesture);
-window.addEventListener("keydown", resumeMusicAfterGesture);
 musicVolume.addEventListener("input", () => {
   backgroundMusic.volume = Number(musicVolume.value);
+  try { localStorage.setItem(MUSIC_VOLUME_KEY, musicVolume.value); } catch {}
 });
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && !backgroundMusic.paused) startMusicBeatSync();
-});
-musicToggle.addEventListener("click", async () => {
-  if (backgroundMusic.paused) {
-    window.dispatchEvent(new Event("oxygen-xmas:pause"));
-    await startBackgroundMusic();
-  } else {
-    backgroundMusic.pause();
-    syncMusicButton();
+// 任意位置点一下（含首页 3D 场景）就开始放歌；之后由右上角按钮 / 音量条控制
+let musicGestureDone = false;
+const startMusicOnGesture = (event) => {
+  if (musicGestureDone || event.target.closest?.(".music-controls")) return;
+  if (!backgroundMusic.paused) {
+    musicGestureDone = true;
+    window.removeEventListener("pointerdown", startMusicOnGesture, true);
+    window.removeEventListener("keydown", startMusicOnGesture, true);
+    return;
   }
+  ensureMusicGraph();
+  backgroundMusic.play().then(() => {
+    musicGestureDone = true;
+    window.removeEventListener("pointerdown", startMusicOnGesture, true);
+    window.removeEventListener("keydown", startMusicOnGesture, true);
+    syncMusicButton();
+  }).catch(() => {});
+};
+window.addEventListener("pointerdown", startMusicOnGesture, true);
+window.addEventListener("keydown", startMusicOnGesture, true);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && !backgroundMusic.paused) ensureMusicGraph();
 });
 function closePhotoViewer() {
   if (!viewer.open || viewer.classList.contains("is-closing")) return;
