@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="圣诞快乐。一棵会发光的圣诞树，一些信，一些老照片。">
 <title>圣诞快乐 · 给你的信</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f9e9e6;--muted:#ddb9c7;--pink:#f8bdd2;--paper:#fff4e7;--paper-ink:#492b38}
 *{box-sizing:border-box}
@@ -1330,6 +1327,29 @@ dialog::backdrop{background:#04100bc0!important}
 .music-hint{border-color:#e8cc8a4a!important;background:#0e251f!important;color:#f3e7cc!important;box-shadow:0 8px 18px #04100b70!important}
 .music-hint::before{border-bottom-color:#0e251f!important}
 .skip-link{background:#c1272d!important;color:#fff!important}
+
+/* ===== 全局字体统一：字体文件本地化（Cormorant Garamond / Figtree）+ 统一中文兜底，不依赖外网 ===== */
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fonts/figtree.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+:root{
+  --font-display:"Cormorant Garamond","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --font-text:"Figtree","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+}
+html,body,button,input,select,textarea{font-family:var(--font-text)}
+h1,h2,h3,h4,h5,h6,.serif{font-family:var(--font-display)}
+/* 把此前写死字体名的地方统一收回到两个字体变量 */
+#hero #cover .eyebrow,#hero .object-action,#hero .object-link::after{font-family:var(--font-text)}
+#hero .object-label,#hero .object-link::before,.slip-seal,.reader-page-footer{font-family:var(--font-display)}
+.eyebrow,.chapter .eyebrow,.letter .eyebrow{font-family:var(--font-text)}
+#xmas-root .xs-root{font-family:var(--font-text)}
+#xmas-root .xs-countdown .unit strong{font-family:var(--font-display);font-variant-numeric:lining-nums tabular-nums}
+
+/* ===== 移动端适配收尾 ===== */
+/* 信件/老照片子页撑满一屏，底部渐变不再被截断露出一条深色横带（首页整块隐藏 chapters，不受影响） */
+.chapters{min-height:100dvh}
+/* 小屏首页时音乐条挪在右下角，提示气泡会跑到屏幕外，直接隐藏 */
+@media(max-width:900px){body:has(#hero:not([hidden])) .music-hint{display:none}}
 </style>
 <link rel="stylesheet" href="xmas/xmas.css">
 </head>
