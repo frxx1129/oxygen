@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="圣诞快乐。极光、星雪与一棵会发光的圣诞树，一些信，一些老照片。">
+<meta name="description" content="圣诞快乐。一棵会发光的圣诞树，一些信，一些老照片。">
 <title>圣诞快乐 · 给你的信</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1205,8 +1205,8 @@ dialog .pill,.letter .pill{background:transparent!important;border-bottom-color:
 }
 
 /* ===== 圣诞版：3D 圣诞树直接铺满首页（无 iframe），左文右栏目 ===== */
-#home.scene{width:100%;max-width:none;margin:0;padding:0}
-#hero{position:relative;display:block;width:100%;max-width:none;min-height:0;height:100svh;margin:0;padding:0;overflow:hidden;background:#071420;color:#f3eedd}
+#home.scene{width:100%;max-width:none;margin:0;padding:0;background:#071420}
+#hero{position:relative;display:block;width:100%;max-width:none;min-height:0;height:100vh;height:100dvh;margin:0;padding:0;overflow:hidden;background:#071420;color:#f3eedd}
 .xmas-stage{position:absolute;inset:0;z-index:1}
 body:has(#hero:not([hidden])){overflow:hidden}
 #hero .winter-decor{z-index:2}
@@ -1218,9 +1218,7 @@ body:has(#hero:not([hidden])){overflow:hidden}
 #hero #cover h1{margin:0 0 .55rem;color:#fdf8ea;font-family:var(--font-display);font-size:clamp(2.6rem,5.4vw,4.9rem);font-weight:500;letter-spacing:.02em;line-height:1.08;text-shadow:0 8px 30px #03100b80;animation:none}
 #hero #cover h1::before,#hero #cover h1::after{display:none}
 #hero #cover h1 em{font-style:normal;color:#f0c96a;text-shadow:0 0 28px #f0c96a4d}
-#hero #cover .date{margin:.2rem 0 0;color:#d5c8aa;font:500 .82rem/1.6 "Figtree",system-ui,sans-serif;letter-spacing:.24em;text-shadow:0 1px 10px #061322;animation:none}
-#hero #cover .date::before{display:none}
-#hero .xmas-wish{margin:.55rem 0 0;color:#efe6d2;font-size:clamp(.86rem,1.15vw,1rem);line-height:1.75;letter-spacing:.04em;text-shadow:0 1px 12px #04100b;max-width:24rem}
+#hero .xmas-wish{margin:.25rem 0 0;color:#efe3c8;font-size:clamp(.94rem,1.25vw,1.08rem);line-height:1.7;letter-spacing:.06em;text-shadow:0 1px 12px #04100b;max-width:24rem}
 #hero .desk-nav{position:absolute;left:auto;top:50%;right:clamp(22px,4.2vw,64px);bottom:auto;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:14px;width:min(18.5rem,24vw);margin:0;pointer-events:none}
 #hero .object-link{--tilt-x:0deg;--tilt-y:0deg;position:relative;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2rem;grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:.72rem;row-gap:.22rem;width:auto;min-width:0;min-height:0;aspect-ratio:auto;padding:1rem .92rem;border:1px solid #e8cc8a4a;border-radius:1rem;background:linear-gradient(140deg,#0e251feb,#081712e0);backdrop-filter:blur(16px);color:#f4ead2;text-align:left;box-shadow:0 18px 44px #04100b70,inset 0 1px 0 #fff6dc1c;pointer-events:auto;overflow:hidden;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
 #hero .object-link::before{position:static;inset:auto;grid-column:1;grid-row:1/3;display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid #e8cc8a66;border-radius:50%;background:#0e241d99;color:#f0c96a;font:500 .9rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
@@ -1238,8 +1236,7 @@ body:has(#hero:not([hidden])){overflow:hidden}
   #hero .cover-copy{left:20px;right:20px;top:max(22px,env(safe-area-inset-top));width:auto;max-width:none}
   #hero #cover .eyebrow{margin-bottom:.7rem;padding:.32rem .82rem;font-size:.62rem;letter-spacing:.18em}
   #hero #cover h1{font-size:clamp(2.05rem,9.6vw,2.9rem);margin-bottom:.35rem}
-  #hero #cover .date{font-size:.68rem;letter-spacing:.16em}
-  #hero .xmas-wish{margin-top:.35rem;font-size:.8rem;line-height:1.65;max-width:17.5rem}
+  #hero .xmas-wish{margin-top:.1rem;font-size:.86rem;line-height:1.65;max-width:none}
   #hero .desk-nav{left:14px;right:14px;top:auto;bottom:68px;transform:none;width:auto;flex-direction:row;gap:10px}
   #hero .object-link{flex:1;grid-template-columns:2.2rem minmax(0,1fr);column-gap:.55rem;padding:.65rem .72rem;border-radius:.85rem;min-height:4.1rem;width:auto}
   #hero .object-link::before{width:2.05rem;height:2.05rem;font-size:.74rem}
@@ -1277,6 +1274,9 @@ html,body{background:var(--w-bg)!important;color:var(--w-ink)!important}
 
 /* 首页即 3D 圣诞树场景（自带音乐按钮），主站音乐控制只在信件/老照片页出现 */
 body:has(#hero:not([hidden])) .music-controls{display:none!important}
+/* 首页时彻底收起 chapters，避免底部多出一截空白；底色也换成夜空色，任何缝隙都不露白 */
+body:has(#hero:not([hidden])) .chapters{display:none}
+html:has(#hero:not([hidden])),body:has(#hero:not([hidden])){background:#071420!important}
 </style>
 <link rel="stylesheet" href="xmas/xmas.css">
 </head>
@@ -1303,8 +1303,7 @@ body:has(#hero:not([hidden])) .music-controls{display:none!important}
     <div class="cover-copy">
     <p class="eyebrow"><time datetime="2026-12-25">2026.12.25 · 圣诞</time></p>
     <h1 id="welcome"><em>圣诞</em>快乐</h1>
-    <p class="date">极光落下来 · 雪和星光都在</p>
-    <p class="xmas-wish">oxygen，圣诞快乐，愿今夜的星光落在你身旁。</p>
+    <p class="xmas-wish">圣诞快乐，oxygen</p>
     </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
