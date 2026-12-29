@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="圣诞快乐。一棵会发光的圣诞树，一些信，一些老照片。">
-<title>圣诞快乐 · 给你的信</title>
+<meta name="description" content="2027 新年快乐。跨年烟花下，一些信，一些老照片。">
+<title>2027 新年快乐 · 给你的信</title>
 <style>
 :root{color-scheme:dark;--ink:#f9e9e6;--muted:#ddb9c7;--pink:#f8bdd2;--paper:#fff4e7;--paper-ink:#492b38}
 *{box-sizing:border-box}
@@ -1201,29 +1201,29 @@ dialog .pill,.letter .pill{background:transparent!important;border-bottom-color:
  .decor-corner{width:3rem;height:3rem}
 }
 
-/* ===== 圣诞版：3D 圣诞树直接铺满首页（无 iframe），左文右栏目 ===== */
-#home.scene{width:100%;max-width:none;margin:0;padding:0;background:#071420}
-#hero{position:relative;display:block;width:100%;max-width:none;min-height:0;height:100vh;height:100dvh;margin:0;padding:0;overflow:hidden;background:#071420;color:#f3eedd}
-.xmas-stage{position:absolute;inset:0;z-index:1}
+/* ===== 元旦版：3D 跨年场景直接铺满首页（无 iframe），左文右栏目 ===== */
+#home.scene{width:100%;max-width:none;margin:0;padding:0;background:#050818}
+#hero{position:relative;display:block;width:100%;max-width:none;min-height:0;height:100vh;height:100dvh;margin:0;padding:0;overflow:hidden;background:#050818;color:#f3eedd}
+.nye-stage{position:absolute;inset:0;z-index:1}
 body:has(#hero:not([hidden])){overflow:hidden}
 #hero .winter-decor{z-index:2}
 #hero #cover{position:absolute;inset:0;z-index:4;display:block;width:100%;max-width:none;height:100%;margin:0;padding:0;text-align:left;pointer-events:none;background:none;box-shadow:none;border:0;backdrop-filter:none}
 #hero #cover::before{display:none}
 #hero .cover-copy{position:absolute;left:clamp(22px,4.4vw,68px);top:clamp(84px,13.5vh,150px);z-index:5;width:min(44vw,30rem);max-width:30rem;padding:0;text-align:left;pointer-events:none}
-#hero #cover .eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.4rem 1rem;border:1px solid #e6c37766;border-radius:999px;background:#0a1f18c4;color:#f3d184;font:600 .72rem/1.4 "Figtree",system-ui,sans-serif;letter-spacing:.22em;animation:none}
+#hero #cover .eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.4rem 1rem;border:1px solid #e6c37766;border-radius:999px;background:#0b1236c4;color:#f3d184;font:600 .72rem/1.4 "Figtree",system-ui,sans-serif;letter-spacing:.22em;animation:none}
 #hero #cover .eyebrow::before,#hero #cover .eyebrow::after{content:"✦";font-size:.72em;color:#f0c96a;letter-spacing:0}
-#hero #cover h1{margin:0 0 .55rem;color:#fdf8ea;font-family:var(--font-display);font-size:clamp(2.6rem,5.4vw,4.9rem);font-weight:500;letter-spacing:.02em;line-height:1.08;text-shadow:0 8px 30px #03100b80;animation:none}
+#hero #cover h1{margin:0 0 .55rem;color:#fdf8ea;font-family:var(--font-display);font-size:clamp(2.6rem,5.4vw,4.9rem);font-weight:500;letter-spacing:.02em;line-height:1.08;text-shadow:0 8px 30px #02061a80;animation:none}
 #hero #cover h1::before,#hero #cover h1::after{display:none}
 #hero #cover h1 em{font-style:normal;color:#f0c96a;text-shadow:0 0 28px #f0c96a4d}
-#hero .xmas-wish{margin:.25rem 0 0;color:#efe3c8;font-size:clamp(.94rem,1.25vw,1.08rem);line-height:1.7;letter-spacing:.06em;text-shadow:0 1px 12px #04100b;max-width:24rem}
+#hero .nye-wish{margin:.25rem 0 0;color:#efe3c8;font-size:clamp(.94rem,1.25vw,1.08rem);line-height:1.7;letter-spacing:.06em;text-shadow:0 1px 12px #02061a;max-width:24rem}
 #hero .desk-nav{position:absolute;left:auto;top:50%;right:clamp(22px,4.2vw,64px);bottom:auto;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:14px;width:min(18.5rem,24vw);margin:0;pointer-events:none}
-#hero .object-link{--tilt-x:0deg;--tilt-y:0deg;position:relative;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2rem;grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:.72rem;row-gap:.22rem;width:auto;min-width:0;min-height:0;aspect-ratio:auto;padding:1rem .92rem;border:1px solid #e8cc8a4a;border-radius:1rem;background:linear-gradient(140deg,#0e251ff5,#081712f2);color:#f4ead2;text-align:left;box-shadow:0 18px 44px #04100b70,inset 0 1px 0 #fff6dc1c;pointer-events:auto;overflow:hidden;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
-#hero .object-link::before{position:static;inset:auto;grid-column:1;grid-row:1/3;display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid #e8cc8a66;border-radius:50%;background:#0e241d99;color:#f0c96a;font:500 .9rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+#hero .object-link{--tilt-x:0deg;--tilt-y:0deg;position:relative;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2rem;grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:.72rem;row-gap:.22rem;width:auto;min-width:0;min-height:0;aspect-ratio:auto;padding:1rem .92rem;border:1px solid #e8cc8a4a;border-radius:1rem;background:linear-gradient(140deg,#141c44f5,#0a1030f2);color:#f4ead2;text-align:left;box-shadow:0 18px 44px #02051a70,inset 0 1px 0 #fff6dc1c;pointer-events:auto;overflow:hidden;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
+#hero .object-link::before{position:static;inset:auto;grid-column:1;grid-row:1/3;display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid #e8cc8a66;border-radius:50%;background:#0d163a99;color:#f0c96a;font:500 .9rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
 #hero .object-note::before{content:"01"}
 #hero .object-memory::before{content:"02"}
 #hero .object-link::after{display:grid;content:"→";position:static;inset:auto;grid-column:3;grid-row:1/3;place-items:center;width:2rem;height:2rem;border:1px solid #e8cc8a3d;border-radius:50%;background:transparent;color:#e9cf9e;font:400 1rem/1 Georgia,serif;box-shadow:none;transition:transform .3s,background .3s,color .3s}
-#hero .object-link:hover,#hero .object-link:focus-visible{z-index:7;border-color:#f0d18f99;background:linear-gradient(140deg,#17372deb,#0b1f18e6);color:#fff3d6;transform:perspective(800px) translateY(-4px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));box-shadow:0 22px 50px #04100b8c,inset 0 1px 0 #fff6dc2e;filter:none;outline:none}
-#hero .object-link:hover::after,#hero .object-link:focus-visible::after{background:#f0c96a;color:#0d221a;transform:translateX(2px)}
+#hero .object-link:hover,#hero .object-link:focus-visible{z-index:7;border-color:#f0d18f99;background:linear-gradient(140deg,#1f2a5ceb,#0c1336e6);color:#fff3d6;transform:perspective(800px) translateY(-4px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));box-shadow:0 22px 50px #02051a8c,inset 0 1px 0 #fff6dc2e;filter:none;outline:none}
+#hero .object-link:hover::after,#hero .object-link:focus-visible::after{background:#f0c96a;color:#0a1030;transform:translateX(2px)}
 #hero .object-link:focus-visible{outline:2px solid #f0c96a;outline-offset:3px}
 #hero .object-link:active{transform:perspective(800px) translateY(-1px) scale(.99)}
 #hero .object-label{position:static;grid-column:2;grid-row:1;align-self:end;font:500 1.32rem/1.25 "Cormorant Garamond","Songti SC",Georgia,serif;letter-spacing:.05em;color:inherit;text-align:left;white-space:nowrap}
@@ -1233,7 +1233,7 @@ body:has(#hero:not([hidden])){overflow:hidden}
   #hero .cover-copy{left:20px;right:20px;top:max(22px,env(safe-area-inset-top));width:auto;max-width:none}
   #hero #cover .eyebrow{margin-bottom:.7rem;padding:.32rem .82rem;font-size:.62rem;letter-spacing:.18em}
   #hero #cover h1{font-size:clamp(2.05rem,9.6vw,2.9rem);margin-bottom:.35rem}
-  #hero .xmas-wish{margin-top:.1rem;font-size:.86rem;line-height:1.65;max-width:none}
+  #hero .nye-wish{margin-top:.1rem;font-size:.86rem;line-height:1.65;max-width:none}
   #hero .desk-nav{left:14px;right:14px;top:auto;bottom:68px;transform:none;width:auto;flex-direction:row;gap:10px}
   #hero .object-link{flex:1;grid-template-columns:2.2rem minmax(0,1fr);column-gap:.55rem;padding:.65rem .72rem;border-radius:.85rem;min-height:4.1rem;width:auto}
   #hero .object-link::before{width:2.05rem;height:2.05rem;font-size:.74rem}
@@ -1248,49 +1248,49 @@ body:has(#hero:not([hidden])){overflow:hidden}
   #hero .object-link{padding:.55rem .55rem;column-gap:.4rem}
 }
 
-/* ===== 圣诞配色：深松绿夜 + 圣诞红 + 圣诞金 ===== */
-:root{--w-bg:#f6f1e4;--w-card:#fffdf6;--w-ink:#22352c;--w-muted:#77857b;--w-red:#c1272d;--w-gold:#c9a227;--w-line:#e2d9c5}
+/* ===== 元旦配色：跨年深蓝夜 + 香槟金 + 烟花玫红 ===== */
+:root{--w-bg:#f6f1e4;--w-card:#fffdf6;--w-ink:#1f2547;--w-muted:#7079a0;--w-red:#d0455f;--w-gold:#d9ab4a;--w-line:#e2d9c5}
 html,body{background:var(--w-bg)!important;color:var(--w-ink)!important}
-.hero{background:radial-gradient(ellipse at 78% 26%,#1c4c3a 0%,#123527 48%,#0a1f18 100%)!important;color:#f3eedd!important}
-.hero::before{background:radial-gradient(ellipse at 16% 74%,#2e6a4e55,transparent 58%)!important}
-.cover .eyebrow{color:#f3d184!important;background:#0a1f1866!important;border-color:#e6c37766!important}
-.cover h1{color:#fdf8ea!important;text-shadow:0 6px 26px #04140d66}
-.cover h1 em{color:#f0c96a!important}
-.cover .date{color:#d3c6a8!important}
-.cover .date::before{background:#c9a227!important}
+.hero{background:radial-gradient(ellipse at 78% 26%,#1b2560 0%,#10173f 48%,#070b1f 100%)!important;color:#f3eee2!important}
+.hero::before{background:radial-gradient(ellipse at 16% 74%,#3a2f7a55,transparent 58%)!important}
+.cover .eyebrow{color:#f3d184!important;background:#0b123666!important;border-color:#e6c37766!important}
+.cover h1{color:#fdf8ea!important;text-shadow:0 6px 26px #02061a66}
+.cover h1 em{color:#f5cf7f!important}
+.cover .date{color:#cfcbe8!important}
+.cover .date::before{background:#d9ab4a!important}
 .winter-decor .decor-corner{border-color:#d9b25baa!important}
-.winter-decor .decor-halo{background:radial-gradient(circle,#f0c96a3d 0%,#f0c96a10 45%,transparent 70%)!important}
+.winter-decor .decor-halo{background:radial-gradient(circle,#f5cf7f3d 0%,#f5cf7f10 45%,transparent 70%)!important}
 .hero .object-link{color:#f6f0dd!important}
-.hero .object-action{color:#c7b998!important}
-.hero .object-link::before{background:#c1272d!important}
+.hero .object-action{color:#bcbcd8!important}
+.hero .object-link::before{background:#d0455f!important}
 .hero .object-link:hover,.hero .object-link:focus-visible{color:#f5d98a!important}
-.snowfall span{background:#fbf7ee!important;box-shadow:0 0 6px #ffffff!important}
-.snowfall span:nth-child(5n){background:#f2d07a!important}
-.snowfall span:nth-child(7n){background:#ef7c70!important}
+.snowfall span{background:#ffe2a0!important;box-shadow:0 0 6px #ffe9b8!important}
+.snowfall span:nth-child(5n){background:#fff3d1!important}
+.snowfall span:nth-child(7n){background:#ff9db3!important}
 .chapters{background:radial-gradient(ellipse at 78% 12%,#fffdf6cc 0%,transparent 45%),linear-gradient(110deg,#faf6ea,#f4eede 60%,#ece5d2)!important;color:var(--w-ink)!important}
 
 /* 首页时彻底收起 chapters，避免底部多出一截空白；底色也换成夜空色，任何缝隙都不露白 */
 body:has(#hero:not([hidden])) .chapters{display:none}
-html:has(#hero:not([hidden])),body:has(#hero:not([hidden])){background:#071420!important}
+html:has(#hero:not([hidden])),body:has(#hero:not([hidden])){background:#050818!important}
 
-/* ===== 圣诞统一：信件页 / 老照片页 同样是深松绿夜色 + 奶油纸 + 金红点缀 ===== */
-html,body{background:#0a1f18!important;color:#f6f1e4!important}
+/* ===== 元旦统一：信件页 / 老照片页 同样是深蓝夜色 + 奶油纸 + 金红点缀 ===== */
+html,body{background:#070b1f!important;color:#f6f1e4!important}
 body::before{opacity:.55!important;background-image:radial-gradient(#f0c96a1c .6px,transparent .9px)!important;background-size:5px 5px!important;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)!important}
-.chapters{background:radial-gradient(ellipse at 78% 8%,#1c4c3a 0%,transparent 48%),radial-gradient(ellipse at 8% 94%,#2e6a4e40,transparent 55%),linear-gradient(110deg,#0a1f18,#123527 55%,#0b211a)!important;color:#f6f1e4!important}
+.chapters{background:radial-gradient(ellipse at 78% 8%,#1e2960 0%,transparent 48%),radial-gradient(ellipse at 8% 94%,#3a2a6e40,transparent 55%),linear-gradient(110deg,#070b1f,#101738 55%,#080c25)!important;color:#f6f1e4!important}
 .chapter,.chapter.notes{color:#f6f1e4!important}
-.chapter .chapter-return{color:#d8cbb0!important}
+.chapter .chapter-return{color:#d5d1e8!important}
 .chapter .chapter-return:hover,.chapter .chapter-return:focus-visible{color:#f0c96a!important}
 .chapter .eyebrow{color:#f0c96a!important}
-.chapter h2{color:#fbf7ee!important;text-shadow:0 6px 26px #04140d66}
-.album-hint,.album-controls .album-count,.letter-gallery-intro .gallery-whisper,.reader-position,.reader-page-count,.reader-drag-hint{color:#cfc3a9!important}
+.chapter h2{color:#fbf7ee!important;text-shadow:0 6px 26px #02061a66}
+.album-hint,.album-controls .album-count,.letter-gallery-intro .gallery-whisper,.reader-position,.reader-page-count,.reader-drag-hint{color:#c6c5dd!important}
 .reader-back{color:#f0c96a!important}
 /* 老照片 */
-.album-spread{scrollbar-color:#c9a227 transparent}
-.album-spread::-webkit-scrollbar-thumb{background:#c9a22780!important}
-.album-frame,.album-frame.text-only{box-shadow:0 18px 40px #04100b99,0 0 0 1px #e8cc8a2e!important}
-.album-frame>button img.contain{background:#0e241d!important}
-.album-photo:hover .album-frame,.album-photo:focus-within .album-frame{box-shadow:0 26px 46px #04100bd0,0 0 0 1px #e8cc8a88!important}
-.album-text-only{background:radial-gradient(ellipse at 90% 0,#17372d,#0c221b 70%)!important;color:#f3ead9!important}
+.album-spread{scrollbar-color:#d9ab4a transparent}
+.album-spread::-webkit-scrollbar-thumb{background:#d9ab4a80!important}
+.album-frame,.album-frame.text-only{box-shadow:0 18px 40px #02051a99,0 0 0 1px #e8cc8a2e!important}
+.album-frame>button img.contain{background:#0c1234!important}
+.album-photo:hover .album-frame,.album-photo:focus-within .album-frame{box-shadow:0 26px 46px #02051ad0,0 0 0 1px #e8cc8a88!important}
+.album-text-only{background:radial-gradient(ellipse at 90% 0,#1c2558,#0b1030 70%)!important;color:#f3ead9!important}
 .album-text-only strong{color:#f0c96a!important}
 .album-controls .pill{background:transparent!important;border:0!important;border-bottom:1px solid #e8cc8a66!important;color:#f3ead9!important}
 .album-controls .pill:hover:not(:disabled){background:#ffffff0f!important;border-color:#f0c96a!important;color:#f0c96a!important}
@@ -1299,34 +1299,34 @@ body::before{opacity:.55!important;background-image:radial-gradient(#f0c96a1c .6
 .letter-gallery::before{border-color:#e8cc8a2e!important}
 .letter-slip,.letter-slip:nth-child(n){color:#f6f1e4!important}
 .letter-slip::before{background:#f0c96a99!important}
-.letter-slip:hover,.letter-slip:focus-visible{background:linear-gradient(140deg,#1c4c3a59,#0e251f80)!important;box-shadow:inset 0 0 0 1px #e8cc8a26!important}
+.letter-slip:hover,.letter-slip:focus-visible{background:linear-gradient(140deg,#1e296059,#0c123580)!important;box-shadow:inset 0 0 0 1px #e8cc8a26!important}
 .letter-slip time{color:#f0c96a!important}
 .letter-slip strong{color:#fbf7ee!important}
-.letter-slip .slip-excerpt{color:#c8bda4!important}
-.reader-paper{box-shadow:0 24px 60px #04100b99!important}
+.letter-slip .slip-excerpt{color:#c4c2da!important}
+.reader-paper{box-shadow:0 24px 60px #02051a99!important}
 .reader-controls .page-control{border-bottom-color:#e8cc8a66!important;color:#f3ead9!important}
 .reader-controls .page-control:hover:not(:disabled){background:#ffffff0f!important;color:#f0c96a!important}
 .reader-controls .page-control:disabled{color:#f3ead94a!important}
-.reader-controls .next-page{border-color:#c1272d!important;background:#c1272d!important;color:#fff!important}
-.reader-controls .next-page:hover:not(:disabled){background:#e04a43!important;border-color:#e04a43!important;color:#fff!important}
+.reader-controls .next-page{border-color:#d0455f!important;background:#d0455f!important;color:#fff!important}
+.reader-controls .next-page:hover:not(:disabled){background:#e26276!important;border-color:#e26276!important;color:#fff!important}
 .notes details,.notes .diary-entry{border-top-color:#e8cc8a2e!important;color:#f6f1e4!important}
 .notes summary,.diary-entry summary,.notes .diary-text p{color:#f3ead9!important}
 .entry-time,.notes .diary-text .reading-note{color:#f0c96a!important}
 .notes .diary-text .reading-note{background:#ffffff0a!important;border-left-color:#f0c96a!important}
-/* 大图弹层：奶油纸卡 + 深松绿底幕 */
-dialog{background:var(--w-card)!important;color:var(--w-ink)!important;border-top:1px solid #c9a227!important}
-dialog::backdrop{background:#04100bc0!important}
-.letter .eyebrow,.letter .signature,.letter .letter-date{color:#c1272d!important}
-/* 右上角音乐控制：和首页玻璃卡同一套深绿 + 金边 */
-.music-controls{border:1px solid #e8cc8a4a!important;background:#0e251f!important;box-shadow:0 18px 44px #04100b70!important}
+/* 大图弹层：奶油纸卡 + 深夜底幕 */
+dialog{background:var(--w-card)!important;color:var(--w-ink)!important;border-top:1px solid #d9ab4a!important}
+dialog::backdrop{background:#03061ac0!important}
+.letter .eyebrow,.letter .signature,.letter .letter-date{color:#d0455f!important}
+/* 右上角音乐控制：和首页玻璃卡同一套深蓝 + 金边 */
+.music-controls{border:1px solid #e8cc8a4a!important;background:#0e1535!important;box-shadow:0 18px 44px #02051a70!important}
 @media(max-width:900px){body:has(#hero:not([hidden])) .music-controls{top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:12px;left:auto;z-index:21}}
-.music-toggle{border-color:#e8cc8a66!important;background:#0e241d99!important;color:#f0c96a!important}
-.music-toggle:hover{background:#17372d!important}
+.music-toggle{border-color:#e8cc8a66!important;background:#0d143699!important;color:#f0c96a!important}
+.music-toggle:hover{background:#1a2452!important}
 .volume-control{color:#e9cf9e!important}
 .volume-control input{accent-color:#f0c96a!important}
-.music-hint{border-color:#e8cc8a4a!important;background:#0e251f!important;color:#f3e7cc!important;box-shadow:0 8px 18px #04100b70!important}
-.music-hint::before{border-bottom-color:#0e251f!important}
-.skip-link{background:#c1272d!important;color:#fff!important}
+.music-hint{border-color:#e8cc8a4a!important;background:#0e1535!important;color:#f3e7cc!important;box-shadow:0 8px 18px #02051a70!important}
+.music-hint::before{border-bottom-color:#0e1535!important}
+.skip-link{background:#d0455f!important;color:#fff!important}
 
 /* ===== 全局字体统一：字体文件本地化（Cormorant Garamond / Figtree）+ 统一中文兜底，不依赖外网 ===== */
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
@@ -1342,8 +1342,8 @@ h1,h2,h3,h4,h5,h6,.serif{font-family:var(--font-display)}
 #hero #cover .eyebrow,#hero .object-action,#hero .object-link::after{font-family:var(--font-text)}
 #hero .object-label,#hero .object-link::before,.slip-seal,.reader-page-footer{font-family:var(--font-display)}
 .eyebrow,.chapter .eyebrow,.letter .eyebrow{font-family:var(--font-text)}
-#xmas-root .xs-root{font-family:var(--font-text)}
-#xmas-root .xs-countdown .unit strong{font-family:var(--font-display);font-variant-numeric:lining-nums tabular-nums}
+#newyear-root .xs-root{font-family:var(--font-text)}
+#newyear-root .xs-countdown .unit strong{font-family:var(--font-display);font-variant-numeric:lining-nums tabular-nums}
 
 /* ===== 移动端适配收尾 ===== */
 /* 信件/老照片子页撑满一屏，底部渐变不再被截断露出一条深色横带（首页整块隐藏 chapters，不受影响） */
@@ -1351,7 +1351,7 @@ h1,h2,h3,h4,h5,h6,.serif{font-family:var(--font-display)}
 /* 小屏首页时音乐条挪在右下角，提示气泡会跑到屏幕外，直接隐藏 */
 @media(max-width:900px){body:has(#hero:not([hidden])) .music-hint{display:none}}
 </style>
-<link rel="stylesheet" href="xmas/xmas.css">
+<link rel="stylesheet" href="newyear/newyear.css">
 </head>
 <body>
 <!-- Editorial letter archive: tactile paper, quiet ink tones, and restrained depth. -->
@@ -1371,12 +1371,12 @@ h1,h2,h3,h4,h5,h6,.serif{font-family:var(--font-display)}
     <span class="decor-corner decor-corner-tl"></span>
     <span class="decor-corner decor-corner-br"></span>
   </div>
-  <div class="xmas-stage" id="xmas-root" tabindex="-1"></div>
+  <div class="nye-stage" id="newyear-root" tabindex="-1"></div>
   <section id="cover" class="cover wrap" aria-labelledby="welcome">
     <div class="cover-copy">
-    <p class="eyebrow"><time datetime="2026-12-25">2026.12.25 · 圣诞</time></p>
-    <h1 id="welcome"><em>圣诞</em>快乐</h1>
-    <p class="xmas-wish">圣诞快乐，oxygen</p>
+    <p class="eyebrow"><time datetime="2027-01-01">2027.01.01 · 元旦</time></p>
+    <h1 id="welcome"><em>新年</em>快乐</h1>
+    <p class="nye-wish">新年快乐，oxygen</p>
     </div>
     <nav class="desk-nav" aria-label="纪念册栏目">
       <a class="object-link object-note" href="#notes"><span class="object-label">一些信件</span><span class="object-action">书信才弥足珍贵</span></a>
@@ -1632,7 +1632,7 @@ function showPage(moveFocus = false) {
   }
   window.scrollTo({ top: 0, behavior: moveFocus && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
   if (moveFocus) {
-    const target = current === "home" ? byId("xmas-root") : pages[current];
+    const target = current === "home" ? byId("newyear-root") : pages[current];
     target.focus({ preventScroll: true });
   }
 }
@@ -2132,7 +2132,7 @@ if (snowfall && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }
 }
 </script>
-<script type="module" src="xmas/xmas.js"></script>
+<script type="module" src="newyear/newyear.js"></script>
 </body>
 </html>
 
