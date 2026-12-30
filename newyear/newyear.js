@@ -38889,7 +38889,7 @@ function zR(r) {
   function w(O, H, R, C) {
     const B = Math.random();
     let j = "peony";
-    B > 0.86 ? j = "text" : B > 0.8 ? j = "willow" : B > 0.68 ? j = "ring" : B > 0.54 && (j = "crackle"), Jy && (j = Jy);
+    B > 0.5 ? j = "text" : B > 0.4 ? j = "crackle" : B > 0.28 ? j = "ring" : B > 0.2 && (j = "willow"), Jy && (j = Jy);
     let it = !1;
     j === "text" ? M = 0 : ++M >= 4 && (M = 0, j = "text", it = !0);
     const W = C[Math.floor(Math.random() * C.length)];
