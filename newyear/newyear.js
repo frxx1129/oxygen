@@ -38852,7 +38852,7 @@ function PR(r, t) {
   return { pts: E, cx: (g + v) / 2, cy: (y + b) / 2, w: Math.max(1, v - g), h: Math.max(1, b - y) };
 }
 function zR(r) {
-  const t = r ? 1200 : 2600, i = new Float32Array(t * 3), s = new Float32Array(t * 3), l = new Float32Array(t), c = new Float32Array(t), f = new gn();
+  const t = r ? 2e3 : 4400, i = new Float32Array(t * 3), s = new Float32Array(t * 3), l = new Float32Array(t), c = new Float32Array(t), f = new gn();
   f.setAttribute("position", new Yn(i, 3)), f.setAttribute("aColor", new Yn(s, 3)), f.setAttribute("aAlpha", new Yn(l, 1)), f.setAttribute("aSize", new Yn(c, 1)), f.setDrawRange(0, 0);
   const d = { pixels: { value: 1 } }, p = new hn({
     uniforms: d,
@@ -38865,7 +38865,7 @@ function zR(r) {
   }), m = new Af(f, p);
   m.frustumCulled = !1, m.renderOrder = 5;
   const x = [], g = [], v = [0, 0, 0];
-  let y = 0, b = 0.5, E = -1, M = !1;
+  let y = 0, b = 0.25, E = -1, M = !1;
   function S(N, z, H, D, C, I, j, k, rt, nt, X, $) {
     x.length >= t || x.push({
       x: N,
@@ -38992,7 +38992,7 @@ function zR(r) {
       f.setDrawRange(0, 0);
       return;
     }
-    y += N, y >= b && (y < E ? (w(), Math.random() < 0.55 && w(), b = y + 0.16 + Math.random() * 0.2) : (w(), b = y + (r ? 1.9 + Math.random() * 1.6 : 1.2 + Math.random() * 1.5)));
+    y += N, y >= b && (y < E ? (w(), Math.random() < 0.55 && w(), b = y + 0.16 + Math.random() * 0.2) : (w(), Math.random() < 0.3 && w(), b = y + (r ? 0.95 + Math.random() * 0.9 : 0.5 + Math.random() * 0.65)));
     for (let j = g.length - 1; j >= 0; j--) {
       const k = g[j];
       for (k.life -= N, k.vy -= k.grav * N, k.x += k.vx * N, k.y += k.vy * N, k.z += k.vz * N, k.trail += N; k.trail >= k.trailRate && k.life > 0; ) {
