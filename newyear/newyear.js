@@ -38489,16 +38489,16 @@ const Zy = `
   // 偶尔划过夜空的流星：su=vec2(uv.x, uv.y/aspect)，单位统一成“屏宽的倍数”
   float meteor(vec2 su,float period,float phase,vec2 origin,vec2 dir,float len){
     float t=fract((time+phase)/period);
-    float life=smoothstep(0.,.035,t)*(1.-smoothstep(.10,.21,t));
+    float life=smoothstep(0.,.03,t)*(1.-smoothstep(.09,.19,t));
     if(life<=0.) return 0.;
     vec2 d0=normalize(dir);
-    vec2 head=origin+d0*(t*.42);
+    vec2 head=origin+d0*(t*.50);
     vec2 d=su-head;
     float along=dot(d,d0);
     float perp=abs(dot(d,vec2(-d0.y,d0.x)));
     float u=clamp((along+len)/len,0.,1.);
-    float width=mix(.0017,.00045,u);
-    float core=exp(-perp*perp/(width*width));
+    float width=mix(.0022,.0006,u);
+    float core=exp(-perp*perp/(width*width))+.30*exp(-perp*perp/(width*width*14.));
     float tail=exp(along/(len*.42))*(1.-smoothstep(-.003,.003,along));
     return core*tail*life;
   }
@@ -38527,9 +38527,9 @@ const Zy = `
     c+=vec3(.26,.24,.42)*exp(-moonR*31.)*.46;
     // 两颗在不同时间划过的流星（轻量模式只留一颗）
     vec2 su=vec2(uv.x,uv.y/aspect);
-    float m1=meteor(su,11.,3.,vec2(.14,.86/aspect),vec2(.8,-.55),.16);
-    float m2=meteor(su,17.,9.,vec2(.55,.93/aspect),vec2(.86,-.46),.12)*(1.-lightweight);
-    c+=vec3(.86,.88,1.)*(m1+m2)*1.4*smoothstep(horizon+.06,horizon+.26,uv.y);
+    float m1=meteor(su,7.,1.5,vec2(.10,.86/aspect),vec2(.8,-.55),.18);
+    float m2=meteor(su,10.5,5.,vec2(.48,.93/aspect),vec2(.86,-.46),.14)*(1.-lightweight);
+    c+=vec3(.88,.90,1.)*(m1+m2)*2.1*smoothstep(horizon+.06,horizon+.26,uv.y);
     float grain=hash(gl_FragCoord.xy+fract(time)*.001)-.5;
     gl_FragColor=vec4(pow(max(c+grain*.012,0.),vec3(2.45)),1.);
     #include <colorspace_fragment>
@@ -38632,7 +38632,7 @@ function ER(r, t, i, s) {
   z.addColorStop(0, "rgba(2,4,14,0)"), z.addColorStop(1, "rgba(2,4,14,.62)"), c.fillStyle = z, c.fillRect(0, d * 0.8, f, d * 0.2);
 }
 function TR(r, t, i, s, l) {
-  const f = (l ? 0.82 : 0.66) * t, d = s + 0.018 * i, p = (l ? 0.16 : 0.32) * i, m = (l ? 0.08 : 0.046) * t, x = d - p, g = r.createLinearGradient(0, x, 0, d);
+  const f = (l ? 0.82 : 0.66) * t, d = s + 0.018 * i, p = (l ? 0.16 : 0.4) * i, m = (l ? 0.094 : 0.06) * t, x = d - p, g = r.createLinearGradient(0, x, 0, d);
   g.addColorStop(0, "#18224e"), g.addColorStop(0.5, "#0d1436"), g.addColorStop(1, "#070b20"), r.fillStyle = g, r.fillRect(f - m * 0.82, d - p * 0.1, m * 1.64, p * 0.1), r.fillRect(f - m * 0.5, d - p * 0.7, m, p * 0.61), r.fillRect(f - m * 0.66, d - p * 0.82, m * 1.32, p * 0.13), r.fillStyle = "rgba(74,92,156,.72)", r.fillRect(f - m * 0.7, d - p * 0.822, m * 1.4, Math.max(1, p * 8e-3)), r.fillRect(f - m * 0.62, d - p * 0.705, m * 1.24, Math.max(1, p * 7e-3)), r.fillStyle = g, r.beginPath(), r.moveTo(f - m * 0.7, d - p * 0.82), r.lineTo(f, x), r.lineTo(f + m * 0.7, d - p * 0.82), r.closePath(), r.fill(), r.fillRect(f - Math.max(0.7, m * 0.022), x - p * 0.045, Math.max(1.4, m * 0.044), p * 0.05), r.fillStyle = "#ff5f74", r.beginPath(), r.arc(f, x - p * 0.05, Math.max(1.3, p * 9e-3), 0, 6.2832), r.fill();
   const v = m * 0.12, y = p * 0.075;
   for (const S of [-1, 0, 1]) {
@@ -38642,8 +38642,8 @@ function TR(r, t, i, s, l) {
   r.fillStyle = "rgba(255,196,130,.42)";
   for (const S of [0.24, 0.36])
     r.fillRect(f - m * 0.045, d - p * S, m * 0.09, p * 0.034);
-  const b = Math.min(l ? t * 0.06 : t * 0.036, i * 0.058), E = d - p * 0.56, M = r.createRadialGradient(f, E, b * 0.18, f, E, b * 1.55);
-  return M.addColorStop(0, "rgba(255,206,134,.34)"), M.addColorStop(0.5, "rgba(255,180,110,.12)"), M.addColorStop(1, "rgba(255,170,100,0)"), r.fillStyle = M, r.beginPath(), r.arc(f, E, b * 1.55, 0, 6.2832), r.fill(), r.fillStyle = "#080c22", r.beginPath(), r.arc(f, E, b * 0.62, 0, 6.2832), r.fill(), r.fillStyle = "rgba(255,180,124,.15)", r.fillRect(f + m * 0.5 - Math.max(1, m * 0.02), d - p * 0.7, Math.max(1, m * 0.02), p * 0.6), { x: f, w: m * 1.35, len: p * 0.62, tone: "warm" };
+  const b = Math.min(l ? t * 0.072 : t * 0.048, i * 0.074), E = d - p * 0.56, M = r.createRadialGradient(f, E, b * 0.18, f, E, b * 1.55);
+  return M.addColorStop(0, "rgba(255,206,134,.46)"), M.addColorStop(0.5, "rgba(255,180,110,.18)"), M.addColorStop(1, "rgba(255,170,100,0)"), r.fillStyle = M, r.beginPath(), r.arc(f, E, b * 1.55, 0, 6.2832), r.fill(), r.fillStyle = "#080c22", r.beginPath(), r.arc(f, E, b * 0.62, 0, 6.2832), r.fill(), r.fillStyle = "rgba(255,180,124,.15)", r.fillRect(f + m * 0.5 - Math.max(1, m * 0.02), d - p * 0.7, Math.max(1, m * 0.02), p * 0.6), { x: f, w: m * 1.35, len: p * 0.62, tone: "warm" };
 }
 const jp = (r) => new he(r), AR = `
   uniform float time;
@@ -38889,14 +38889,14 @@ function zR(r) {
   function P(N, z, H, D) {
     const C = Math.random();
     let I = "peony";
-    C > 0.94 ? I = "text" : C > 0.86 ? I = "willow" : C > 0.74 ? I = "ring" : C > 0.6 && (I = "crackle"), Jy && (I = Jy);
+    C > 0.91 ? I = "text" : C > 0.86 ? I = "willow" : C > 0.74 ? I = "ring" : C > 0.6 && (I = "crackle"), Jy && (I = Jy);
     const j = D[Math.floor(Math.random() * D.length)];
     Qy(j);
     const k = new he();
     if (S(N, z, H, 0, 0, 0, 0.18, r ? 20 : 30, [3.2, 2.6, 1.7], 0, 0, !1), I === "text") {
-      const Y = Math.random() < 0.5 ? "2027" : "oxygen", lt = PR(Y, r ? 130 : 260);
+      const Y = Math.random() < 0.62 ? "oxygen" : "2027", lt = PR(Y, r ? 150 : 300);
       if (lt) {
-        const mt = (Y === "2027" ? 7.6 : 8.4) / lt.w, Nt = 2.4;
+        const mt = (Y === "2027" ? 7.8 : 9.2) / lt.w, Nt = 2.4;
         let Ht = Math.max(-3.2, Math.min(3.6, N)), B = z;
         B < 5.1 && (B = 5.3 + Math.random() * 1.3);
         const dt = ["#ffd27a", "#ffe7b6", "#fff4da", "#ffc65c", "#ffb85c"];
@@ -39093,14 +39093,14 @@ function BR() {
   return s.colorSpace = kn, s;
 }
 function FR(r) {
-  const t = new Li(), i = r ? 4 : 6, s = Po(9271), { hull: l, sail: c } = IR(), f = BR(), d = new Lo({
+  const t = new Li(), i = r ? 5 : 8, s = Po(9271), { hull: l, sail: c } = IR(), f = BR(), d = new Lo({
     color: "#f6eedb",
     roughness: 0.78,
     metalness: 0,
     side: vi,
     flatShading: !0,
     emissive: "#ffb066",
-    emissiveIntensity: 0.14,
+    emissiveIntensity: 0.24,
     envMapIntensity: 0.6
   }), p = new Lo({
     color: "#fff4de",
@@ -39109,15 +39109,15 @@ function FR(r) {
     side: vi,
     flatShading: !0,
     emissive: "#ffc07a",
-    emissiveIntensity: 0.42,
+    emissiveIntensity: 0.62,
     envMapIntensity: 0.5
-  }), m = new Ga(3.4, 1.25);
+  }), m = new Ga(4.8, 1.7);
   m.rotateX(-Math.PI / 2);
   const x = new fm(0.48, 0.56, 40);
   x.rotateX(-Math.PI / 2);
   const g = [];
   for (let v = 0; v < i; v++) {
-    const y = (r ? 1.16 : 0.6) * (0.84 + s() * 0.4), b = s() < 0.32 ? -1 : 1, E = new Li();
+    const y = (r ? 1.25 : 0.88) * (0.85 + s() * 0.35), b = s() < 0.32 ? -1 : 1, E = new Li();
     E.position.set(0, -5.14, 0), E.scale.setScalar(y);
     const M = new Li();
     M.position.y = 0.26, M.rotation.y = b > 0 ? 0 : Math.PI, M.add(new He(l, d), new He(c, p));
@@ -39130,12 +39130,12 @@ function FR(r) {
       depthWrite: !1,
       toneMapped: !1
     }));
-    S.position.set(0, 0.52, 0), S.scale.set(1.55, 1.55, 1), M.add(S);
+    S.position.set(0, 0.52, 0), S.scale.set(2.4, 2.4, 1), M.add(S);
     const P = new He(m, new ws({
       map: f,
       color: "#ffb066",
       transparent: !0,
-      opacity: 0.34,
+      opacity: 0.42,
       blending: ua,
       depthWrite: !1,
       toneMapped: !1
@@ -39158,10 +39158,10 @@ function FR(r) {
       reflection: P,
       ripple: w,
       x: -12.5 + (v + s() * 0.7) * (25 / i),
-      z: -1 + s() * 6,
+      z: -1 + s() * 6.5,
       phase: s() * 6.283,
       speed: b * (0.22 + s() * 0.18) * (r ? 0.9 : 1),
-      glowBase: 0.8 + s() * 0.2,
+      glowBase: 0.9 + s() * 0.1,
       scale: y
     };
     E.position.z = U.z, g.push(U);
@@ -39170,9 +39170,9 @@ function FR(r) {
     group: t,
     update(v, y) {
       for (const b of g) {
-        b.x += b.speed * y, b.x > 16 ? b.x = -16 : b.x < -16 && (b.x = 16), b.root.position.x = b.x, b.bob.position.y = 0.26 + Math.sin(v * 1.05 + b.phase) * 0.05, b.bob.rotation.z = Math.sin(v * 0.82 + b.phase * 0.7) * 0.075, b.bob.rotation.x = Math.sin(v * 1.13 + b.phase * 1.4) * 0.055, b.glow.material.opacity = b.glowBase * (0.8 + 0.2 * Math.sin(v * 2.7 + b.phase * 2)), b.reflection.material.opacity = 0.28 + 0.1 * Math.sin(v * 2.7 + b.phase * 2);
+        b.x += b.speed * y, b.x > 16 ? b.x = -16 : b.x < -16 && (b.x = 16), b.root.position.x = b.x, b.bob.position.y = 0.26 + Math.sin(v * 1.05 + b.phase) * 0.05, b.bob.rotation.z = Math.sin(v * 0.82 + b.phase * 0.7) * 0.075, b.bob.rotation.x = Math.sin(v * 1.13 + b.phase * 1.4) * 0.055, b.glow.material.opacity = b.glowBase * (0.8 + 0.2 * Math.sin(v * 2.7 + b.phase * 2)), b.reflection.material.opacity = 0.4 + 0.12 * Math.sin(v * 2.7 + b.phase * 2);
         const E = (v * 0.17 + b.phase * 0.16) % 1;
-        b.ripple.scale.setScalar(0.9 + E * 2.6), b.ripple.material.opacity = Math.sin(E * Math.PI) * 0.3;
+        b.ripple.scale.setScalar(0.9 + E * 2.6), b.ripple.material.opacity = Math.sin(E * Math.PI) * 0.42;
       }
     },
     dispose() {
